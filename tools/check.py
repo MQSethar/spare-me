@@ -189,6 +189,7 @@ def main():
     fence = chr(96) * 3
     embed(ROOT / "README.md", "<!-- prompt:start -->", "<!-- prompt:end -->",
           "\n" + fence + "text\n" + prompt + "\n" + fence + "\n", args.sync)
+    embed(ROOT / "index.html", 'id="prompt">', '</textarea><small id="size">', html.escape(prompt, quote=False), args.sync)
     handoffs = json.loads(read(ROOT / "evals/handoffs.json"))
     payload = json.dumps({"prompt": prompt, "trials": trials, "cases": records, "handoffs": handoffs,
                           "package": upload_package()}, ensure_ascii=False,

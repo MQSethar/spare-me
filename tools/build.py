@@ -3,6 +3,7 @@ import base64
 import hashlib
 import io
 import json
+import re
 import zipfile
 
 from check import ROOT, check_skill, read, require, upload_package
@@ -69,7 +70,10 @@ def main():
     (SITE / "spare-me.zip").write_bytes(base64.b64decode(upload_package(), validate=True))
     for kind, manifests in (("openai", OPENAI), ("claude", CLAUDE)):
         (SITE / f"spare-me-{kind}.zip").write_bytes(plugin(manifests))
-    files = sorted(path for path in SITE.rglob("*") if path.is_file())
+    files = sorted(path for path in SITE.rglob("*") if path.is_file() and path.name != "SHA256SUMS")
+    for href in re.findall(r'href="([^"]+)"', read(SITE / "index.html")):
+        if not href.startswith(("https://", "#")):
+            require(href == "SHA256SUMS" or SITE / href in files, f"Missing public file {href}")
     lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(SITE).as_posix()}\n"
              for path in files]
     (SITE / "SHA256SUMS").write_bytes("".join(lines).encode())

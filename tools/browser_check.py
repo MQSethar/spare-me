@@ -71,14 +71,35 @@ try {
 """
 
 
-def main():
-    browser = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
-    if not browser:
-        raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
-    page = (ROOT / "try.html").read_text(encoding="utf-8")
+LANDING = """
+<script>
+try {
+  const check = (ok, message) => {if(!ok) throw Error(message)};
+  check(el("prompt").value.startsWith("Give the shortest") && el("prompt").value.length <= 1500,"prompt");
+  check(el("command").textContent.includes("skills add MQSethar/spare-me"),"source");
+  for(const btn of modes){
+    btn.click();
+    check(document.querySelectorAll(".panels:not([hidden])").length===1,"selected panel count");
+    check(!el(btn.getAttribute("aria-controls")).hidden,"wrong panel");
+    check(document.documentElement.scrollWidth<=window.innerWidth,"width at "+btn.textContent);
+  }
+  const start=el("ask").textContent;
+  el("next").click();
+  check(start!==el("ask").textContent,"example did not change");
+  el("next").click();el("next").click();
+  check(start===el("ask").textContent,"rotation");
+  check(document.querySelectorAll("a.button[download]").length===3,"missing downloads");
+  document.body.textContent="BROWSER_PASS";
+} catch(error){document.body.textContent="BROWSER_FAIL "+error}
+</script>
+"""
+
+
+def exercise(browser, filename, tests, label):
+    page = (ROOT / filename).read_text(encoding="utf-8")
     with TemporaryDirectory() as work:
         target = Path(work) / "test.html"
-        target.write_text(page.replace("</body>", TEST + "</body>"), encoding="utf-8")
+        target.write_text(page.replace("</body>", tests + "</body>"), encoding="utf-8")
         for width in (390, 1280):
             run = subprocess.run([
                 browser, "--headless", "--disable-gpu", "--disable-background-networking",
@@ -87,7 +108,15 @@ def main():
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
             if run.returncode or "<body>BROWSER_PASS" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
-            print(f"{width}px passed all six comparisons and PNG export.")
+            print(f"{width}px passed {label}.")
+
+
+def main():
+    browser = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
+    if not browser:
+        raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
+    exercise(browser, "index.html", LANDING, "setup pages")
+    exercise(browser, "try.html", TEST, "all six comparisons and PNG export")
 
 
 if __name__ == "__main__":

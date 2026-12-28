@@ -4,6 +4,8 @@ permissions:
   contents: read
 jobs:
   verify:
+    outputs:
+      manifest: ${{ steps.manifest.outputs.digest }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -14,7 +16,10 @@ jobs:
         run: python3 tools/check.py
       - name: Build and test all three ZIPs
         run: python3 tools/build.py
-      - name: Exercise the offline comparison
+      - name: Record the build digest
+        id: manifest
+        run: echo "digest=$(sha256sum _site/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Exercise the setup and offline comparison
         run: python3 tools/browser_check.py
       - name: Test local installation when gh supports skills
         run: |
@@ -68,12 +73,14 @@ jobs:
       - name: Check live site and ZIP integrity
         env:
           URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED: ${{ needs.verify.outputs.manifest }}
         run: |
           for attempt in {1..10}; do
             if curl -fsSL --max-time 15 "${URL%/}/SHA256SUMS?rev=$GITHUB_SHA" -o SHA256SUMS &&
-               grep -q '  spare-me-openai.zip$' SHA256SUMS; then break; fi
+               echo "$EXPECTED  SHA256SUMS" | sha256sum -c -; then break; fi
             sleep 6
           done
+          echo "$EXPECTED  SHA256SUMS" | sha256sum -c -
           mkdir prompts
           for file in index.html try.html chatgpt.txt LICENSE prompts/system.txt prompts/project.md spare-me{,-openai,-claude}.zip; do
             curl -fsSL --retry 3 --max-time 20 "${URL%/}/$file?rev=$GITHUB_SHA" -o "$file"
