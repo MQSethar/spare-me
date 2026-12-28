@@ -5,13 +5,15 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Verify prompt, package, local links and recorded results
         run: python3 tools/check.py
+      - name: Build and test all three ZIPs
+        run: python3 tools/build.py
       - name: Exercise the offline comparison
         run: python3 tools/browser_check.py
       - name: Test local installation when gh supports skills
@@ -22,3 +24,59 @@ jobs:
           else
             echo "::notice::This gh version lacks the skill subcommand. Skipping local CLI test."
           fi
+      - name: Bundle the public files
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+  install:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: python3 tools/build.py
+      - name: Exercise the Skills CLI, Claude Code and Codex in temporary profiles
+        run: bash tools/install_check.sh
+      - name: Test public GitHub shorthand
+        if: github.ref == 'refs/heads/main'
+        run: bash tools/install_check.sh public
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [verify, install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Check live site and ZIP integrity
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in {1..10}; do
+            if curl -fsSL --max-time 15 "${URL%/}/SHA256SUMS?rev=$GITHUB_SHA" -o SHA256SUMS &&
+               grep -q '  spare-me-openai.zip$' SHA256SUMS; then break; fi
+            sleep 6
+          done
+          mkdir prompts
+          for file in index.html try.html chatgpt.txt LICENSE prompts/system.txt prompts/project.md spare-me{,-openai,-claude}.zip; do
+            curl -fsSL --retry 3 --max-time 20 "${URL%/}/$file?rev=$GITHUB_SHA" -o "$file"
+          done
+          sha256sum -c SHA256SUMS
+          for zip in *.zip; do unzip -t "$zip"; done

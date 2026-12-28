@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 /spare-me.zip
 .DS_Store
+
+/_site/

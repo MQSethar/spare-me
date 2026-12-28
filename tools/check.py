@@ -167,6 +167,8 @@ def main():
     records = audit_pilot()
     audit_handoffs()
     refresh(ROOT / "chatgpt.txt", prompt + "\n", args.sync)
+    full = read(SKILL / "SKILL.md").split("# Spare Me\n\n", 1)[1]
+    refresh(ROOT / "prompts/system.txt", full, args.sync)
     fence = chr(96) * 3
     embed(ROOT / "README.md", "<!-- prompt:start -->", "<!-- prompt:end -->",
           "\n" + fence + "text\n" + prompt + "\n" + fence + "\n", args.sync)

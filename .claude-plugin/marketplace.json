@@ -1,0 +1,15 @@
+{
+  "name": "spare-me",
+  "owner": {
+    "name": "MQSethar",
+    "url": "https://github.com/MQSethar"
+  },
+  "plugins": [
+    {
+      "name": "spare-me",
+      "source": "./",
+      "description": "Get a direct answer, check weak assumptions and surface important risks before acting.",
+      "category": "productivity"
+    }
+  ]
+}
