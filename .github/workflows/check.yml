@@ -1,0 +1,24 @@
+name: Check Spare Me
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify prompt, package, local links and recorded results
+        run: python3 tools/check.py
+      - name: Exercise the offline comparison
+        run: python3 tools/browser_check.py
+      - name: Test local installation when gh supports skills
+        run: |
+          if gh skill install --help >/dev/null 2>&1; then
+            gh skill install . spare-me --from-local --dir "$RUNNER_TEMP/skills"
+            test -s "$RUNNER_TEMP/skills/spare-me/SKILL.md"
+          else
+            echo "::notice::This gh version lacks the skill subcommand. Skipping local CLI test."
+          fi
