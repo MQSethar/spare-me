@@ -14,27 +14,36 @@ try {
   const click = s => document.querySelector(s).click();
   click("#get");
   expect($("#promptDialog").open && $("#paste").value.length > 1000, "prompt");
+  expect($("#download").href.startsWith("data:application/zip;base64,UEsD"), "zip");
   click("#promptDialog .close");
   click("#method");
   expect($("#about").open, "method");
   click("#about .close");
-  for (const mode of ["skill", "compact"]) {
+  for (const mode of ["skill", "compact", "revised_skill", "revised_compact"]) {
     $("#mode").value = mode;
     $("#mode").dispatchEvent(new Event("change"));
-    for (let i = 0; i < 16; i++) {
+    const size = mode.startsWith("revised_") ? 6 : 16;
+    expect(cases.length === size, "case count");
+    for (let i = 0; i < size; i++) {
       expect($("#question").textContent === cases[i].prompt, "request " + i);
       expect(document.documentElement.scrollWidth <= window.innerWidth, "overflow " + i);
       expect(cards[0].querySelector(".badge").textContent === "Reply A", "hidden labels");
       expect(cards.every(card => card.querySelector(".body").textContent.length), "missing reply");
       click(["article:first-child button", "article:last-child button", "#tie", "#neither"][i % 4]);
-      expect(!$("#review").hidden && $("#check").textContent === cases[i].check, "review");
+      expect(!$("#review").hidden && cases[i].check && $("#check").textContent === cases[i].check, "review");
       expect(cards.every(card => card.querySelector(".badge").textContent.includes(" · ")), "labels");
       expect(document.documentElement.scrollWidth <= window.innerWidth, "review overflow " + i);
       click("#next");
     }
     const scores = [...document.querySelectorAll("#scores b")].map(b => Number(b.textContent));
-    expect(scores.length === 4 && scores[2] === 4 && scores[3] === 4, "scores");
-    expect(scores.reduce((a,b) => a+b, 0) === 16 && !$("#summary").hidden, "total");
+    expect(scores.length === 4 && scores[2] === Math.floor(size/4) && scores[3] === Math.floor(size/4), "scores");
+    expect(scores.reduce((a,b) => a+b, 0) === size && !$("#summary").hidden, "total");
+    const saveClick = HTMLAnchorElement.prototype.click;
+    let exported = "";
+    HTMLAnchorElement.prototype.click = function(){exported = this.href;};
+    click("#save");
+    HTMLAnchorElement.prototype.click = saveClick;
+    expect(exported.startsWith("data:image/png;base64,") && exported.length > 2000, "PNG");
     click("#reset");
     expect($("#question").textContent === cases[0].prompt && $("#summary").hidden, "reset");
   }
@@ -60,7 +69,7 @@ def main():
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
             if run.returncode or "<body>BROWSER_PASS" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
-            print(f"{width}px passed both variants.")
+            print(f"{width}px passed all four comparisons and PNG export.")
 
 
 if __name__ == "__main__":

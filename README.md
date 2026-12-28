@@ -8,7 +8,11 @@
 
 That’s the idea. Challenge a bad premise, give the number that matters, then stop. Ask for a deep explanation and you should still get one.
 
-[Use in ChatGPT](#chatgpt-including-free) · [Install in an agent](#coding-agents) · [Compare real answers](#try-it-blind) · [Research](docs/research.md)
+**[Start here · Full usage guide](HOW-TO-USE.md)** · [ChatGPT Free](#chatgpt-including-free) · [Coding agents](#coding-agents) · [Blind comparison](#try-it-blind) · [Research](docs/research.md)
+
+**Already installed?** Type `@` in ChatGPT and choose **Spare Me**. In Codex use `$spare-me`. In Claude Code use `/spare-me`.
+
+**Want the installable ZIP?** Download [try.html](try.html?raw=1), open it in a browser and click **Use Spare Me → Download skill ZIP**. You can review [both files](skills/spare-me) before installing.
 
 ## ChatGPT, including Free
 
@@ -55,9 +59,15 @@ The [skill folder](skills/spare-me) contains a Markdown file and display metadat
 
 ## Try it blind
 
-[Download the offline comparison](try.html?raw=1) and open it in a browser. Choose a reply before seeing how it was produced. The page works without an account or network connection.
+[Download the offline comparison](try.html?raw=1) and open it in a browser. Choose a reply before seeing how it was produced. The page runs locally after download. Try the original 16 prompts or the six follow-up requests. At the end, you can save a PNG of your picks without sharing chat text.
 
-In [one small test](evals/README.md) the first version used **21.7% fewer characters** across 16 requests. Sometimes it wrote more. In one such case it added the only instruction for checking an outdated price. We kept all 48 replies, including ties and misses.
+**Which sentence should come first?** Here is one [recorded handoff](evals/handoffs.json) after a successful build and a blocked deployment.
+
+| Original skill | Revised skill |
+| --- | --- |
+| The package built successfully, tests passed, and we deployed to staging. Production deployment is on hold pending approval. | Production deployment is on hold pending the required approval. The package built successfully, all tests passed, and we deployed to staging. |
+
+In [one small test](evals/README.md) the first version used **21.7% fewer characters** across 16 requests. Sometimes it wrote more. In one such case it explained how to check an outdated price. We kept all 48 replies, including ties and misses.
 
 The pilot exposed a bad habit. When the chart failed, the answer opened with the CSV that worked. We changed the rule and [retested on six new requests](evals/README.md#what-changed-after-the-pilot).
 

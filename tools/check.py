@@ -1,6 +1,7 @@
 """Check the portable skill, embedded copies and historical pilot. Python 3.10+."""
 
 import argparse
+import base64
 import html
 import io
 import json
@@ -129,6 +130,23 @@ def check_links():
                     require(fragment in ids, f"Missing section {link} in {path}")
 
 
+def upload_package():
+    # Fixed ZIP metadata keeps the page identical across machines and Python versions.
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w", compression=zipfile.ZIP_STORED) as archive:
+        for name in ("SKILL.md", "agents/openai.yaml"):
+            member = zipfile.ZipInfo("spare-me/" + name, (2026, 1, 1, 0, 0, 0))
+            member.create_system = 3
+            member.external_attr = 0o100644 << 16
+            archive.writestr(member, read(SKILL / name).encode("utf-8"))
+    encoded = base64.b64encode(data.getvalue()).decode("ascii")
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(encoded, validate=True))) as archive:
+        require(archive.testzip() is None, "Corrupt download")
+        for path in archive.namelist():
+            require(archive.read(path).decode() == read(ROOT / "skills" / path), "Bad download")
+    return encoded
+
+
 def check_archive():
     # Run the exact packaging operation in memory. Git archive uses committed files.
     raw = subprocess.check_output(
@@ -152,7 +170,9 @@ def main():
     fence = chr(96) * 3
     embed(ROOT / "README.md", "<!-- prompt:start -->", "<!-- prompt:end -->",
           "\n" + fence + "text\n" + prompt + "\n" + fence + "\n", args.sync)
-    payload = json.dumps({"prompt": prompt, "cases": records}, ensure_ascii=False,
+    handoffs = json.loads(read(ROOT / "evals/handoffs.json"))
+    payload = json.dumps({"prompt": prompt, "cases": records, "handoffs": handoffs,
+                          "package": upload_package()}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", r"\u003c")
     # The page also contains a second script. Bound the replacement to the data element.
     embed(ROOT / "try.html", '<script id="data" type="application/json">',

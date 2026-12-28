@@ -28,7 +28,7 @@ The questions were chosen by the builder. The checks and observations were writt
 
 ## What changed after the pilot
 
-When a requested output is missing, say so first and give the fix. We applied that rule to both formats. The table above and the offline comparison preserve the **original** run.
+When a requested output is missing, say so first and give the fix. We applied that rule to both formats. The table above and the two pilot modes in the offline comparison preserve the **original** run. Select either retest mode to review the new replies. Identical answers are intentional ties.
 
 We then used [six new requests](handoffs.json) with three fresh agent contexts, one each for the original full skill, revised compact prompt and revised full skill. Each context received the same six requests in a batch. On the three incomplete handoffs the first sentence changed as follows.
 

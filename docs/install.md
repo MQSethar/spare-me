@@ -1,5 +1,7 @@
 # Install Spare Me
 
+For a guided walkthrough with examples and troubleshooting, start with [How to use Spare Me](../HOW-TO-USE.md).
+
 Choose one route. Combining the compact prompt with the full skill repeats the same instructions. If this repository is private, the person or agent fetching it needs read access. Never paste a GitHub token into chat.
 
 ## Chat apps
@@ -39,6 +41,8 @@ Download the source or clone it using an account with access. Copy the entire [s
 Project files may be visible to collaborators if committed. For a personal install, use `~/.agents/skills/spare-me/` for Codex or Copilot, or `~/.claude/skills/spare-me/` for Claude Code. Skill discovery varies. If needed, start a fresh conversation and select the skill explicitly.
 
 ### Make an upload archive
+
+For a no-terminal download, save [the comparison](../try.html?raw=1) locally and open it in a browser. Choose **Use Spare Me → Download skill ZIP**. The ZIP is built from the two checked-in skill files. You can also build your own with Git.
 
 From a Git clone of this repository, run this in the root. Choose a fresh output name if it already exists.
 
