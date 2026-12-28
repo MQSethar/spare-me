@@ -37,10 +37,10 @@ try {
   click("#method");
   expect($("#about").open, "method");
   click("#about .close");
-  for (const mode of ["skill", "compact", "revised_skill", "revised_compact"]) {
+  for (const mode of ["v2_full", "v2_compact", "skill", "compact", "revised_skill", "revised_compact"]) {
     $("#mode").value = mode;
     $("#mode").dispatchEvent(new Event("change"));
-    const size = mode.startsWith("revised_") ? 6 : 16;
+    const size = mode.startsWith("v2_") ? 12 : mode.startsWith("revised_") ? 6 : 16;
     expect(cases.length === size, "case count");
     for (let i = 0; i < size; i++) {
       expect($("#question").textContent === cases[i].prompt, "request " + i);
@@ -87,7 +87,7 @@ def main():
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
             if run.returncode or "<body>BROWSER_PASS" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
-            print(f"{width}px passed all four comparisons and PNG export.")
+            print(f"{width}px passed all six comparisons and PNG export.")
 
 
 if __name__ == "__main__":

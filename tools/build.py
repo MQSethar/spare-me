@@ -3,7 +3,6 @@ import base64
 import hashlib
 import io
 import json
-import shutil
 import zipfile
 
 from check import ROOT, check_skill, read, require, upload_package
@@ -34,29 +33,34 @@ def validate():
 
 
 def plugin(manifests):
-    files = (*manifests, *SKILL_FILES, "LICENSE")
+    files = {path: path for path in (*manifests, *SKILL_FILES, "LICENSE")}
+    if manifests == CLAUDE:
+        files[".claude-plugin/icon.svg"] = ".claude-plugin/icon.svg"
+    files["README.md"] = "prompts/plugin-readme.md"
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w") as archive:
         for path in files:
             member = zipfile.ZipInfo(path, (2026, 1, 1, 0, 0, 0))
             member.create_system = 3
             member.external_attr = 0o100644 << 16
-            archive.writestr(member, read(ROOT / path).encode())
+            archive.writestr(member, read(ROOT / files[path]).encode())
     with zipfile.ZipFile(payload) as archive:
         require(archive.namelist() == list(files) and archive.testzip() is None, "Corrupt plugin")
         for path in files:
-            require(archive.read(path).decode() == read(ROOT / path), f"Check {path}")
+            require(archive.read(path).decode() == read(ROOT / files[path]), f"Check {path}")
     return payload.getvalue()
 
 
 def main():
     validate()
     require(not SITE.is_symlink(), "Unexpected output directory")
-    if SITE.exists():
-        require((SITE / "SHA256SUMS").is_file() or not any(SITE.iterdir()),
-                "_site contains unrelated files. Move it aside before building.")
-        shutil.rmtree(SITE)
-    SITE.mkdir()
+    SITE.mkdir(exist_ok=True)
+    allowed = {"index.html", "try.html", "chatgpt.txt", "prompts", "prompts/system.txt",
+               "prompts/project.md", "LICENSE", "spare-me.zip", "spare-me-openai.zip",
+               "spare-me-claude.zip", "SHA256SUMS"}
+    for path in SITE.rglob("*"):
+        require(not path.is_symlink() and path.relative_to(SITE).as_posix() in allowed,
+                f"Unexpected {path}. Build in a clean directory.")
     for path in ("index.html", "try.html", "chatgpt.txt", "prompts/system.txt",
                  "prompts/project.md", "LICENSE"):
         target = SITE / path

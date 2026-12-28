@@ -6,7 +6,7 @@ work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 export HOME="$work/home" CODEX_HOME="$work/codex" CLAUDE_CONFIG_DIR="$work/claude"
 export DISABLE_TELEMETRY=1 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
-mkdir -p "$HOME" "$work/target"
+mkdir -p "$HOME" "$CODEX_HOME" "$work/target"
 cd "$work/target"
 git init -q
 source_path="$root"
