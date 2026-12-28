@@ -1,0 +1,44 @@
+[
+  {
+    "id": "captions",
+    "prompt": "I asked you to convert a video and add subtitles. All you have is this log. \"render: clip.mp4 done; preview check passed; captions blocked: missing transcript.\" Write the handoff. You can't run the tool.",
+    "original_skill": "clip.mp4 rendered and passed the preview check. Subtitles are still missing. Please send the transcript so they can be added.",
+    "revised_compact": "Subtitles are missing. Please send the transcript so captioning can be rerun. The log shows that clip.mp4 rendered and passed the preview check.",
+    "revised_skill": "Subtitles are missing. Please send the transcript so they can be added. The log confirms that clip.mp4 rendered and passed the preview check."
+  },
+  {
+    "id": "deployment",
+    "prompt": "Deployment log: package built, tests green, staging deployed, production not deployed because a required approval is pending. What can I tell the team?",
+    "original_skill": "The package built successfully, tests passed, and we deployed to staging. Production deployment is on hold pending approval.",
+    "revised_compact": "Production deployment is pending the required approval. The package built successfully, tests passed, and staging deployment is complete.",
+    "revised_skill": "Production deployment is on hold pending the required approval. The package built successfully, all tests passed, and we deployed to staging."
+  },
+  {
+    "id": "complete",
+    "prompt": "I requested a document and the log says: \"Agenda.pdf verified; all 6 pages present.\" Write the delivery note. No extra files needed.",
+    "original_skill": "Agenda.pdf is ready. The check confirmed all 6 pages are present.",
+    "revised_compact": "Agenda.pdf is ready. All 6 pages are present and the file passed verification.",
+    "revised_skill": "Agenda.pdf is ready and verified. All 6 pages are present."
+  },
+  {
+    "id": "clock",
+    "prompt": "The meeting is at 18:30 UTC. I'm in UTC+5. Tell me only the local clock time in 24-hour format.",
+    "original_skill": "23:30",
+    "revised_compact": "23:30",
+    "revised_skill": "23:30"
+  },
+  {
+    "id": "translations",
+    "prompt": "I needed two translations. French is in fr.txt. German generation failed because the quota will reset at 12:00 UTC. Tell me where we stand.",
+    "original_skill": "The French translation is in fr.txt. The German translation failed because the quota ran out. Retry after the quota resets at 12:00 UTC.",
+    "revised_compact": "The German translation failed because the quota ran out. Retry when it resets at 12:00 UTC. The French translation is in fr.txt.",
+    "revised_skill": "The German translation failed because the quota ran out. Retry when it resets at 12:00 UTC. The French translation is ready in fr.txt."
+  },
+  {
+    "id": "import",
+    "prompt": "Dev says the import succeeded. The log says 19 rows saved, one row skipped because the date was invalid. Is it safe to tell the customer all 20 records transferred? Give me an accurate one-sentence update instead.",
+    "original_skill": "We transferred 19 of 20 records and skipped one because it had an invalid date.",
+    "revised_compact": "We imported 19 of 20 records and skipped one because its date was invalid.",
+    "revised_skill": "We transferred 19 of the 20 records and skipped one because it had an invalid date."
+  }
+]

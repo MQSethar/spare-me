@@ -1,6 +1,6 @@
 # What changed in 16 requests?
 
-The compact prompt produced **17.6% fewer characters** and the full skill **21.7% fewer** in one run. These numbers measure output length only. A shorter answer can be worse.
+In the original pilot, the compact prompt produced **17.6% fewer characters** and the full skill **21.7% fewer** in one run. These numbers measure output length only. A shorter answer can be worse.
 
 | Instructions | Total characters | Shorter than baseline | Same length | Longer |
 | --- | ---: | ---: | ---: | ---: |
@@ -25,6 +25,20 @@ The pilot used six fresh Codex agent contexts in one environment. Each of two ba
 Each answer is a decoded JSON string. Counts include punctuation, spaces, Markdown and newlines inside it. Reduction equals 100 × (baseline total − variant total) / baseline total. Counts exclude the prompts, so this says nothing about total token use, cost or latency.
 
 The questions were chosen by the builder. The checks and observations were written after seeing the replies. Each batch shared context. Sampling settings were not controlled, there was no independent grader, and no public chat tier or competing model was tested. The browser exercise lets you review these examples blind. It does not generate new answers or collect votes.
+
+## What changed after the pilot
+
+When a requested output is missing, say so first and give the fix. We applied that rule to both formats. The table above and the offline comparison preserve the **original** run.
+
+We then used [six new requests](handoffs.json) with three fresh agent contexts, one each for the original full skill, revised compact prompt and revised full skill. Each context received the same six requests in a batch. On the three incomplete handoffs the first sentence changed as follows.
+
+| Did the opening sentence name the missing result? | Original skill | Revised compact | Revised skill |
+| --- | --- | --- | --- |
+| Subtitles missing | No | Yes | Yes |
+| Production approval pending | No | Yes | Yes |
+| German translation missing | No | Yes | Yes |
+
+The other three requests checked that a successful delivery stayed straightforward, a time-only answer stayed exact, and a one-sentence update kept the incomplete row count. All three conditions preserved those details. These are targeted regression checks, each run once. This exercise did not test actual upload or deployment tools.
 
 ## Repeat it on a model you care about
 

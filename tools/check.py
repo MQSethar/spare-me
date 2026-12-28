@@ -81,6 +81,24 @@ def audit_pilot():
     return records
 
 
+def audit_handoffs():
+    rows = json.loads(read(ROOT / "evals/handoffs.json"))
+    by_id = {r["id"]: r for r in rows}
+    require(len(rows) == 6 and set(by_id) == {
+        "captions", "deployment", "complete", "clock", "translations", "import"
+    }, "Check the follow-up cases.")
+    for key in ("original_skill", "revised_compact", "revised_skill"):
+        for case, term in (("captions", "subtitles"), ("deployment", "production"),
+                           ("translations", "german")):
+            opening = by_id[case][key].lower().split(". ", 1)[0]
+            require((term in opening) == (key != "original_skill"), f"Review {case} in {key}")
+        require(by_id["clock"][key] == "23:30", f"Clock format in {key}")
+        require("Agenda.pdf" in by_id["complete"][key] and "6" in by_id["complete"][key],
+                f"Delivery detail in {key}")
+        require(all(s in by_id["import"][key] for s in ("19", "20", "invalid")),
+                f"Row counts in {key}")
+
+
 def refresh(path, wanted, sync):
     if path.exists() and read(path) == wanted:
         return
@@ -129,6 +147,7 @@ def main():
     args = parser.parse_args()
     prompt = check_skill()
     records = audit_pilot()
+    audit_handoffs()
     refresh(ROOT / "chatgpt.txt", prompt + "\n", args.sync)
     fence = chr(96) * 3
     embed(ROOT / "README.md", "<!-- prompt:start -->", "<!-- prompt:end -->",
@@ -139,8 +158,11 @@ def main():
     embed(ROOT / "try.html", '<script id="data" type="application/json">',
           "</script>\n<script>", payload, args.sync)
     check_links()
-    check_archive()
-    print(f"OK. {len(prompt)} prompt characters, 48 replies, local links, embedded copies and archive.")
+    if args.sync:
+        print("Copies refreshed. Check the archive after committing the skill.")
+    else:
+        check_archive()
+        print(f"OK. {len(prompt)} prompt characters, 66 replies, local links, embedded copies and archive.")
 
 
 if __name__ == "__main__":
