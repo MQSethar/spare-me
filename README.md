@@ -12,6 +12,8 @@ That’s the idea. Challenge a bad premise, give the number that matters, then s
 
 **Already installed?** Type `@` in ChatGPT and choose **Spare Me**. In Codex use `$spare-me`. In Claude Code use `/spare-me`.
 
+**Does it beat “Be concise”?** Open the [offline demo](try.html?raw=1) and click **Test your model**. Get two matched prompts, run them in fresh chats and shuffle the replies for a friend. Five new cases test a false premise, missing evidence, a tie, a failed delivery and a teaching request.
+
 **Want the installable ZIP?** Download [try.html](try.html?raw=1), open it in a browser and click **Use Spare Me → Download skill ZIP**. You can review [both files](skills/spare-me) before installing.
 
 ## ChatGPT, including Free

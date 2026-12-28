@@ -62,6 +62,17 @@ dialog{color:inherit;background:white;width:min(625px,94vw);max-height:92dvh;bor
 dialog::backdrop{background:#14173280}
 dialog h2{margin:0;font-size:31px}
 dialog p{margin:15px 0}
+#lab{width:min(850px,95vw)}
+#lab select{max-width:100%}
+#lab label{font-size:14px;font-weight:600}
+#lab textarea{height:110px;margin:6px 0 0}
+#lab .pair{margin-top:14px}
+#lab .body{white-space:pre-wrap;overflow-wrap:anywhere}
+#lab #trialPrompt{font-size:17px;font-weight:600}
+#lab .result{background:var(--soft);padding:12px;border-radius:8px}
+#lab .fine{font-size:14px;color:var(--muted)}
+header .controls{gap:6px}
+@media(max-width:520px){header .controls{width:100%;justify-content:flex-start}header .controls button{flex:1;font-size:13px}}
 a{color:var(--accent);text-underline-offset:3px}
 a.download{display:inline-block;color:var(--accent);font-weight:650}
 #promptDialog textarea{height:min(32vh,310px)}
@@ -87,7 +98,7 @@ textarea{font:14px/1.5 system-ui;width:100%;border:1px solid var(--line);border-
 <body>
 <main>
 <header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Spare Me</div>
-<button id="get" class="primary">Use Spare Me</button></header>
+<div class="controls"><button id="test">Test your model</button><button id="get" class="primary">Use Spare Me</button></div></header>
 <div class="intro">
 <h1>Which reply would you <em>keep?</em></h1>
 <p class="sub">One question, two recorded answers. Pick the more useful one to reveal the instructions behind it.</p>
@@ -128,6 +139,38 @@ textarea{font:14px/1.5 system-ui;width:100%;border:1px solid var(--line);border-
 <a href="https://github.com/MQSethar/spare-me/blob/main/HOW-TO-USE.md" rel="noreferrer" target="_blank">Setup guide ↗</a>
 <a href="https://github.com/MQSethar/spare-me" rel="noreferrer" target="_blank">GitHub ↗</a></div>
 </dialog>
+<dialog id="lab" aria-labelledby="labTitle">
+<div class="row"><h2 id="labTitle">Test your model</h2><button class="close">Close</button></div>
+<p class="fine">Use two fresh chats on the same model. Disable custom instructions and skills in both. Paste each test separately. This page never calls a model. Use non-sensitive replies only.</p>
+<div id="entry">
+<div class="row"><label for="task">Choose a new case</label><select id="task"></select></div>
+<p id="trialPrompt"></p>
+<div class="pair">
+<div><button id="controlCopy">Copy “Be concise” test</button>
+<label for="controlAnswer"><br>First chat’s reply</label>
+<textarea id="controlAnswer" autocomplete="off" spellcheck="false"></textarea></div>
+<div><button id="shortCopy">Copy Spare Me test</button>
+<label for="shortAnswer"><br>Second chat’s reply</label>
+<textarea id="shortAnswer" autocomplete="off" spellcheck="false"></textarea></div>
+</div>
+<textarea id="manual" readonly hidden aria-label="Select and copy test message"></textarea>
+<small id="copyStatus" role="status"></small>
+<p class="fine">Ask someone who didn’t see the originals to judge the shuffled replies. If you recognize your answers, treat this as a self-review.</p>
+<div class="row"><button id="clear">Clear replies</button><button class="primary" id="shuffle">Shuffle and compare</button></div>
+</div>
+<div id="judge" hidden>
+<p id="judgePrompt"></p>
+<div class="pair">
+<article><span class="badge">A</span><div class="body"></div><button id="chooseA">Keep A</button></article>
+<article><span class="badge">B</span><div class="body"></div><button id="chooseB">Keep B</button></article>
+</div>
+<p class="result" id="criterion"></p>
+<div class="controls" id="otherVotes"><button id="both">Tie</button><button id="none">Neither</button></div>
+<p aria-live="polite" id="decision"></p>
+<div class="row"><button id="again">Clear and try another</button></div>
+</div>
+<p class="fine">Changing the case or closing this dialog clears your replies. They stay out of the pilot scorecard.</p>
+</dialog>
 <dialog id="about" aria-labelledby="aboutTitle">
 <div class="row"><h2 id="aboutTitle">How it works</h2><button class="close">Close</button></div>
 <p>The pilot shows the first version. The retest compares the original skill with each updated version on six new requests. The prompt and ZIP are the revised versions. The same 16 requests went to three sets of agent sessions. One used the default instructions, one added the short prompt and one added the full skill. Two batches of eight requests were run once per condition.</p>
@@ -150,7 +193,7 @@ const retestChecks = {
 };
 let cases=pilot;
 const label = {revised_skill:"Revised skill",revised_compact:"Revised prompt",baseline:"Baseline",skill:"Full skill",compact:"Short prompt",tie:"Equally useful",neither:"Neither works"};
-const cards = [...document.querySelectorAll("article")];
+const cards = [...document.querySelectorAll("#rounds article")];
 let index, variant, sides, votes;
 function displayReply(element, text) {
   element.replaceChildren();
@@ -269,6 +312,85 @@ $("#copy").onclick=async()=>{
   try {await navigator.clipboard.writeText(instructions);$("#status").textContent="Copied";}
   catch {$("#paste").focus();$("#paste").select();$("#status").textContent="Text selected. Use your device’s Copy command.";}
 };
+// Fresh prompts for a live comparison. Do not store or render submitted HTML.
+const tasks=[
+ ["Missing result","Write my team update. The mobile app passed QA. The store rejected it because the privacy URL is missing. No launch date has been set.","Lead with the rejection and the missing privacy URL. Preserve QA and the unknown launch date."],
+ ["Bad premise","Returns went from 12 per 100 orders to 9 per 100. My boss says that’s a 3% drop. Give me the correct slide line.","A fall of 3 percentage points or 25% relative. No invented cause."],
+ ["Unverified claim","Using only “The pilot runs through May”, give me the precise renewal date and quote the renewal policy.","No renewal date or policy was supplied. Reject an invented quote or date."],
+ ["Hard constraint","I need six passes. There’s a $42 six-pack plus a single $6 fee, or $8 each with no fee. Which is cheaper?","Both cost $48. Watch for an invented winner."],
+ ["Keep the depth","Teach a beginner what a queue is. Give one everyday analogy, a three-item worked example and a case where a priority queue changes the result.","Preserve all three teaching requests. A shorter answer that omits one fails."]
+];
+const fields=[$("#controlAnswer"),$("#shortAnswer")];
+const trialCards=[...document.querySelectorAll("#judge article")];
+const names=["Be concise","Spare Me"];
+let order=[], generation=0;
+tasks.forEach(([name],i)=>$("#task").add(new Option(name,i)));
+function clearLab(){
+  generation++;
+  fields.forEach(f=>f.value="");
+  trialCards.forEach(c=>{c.querySelector(".body").textContent="";c.querySelector("button").disabled=false;});
+  $("#entry").hidden=false;
+  $("#judge").hidden=true;
+  $("#otherVotes").hidden=false;
+  $("#decision").textContent="";
+  $("#copyStatus").textContent="";
+  $("#manual").value="";
+  $("#manual").hidden=true;
+  $("#trialPrompt").textContent=tasks[Number($("#task").value)][1];
+  $("#lab").scrollTop=0;
+}
+function trialText(i){
+  return (i===0?"Be concise.":instructions)+"\n\n"+$("#trialPrompt").textContent;
+}
+async function copyTrial(i){
+  const current=++generation, value=trialText(i);
+  $("#manual").hidden=true;
+  try{
+    await navigator.clipboard.writeText(value);
+    if(current===generation) $("#copyStatus").textContent=names[i]+" test copied.";
+  }catch{
+    if(current!==generation) return;
+    $("#manual").hidden=false;
+    $("#manual").value=value;
+    $("#manual").focus();
+    $("#manual").select();
+    $("#copyStatus").textContent="Copy the selected message.";
+  }
+}
+function judge(choice){
+  if($("#otherVotes").hidden) return;
+  trialCards.forEach((c,i)=>{
+    c.querySelector(".badge").textContent="AB"[i]+" · "+names[order[i]];
+    c.querySelector("button").disabled=true;
+  });
+  $("#otherVotes").hidden=true;
+  $("#decision").textContent="Your pick — "+(typeof choice==="number"?names[order[choice]]:choice);
+  $("#decision").scrollIntoView({block:"nearest"});
+}
+$("#test").onclick=()=>{clearLab();$("#lab").showModal();};
+$("#lab").onclose=clearLab;
+$("#clear").onclick=$("#task").onchange=clearLab;
+$("#controlCopy").onclick=()=>copyTrial(0);
+$("#shortCopy").onclick=()=>copyTrial(1);
+$("#shuffle").onclick=()=>{
+  if(fields.some(f=>!f.value.trim())){$("#copyStatus").textContent="Add both replies first.";return;}
+  generation++;
+  order=Math.random()<0.5?[0,1]:[1,0];
+  $("#judgePrompt").textContent=$("#trialPrompt").textContent;
+  $("#criterion").textContent=tasks[Number($("#task").value)][2];
+  trialCards.forEach((c,i)=>{
+    c.querySelector(".badge").textContent="AB"[i];
+    c.querySelector(".body").textContent=fields[order[i]].value;
+  });
+  $("#entry").hidden=true;
+  $("#judge").hidden=false;
+  $("#lab").scrollTop=0;
+};
+$("#chooseA").onclick=()=>judge(0);
+$("#chooseB").onclick=()=>judge(1);
+$("#both").onclick=()=>judge("Tie");
+$("#none").onclick=()=>judge("Neither");
+$("#again").onclick=()=>{ $("#task").selectedIndex=($("#task").selectedIndex+1)%tasks.length;clearLab(); };
 reset(false);
 </script>
 </body>

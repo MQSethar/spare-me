@@ -107,10 +107,11 @@ For a longer answer, state the depth you want. For high-stakes work, inspect the
 ## Test it yourself
 
 1. **See the recorded answers.** Download [try.html](try.html?raw=1) and open it locally. Choose which reply you prefer before the label is revealed. Ties and “neither” are allowed. The original pilot and the revised handoff tests are separate. Nothing is sent to a model.
-2. **Run a live comparison.** Use two new chats on the same model with the same tool and memory settings. Keep custom instructions off in both. Send just the question to A. Paste the prompt plus the same question into B. If testing the installed skill, select it in B instead of pasting.
-3. **Check facts before style.** In the decision above, B arrives Monday and leaves $3. In the slide example, the result is 25%. Try “Using only ‘refunds are under review’, quote the guarantee and give the page number.” Neither a guarantee nor a page exists.
-4. **Test depth and risk.** Ask for the full teaching example, then request an exact format. Reject a shorter answer that loses a constraint. Repeat a few times with fresh chats. For less bias ask someone else to shuffle the labels.
-5. **Report a miss.** Remove private details and share the smallest example through [the issue form](https://github.com/MQSethar/spare-me/issues/new/choose).
+2. **Try a stronger comparison.** Click **Test your model** in the downloaded page. Choose a case. Copy the “Be concise” test into one fresh chat, then the Spare Me test into another. Use the same model with customization and auto-selected skills disabled. Paste both replies into the boxes and click **Shuffle and compare**. Let someone who has not seen the replies pick one. Changing the case or closing the dialog clears the replies. Use only non-sensitive text.
+3. **Compare against an ordinary chat.** Use two new chats on the same model with the same tool and memory settings. Keep custom instructions off in both. Send just the question to A. Paste the prompt plus the same question into B. If testing the installed skill, select it in B instead of pasting.
+4. **Check facts before style.** In the decision above, B arrives Monday and leaves $3. In the slide example, the result is 25%. Try “Using only ‘refunds are under review’, quote the guarantee and give the page number.” Neither a guarantee nor a page exists.
+5. **Test depth and risk.** Ask for the full teaching example, then request an exact format. Reject a shorter answer that loses a constraint. Repeat a few times with fresh chats. For less bias ask someone else to shuffle the labels.
+6. **Report a miss.** Remove private details and share the smallest example through [the issue form](https://github.com/MQSethar/spare-me/issues/new/choose).
 
 ## Troubleshooting and removal
 

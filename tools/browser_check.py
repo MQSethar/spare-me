@@ -12,6 +12,24 @@ TEST = """
 function expect(ok, message) { if (!ok) throw new Error(message); }
 try {
   const click = s => document.querySelector(s).click();
+  click("#test");
+  expect($("#lab").open && tasks.length === 5, "trial dialog");
+  for (let i=0; i<tasks.length; i++) {
+    expect(trialText(0).startsWith("Be concise."+String.fromCharCode(10,10)) && trialText(1).startsWith(instructions), "conditions");
+    expect(trialText(0).endsWith(tasks[i][1]) && trialText(1).endsWith(tasks[i][1]), "same question");
+    click("#shuffle");
+    expect($("#judge").hidden, "empty entries");
+    fields[0].value="<img src=x>";
+    fields[1].value="Test answer";
+    click("#shuffle");
+    expect(!$("#judge").hidden && !$("#judge img") && !$("#lab").querySelector("script"), "plain text");
+    expect($("#lab").scrollWidth <= $("#lab").clientWidth, "lab overflow");
+    click(["#chooseA","#chooseB","#both","#none","#chooseA"][i]);
+    expect($("#decision").textContent.includes("Your pick"), "trial verdict");
+    click("#again");
+    expect(fields.every(f=>!f.value) && trialCards.every(c=>!c.querySelector(".body").textContent), "cleared");
+  }
+  click("#lab .close");
   click("#get");
   expect($("#promptDialog").open && $("#paste").value.length > 1000, "prompt");
   expect($("#download").href.startsWith("data:application/zip;base64,UEsD"), "zip");
