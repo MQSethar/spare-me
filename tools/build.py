@@ -9,7 +9,8 @@ import zipfile
 from check import ROOT, check_skill, read, require, upload_package
 
 SITE = ROOT / "_site"
-SKILL_FILES = ("skills/spare-me/SKILL.md", "skills/spare-me/agents/openai.yaml")
+SKILL_FILES = ("skills/spare-me/SKILL.md", "skills/spare-me/agents/openai.yaml",
+               "skills/spare-me/assets/icon.svg")
 OPENAI = ("plugin.json", ".codex-plugin/plugin.json")
 CLAUDE = (".claude-plugin/plugin.json",)
 
@@ -17,13 +18,26 @@ CLAUDE = (".claude-plugin/plugin.json",)
 def validate():
     check_skill()
     manifest = json.loads(read(ROOT / "plugin.json"))
-    require(manifest["name"] == "spare-me" and manifest["version"], "Plugin id or version missing")
+    require(manifest["name"] == "spare-me" and manifest["version"] == "1.0.0", "Plugin id or version missing")
+    require(manifest["author"]["name"] == "Qasim Sethar", "Check author")
+    interface = manifest["extensions"]["com.openai"]["interface"]
+    require(interface["developerName"] == manifest["author"]["name"] and
+            interface == json.loads(read(ROOT / OPENAI[1]))["interface"], "OpenAI metadata drift")
+    for path in (".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json"):
+        data = json.loads(read(ROOT / path))
+        for field in ("name", "version", "description"):
+            require(data[field] == manifest[field], f"{path} {field} drifted")
+        if "logo" in data:
+            require(data["author"] == manifest["author"] and data["logo"] == "assets/icon.svg",
+                    f"Wrong identity in {path}")
+    for name in ("skills/spare-me/assets/icon.svg", ".claude-plugin/icon.svg"):
+        require(read(ROOT / name) == read(ROOT / "assets/icon.svg"), f"Logo mismatch in {name}")
     for filename in OPENAI + CLAUDE:
         spec = json.loads(read(ROOT / filename))
         for field in ("name", "version", "description", "author", "repository", "homepage", "license"):
             require(spec[field] == manifest[field], f"Inconsistent {field} in {filename}")
         require(set(spec) <= {"$schema", "name", "version", "description", "author",
-                              "repository", "homepage", "license", "interface", "skills"},
+                              "repository", "homepage", "license", "interface", "skills", "extensions"},
                 f"Unexpected capability in {filename}")
     for folder, source in ((".agents/plugins", {"source": "local", "path": "./"}),
                            (".claude-plugin", "./")):
@@ -37,6 +51,8 @@ def plugin(manifests):
     files = {path: path for path in (*manifests, *SKILL_FILES, "LICENSE")}
     if manifests == CLAUDE:
         files[".claude-plugin/icon.svg"] = ".claude-plugin/icon.svg"
+    if manifests == OPENAI:
+        files["assets/icon.png"] = "assets/icon.png"
     files["README.md"] = "prompts/plugin-readme.md"
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w") as archive:
@@ -44,11 +60,11 @@ def plugin(manifests):
             member = zipfile.ZipInfo(path, (2026, 1, 1, 0, 0, 0))
             member.create_system = 3
             member.external_attr = 0o100644 << 16
-            archive.writestr(member, read(ROOT / files[path]).encode())
+            archive.writestr(member, (ROOT / files[path]).read_bytes())
     with zipfile.ZipFile(payload) as archive:
         require(archive.namelist() == list(files) and archive.testzip() is None, "Corrupt plugin")
         for path in files:
-            require(archive.read(path).decode() == read(ROOT / files[path]), f"Check {path}")
+            require(archive.read(path) == (ROOT / files[path]).read_bytes(), f"Check {path}")
     return payload.getvalue()
 
 

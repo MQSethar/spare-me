@@ -16,10 +16,12 @@ fi
 npx --yes skills add "$source_path" --skill spare-me -a codex -a claude-code -a gemini-cli \
   -a opencode -a cursor -a antigravity -a github-copilot --copy -y
 for path in .agents/skills .claude/skills; do
-  cmp "$root/skills/spare-me/SKILL.md" "$path/spare-me/SKILL.md"
+  for name in SKILL.md agents/openai.yaml assets/icon.svg; do
+    cmp "$root/skills/spare-me/$name" "$path/spare-me/$name"
+  done
 done
 echo "OK. Installed matching skills from $source_path."
-npx --yes @anthropic-ai/claude-code plugin validate "$root"
+npx --yes @anthropic-ai/claude-code plugin validate "$root" --profile directory --strict
 npx --yes @anthropic-ai/claude-code plugin validate "$root/.claude-plugin/marketplace.json"
 unzip -q "$root/_site/spare-me-claude.zip" -d "$work/upload"
 npx --yes @anthropic-ai/claude-code plugin validate "$work/upload"

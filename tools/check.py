@@ -26,7 +26,7 @@ def read(path):
 
 
 def check_skill():
-    allowed = {"SKILL.md", "agents/openai.yaml"}
+    allowed = {"SKILL.md", "agents/openai.yaml", "assets/icon.svg"}
     paths = list(SKILL.rglob("*"))
     require(not SKILL.is_symlink() and not any(p.is_symlink() for p in paths),
             "Remove symlinks from the installed skill.")
@@ -150,7 +150,7 @@ def upload_package():
     # Fixed ZIP metadata keeps the page identical across machines and Python versions.
     data = io.BytesIO()
     with zipfile.ZipFile(data, "w", compression=zipfile.ZIP_STORED) as archive:
-        for name in ("SKILL.md", "agents/openai.yaml"):
+        for name in ("SKILL.md", "agents/openai.yaml", "assets/icon.svg"):
             member = zipfile.ZipInfo("spare-me/" + name, (2026, 1, 1, 0, 0, 0))
             member.create_system = 3
             member.external_attr = 0o100644 << 16
@@ -169,7 +169,7 @@ def check_archive():
         ["git", "archive", "--format=zip", "HEAD:skills", "spare-me"], cwd=ROOT)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         files = {n for n in archive.namelist() if not n.endswith("/")}
-        require(files == {"spare-me/SKILL.md", "spare-me/agents/openai.yaml"}, "Wrong ZIP layout.")
+        require(files == {"spare-me/SKILL.md", "spare-me/agents/openai.yaml", "spare-me/assets/icon.svg"}, "Wrong ZIP layout.")
         for name in files:
             require(archive.read(name).decode().replace("\r\n", "\n") == read(ROOT / "skills" / name),
                     f"Commit edits before packaging {name}")

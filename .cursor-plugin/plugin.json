@@ -1,0 +1,15 @@
+{
+  "name": "spare-me",
+  "version": "1.0.0",
+  "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+  "author": {
+    "name": "Qasim Sethar",
+    "url": "https://github.com/MQSethar"
+  },
+  "homepage": "https://mqsethar.github.io/spare-me/",
+  "repository": "https://github.com/MQSethar/spare-me",
+  "license": "MIT",
+  "displayName": "Spare Me",
+  "logo": "assets/icon.svg",
+  "skills": "./skills/"
+}

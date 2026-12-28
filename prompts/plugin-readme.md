@@ -1,11 +1,11 @@
 # Spare Me
 
-Ask for a clear answer that keeps critical details, corrects a mistaken premise and puts safeguards before actions. Select Spare Me from your skill menu or ask for it by name.
+Ask for one command and get one command. Ask for a lesson and get the detail you need.
 
-Try “Our signup rate rose from 4% to 5%. Give me one accurate line for a slide.”
+Select Spare Me in the skill menu. Try “Look through the whole manual and give me just the steps for my laptop.” Check important claims against the source.
 
-The change is one percentage point, or 25% relative growth. Check important statements against the source. This plugin supplies instructions only. It adds no tools, permissions, hooks or network connections.
+This plugin adds instructions. It has no network connection, account, hooks or tools of its own.
 
-In recent Claude Code versions you can also install directly with `/plugin install spare-me --marketplace MQSethar/spare-me`.
+In Claude Code you can install with `/plugin install spare-me --marketplace MQSethar/spare-me`.
 
-[Guide and updates](https://github.com/MQSethar/spare-me/blob/main/HOW-TO-USE.md) · MIT
+[Setup and help](https://mqsethar.github.io/spare-me/guide.html) · Qasim Sethar · Version 1 · MIT

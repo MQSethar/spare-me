@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "spare-me",
+  "displayName": "Spare Me",
+  "version": "1.0.0",
+  "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Show me the quickest way to set this up on my device.",
+    "Check my plan. What could change the decision?",
+    "Rewrite this in my voice. Keep the deadline and exceptions."
+  ],
+  "author": {
+    "name": "Qasim Sethar",
+    "url": "https://github.com/MQSethar"
+  }
+}

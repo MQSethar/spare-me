@@ -1,16 +1,16 @@
 {
   "name": "spare-me",
   "owner": {
-    "name": "MQSethar",
+    "name": "Qasim Sethar",
     "url": "https://github.com/MQSethar"
   },
+  "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
   "plugins": [
     {
       "name": "spare-me",
       "source": "./",
-      "description": "Get a direct answer, check weak assumptions and surface important risks before acting.",
+      "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
       "category": "productivity"
     }
-  ],
-  "description": "Spare Me for direct answers, independent judgment and clearer handoffs."
+  ]
 }
