@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spare Me"
+  short_description: "Get a direct answer without losing key facts"
+  default_prompt: "Use $spare-me to give me a clear recommendation and the one fact that could change it."
