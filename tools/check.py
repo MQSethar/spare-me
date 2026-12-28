@@ -1,0 +1,150 @@
+"""Check the portable skill, embedded copies and historical pilot. Python 3.10+."""
+
+import argparse
+import html
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills/spare-me"
+PILOT = ROOT / "evals/pilot.json"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def check_skill():
+    allowed = {"SKILL.md", "agents/openai.yaml"}
+    paths = list(SKILL.rglob("*"))
+    require(not SKILL.is_symlink() and not any(p.is_symlink() for p in paths),
+            "Remove symlinks from the installed skill.")
+    require({p.relative_to(SKILL).as_posix() for p in paths if p.is_file()} == allowed,
+            "Unexpected or missing file in the installed skill.")
+    # The project's intentionally narrow front matter uses two single-line strings.
+    header = re.fullmatch(
+        r"---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n\n# Spare Me\n\n(.+)",
+        read(SKILL / "SKILL.md"), re.S)
+    require(header, "Check the skill header, title and blank lines.")
+    name, description, body = header.groups()
+    require(name == SKILL.name and len(name) <= 64, "Skill name must match directory.")
+    require(0 < len(description) <= 1024 and ": " not in description and " #" not in description,
+            "Use a short, plain, one-line description.")
+    require("TODO" not in body and len(body.splitlines()) < 150, "Review skill length or TODOs.")
+    require("$" + name in read(SKILL / "agents/openai.yaml"), "Check default prompt.")
+    prompt, boundary, _ = body.partition("\n## ")
+    require(boundary and 0 < len(prompt.strip()) + 1 <= 1500, "Check prompt length or section break.")
+    return prompt.strip()
+
+
+def audit_pilot():
+    records = json.loads(read(PILOT))
+    variants = ("baseline", "compact", "skill")
+    fields = {"id", "prompt", "check", *variants}
+    require(len(records) == len({r["id"] for r in records}) == 16, "Expected 16 unique cases.")
+    for row in records:
+        require(set(row) == fields and all(isinstance(s, str) and s.strip() for s in row.values()),
+                f"Bad pilot record {row.get('id')}")
+    rows = {r["id"]: r for r in records}
+    totals = []
+    for key in variants:
+        answers = [r[key] for r in records]
+        total = sum(map(len, answers))
+        shorter = sum(len(r[key]) < len(r["baseline"]) for r in records)
+        equal = sum(len(r[key]) == len(r["baseline"]) for r in records)
+        totals.append((total, shorter, equal))
+        delta = (totals[0][0] - total) / totals[0][0] * 100
+        print(f"{key:9} {total:,} characters, {delta:.1f}% fewer, {shorter} shorter, {equal} equal")
+        result = json.loads(rows["json"][key])
+        require(result == {"subtotal": 54, "tax": 5.4, "total": 61.4}, f"{key} ticket totals")
+        for case, tokens in {
+            "exception": ["17:00 UTC", "12:00 UTC", "Monday", "Friday", "scholarship"],
+            "rounding": ["48 seconds", "99.90%"],
+            "growth": ["25%"],
+            "partial": ["results.csv", "Inter", "26"],
+            "delivery": ["Buy B", "$3"],
+        }.items():
+            require(all(t.lower() in rows[case][key].lower() for t in tokens),
+                    f"Review recorded facts in {case} / {key}")
+    require(totals == [(2839, 0, 16), (2338, 11, 1), (2222, 12, 2)],
+            "The historical pilot has changed. Keep new experiments separate.")
+    return records
+
+
+def refresh(path, wanted, sync):
+    if path.exists() and read(path) == wanted:
+        return
+    require(sync, f"Stale {path.name}. Run python3 tools/check.py --sync")
+    path.write_text(wanted, encoding="utf-8", newline="\n")
+
+
+def embed(path, start, end, replacement, sync):
+    text = read(path)
+    require(text.count(start) == text.count(end) == 1, f"Missing or duplicate markers in {path}")
+    left, right = text.split(start)
+    _, right = right.split(end)
+    refresh(path, left + start + replacement + end + right, sync)
+
+
+def check_links():
+    for folder in (ROOT, ROOT / "docs", ROOT / "evals", SKILL):
+        for path in folder.glob("*.md"):
+            for link in re.findall(r"\]\(([^ )]+)\)", read(path)):
+                if link.startswith("https://"):
+                    continue
+                dest, _, fragment = html.unescape(link).partition("#")
+                target = (path.parent / dest.split("?")[0]).resolve() if dest else path
+                require(target.is_relative_to(ROOT) and target.exists(), f"Bad link {link} in {path}")
+                if fragment:
+                    heads = re.findall(r"^#+ (.+)$", read(target), re.M)
+                    ids = [re.sub(r"[^\w -]", "", s.lower()).replace(" ", "-") for s in heads]
+                    require(fragment in ids, f"Missing section {link} in {path}")
+
+
+def check_archive():
+    # Run the exact packaging operation in memory. Git archive uses committed files.
+    raw = subprocess.check_output(
+        ["git", "archive", "--format=zip", "HEAD:skills", "spare-me"], cwd=ROOT)
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        files = {n for n in archive.namelist() if not n.endswith("/")}
+        require(files == {"spare-me/SKILL.md", "spare-me/agents/openai.yaml"}, "Wrong ZIP layout.")
+        for name in files:
+            require(archive.read(name).decode().replace("\r\n", "\n") == read(ROOT / "skills" / name),
+                    f"Commit edits before packaging {name}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync", action="store_true", help="Refresh the prompt and offline comparison.")
+    args = parser.parse_args()
+    prompt = check_skill()
+    records = audit_pilot()
+    refresh(ROOT / "chatgpt.txt", prompt + "\n", args.sync)
+    fence = chr(96) * 3
+    embed(ROOT / "README.md", "<!-- prompt:start -->", "<!-- prompt:end -->",
+          "\n" + fence + "text\n" + prompt + "\n" + fence + "\n", args.sync)
+    payload = json.dumps({"prompt": prompt, "cases": records}, ensure_ascii=False,
+                         separators=(",", ":")).replace("<", r"\u003c")
+    # The page also contains a second script. Bound the replacement to the data element.
+    embed(ROOT / "try.html", '<script id="data" type="application/json">',
+          "</script>\n<script>", payload, args.sync)
+    check_links()
+    check_archive()
+    print(f"OK. {len(prompt)} prompt characters, 48 replies, local links, embedded copies and archive.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Check failed: {error}")

@@ -1,0 +1,67 @@
+"""Exercise the local comparison in headless Chrome without third-party packages."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+TEST = """
+<script>
+function expect(ok, message) { if (!ok) throw new Error(message); }
+try {
+  const click = s => document.querySelector(s).click();
+  click("#get");
+  expect($("#promptDialog").open && $("#paste").value.length > 1000, "prompt");
+  click("#promptDialog .close");
+  click("#method");
+  expect($("#about").open, "method");
+  click("#about .close");
+  for (const mode of ["skill", "compact"]) {
+    $("#mode").value = mode;
+    $("#mode").dispatchEvent(new Event("change"));
+    for (let i = 0; i < 16; i++) {
+      expect($("#question").textContent === cases[i].prompt, "request " + i);
+      expect(document.documentElement.scrollWidth <= window.innerWidth, "overflow " + i);
+      expect(cards[0].querySelector(".badge").textContent === "Reply A", "hidden labels");
+      expect(cards.every(card => card.querySelector(".body").textContent.length), "missing reply");
+      click(["article:first-child button", "article:last-child button", "#tie", "#neither"][i % 4]);
+      expect(!$("#review").hidden && $("#check").textContent === cases[i].check, "review");
+      expect(cards.every(card => card.querySelector(".badge").textContent.includes(" · ")), "labels");
+      expect(document.documentElement.scrollWidth <= window.innerWidth, "review overflow " + i);
+      click("#next");
+    }
+    const scores = [...document.querySelectorAll("#scores b")].map(b => Number(b.textContent));
+    expect(scores.length === 4 && scores[2] === 4 && scores[3] === 4, "scores");
+    expect(scores.reduce((a,b) => a+b, 0) === 16 && !$("#summary").hidden, "total");
+    click("#reset");
+    expect($("#question").textContent === cases[0].prompt && $("#summary").hidden, "reset");
+  }
+  document.body.textContent = "BROWSER_PASS";
+} catch (error) { document.body.textContent = "BROWSER_FAIL " + error; }
+</script>
+"""
+
+
+def main():
+    browser = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
+    if not browser:
+        raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
+    page = (ROOT / "try.html").read_text(encoding="utf-8")
+    with TemporaryDirectory() as work:
+        target = Path(work) / "test.html"
+        target.write_text(page.replace("</body>", TEST + "</body>"), encoding="utf-8")
+        for width in (390, 1280):
+            run = subprocess.run([
+                browser, "--headless", "--disable-gpu", "--disable-background-networking",
+                "--no-first-run", f"--user-data-dir={work}/profile", "--dump-dom",
+                f"--window-size={width},850", target.as_uri()
+            ], capture_output=True, timeout=40, text=True, encoding="utf-8")
+            if run.returncode or "<body>BROWSER_PASS" not in run.stdout:
+                raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
+            print(f"{width}px passed both variants.")
+
+
+if __name__ == "__main__":
+    main()

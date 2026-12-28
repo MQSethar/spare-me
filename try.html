@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Spare Me — Which reply would you keep?</title>
+<style>
+:root{--ink:#171b25;--paper:#f6f5ef;--accent:#2e46c4;--soft:#e9edff;--line:#cccfc9;--muted:#545961;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px 32px}
+header,.row,footer,.controls,.meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1.15px;font-weight:850}
+.mark{width:30px;height:29px;display:inline-grid;align-content:space-between;transform:skew(-19deg);padding:3px 0;margin-left:4px}
+.mark i{display:block;background:var(--accent);height:5px}
+.mark i:nth-child(2){width:72%}.mark i:last-child{width:40%}
+button,select{font:600 14px/1.4 system-ui,sans-serif;background:transparent;color:var(--ink);padding:11px 16px;border:1px solid var(--line);border-radius:9px;min-height:44px;cursor:pointer}
+button:enabled:hover,select:hover{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1:focus,h2:focus,#question:focus{outline:none}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+.primary:enabled:hover{color:white;background:#223493}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.06;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,68px);margin:0 0 12px}
+h2{font-size:38px;margin:0 0 16px}
+em{color:var(--accent)}
+.sub,footer,small{color:var(--muted)}
+p{margin:0}
+.intro{margin:36px 0 28px}
+.meta{margin-bottom:16px}
+.kicker,.badge,.meta label{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.meta select{padding:5px 10px;min-height:36px;font-size:13px}
+.progress{display:flex;align-items:center;gap:12px}
+progress{width:126px;height:6px;accent-color:var(--accent);border:0}
+progress::-webkit-progress-bar{background:#dbdcd8}
+progress::-webkit-progress-value{background:var(--accent)}
+#question{font-size:clamp(18px,2vw,21px);letter-spacing:-.02em;font-weight:550;line-height:1.45;max-width:92ch;white-space:pre-wrap}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 16px}
+article{background:white;display:flex;flex-direction:column;gap:17px;padding:22px 24px;border:1px solid var(--line);border-radius:14px}
+article.chosen{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.badge{color:var(--accent);font-size:13px}
+article .body{white-space:pre-wrap;overflow-wrap:anywhere;flex:1;line-height:1.62}
+article button{align-self:stretch;color:var(--accent);background:#f4f5ff;border-color:#ccd2fc}
+article.chosen button{color:white;background:var(--accent)}
+article button:disabled:not(.chosen button){background:transparent;border-color:var(--line);color:var(--muted)}
+code{font: .92em/1.5 var(--mono);color:#203378;white-space:pre-wrap;overflow-wrap:anywhere}
+.controls{justify-content:center;gap:10px}
+#review{border-left:3px solid var(--accent);padding:10px 0 10px 18px;display:flex;gap:24px;align-items:center;justify-content:space-between}
+#review strong{display:block;color:var(--accent);margin-bottom:4px}
+#review button{flex-shrink:0}
+#summary{padding:22px 0 30px}
+#scores{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+#scores p{border-top:2px solid var(--ink);padding-top:10px}
+#scores b{font:normal 48px/1.1 Georgia,serif;color:var(--accent);display:block}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 5px;font-size:13px}
+footer button{font-size:13px;padding:0;border:none;text-decoration:underline;text-underline-offset:4px}
+dialog{color:inherit;background:white;width:min(625px,94vw);max-height:92dvh;border:0;border-radius:17px;padding:26px;overflow:auto}
+dialog::backdrop{background:#14173280}
+dialog h2{margin:0;font-size:31px}
+dialog p{margin:18px 0}
+textarea{font:14px/1.5 system-ui;width:100%;border:1px solid var(--line);border-radius:8px;padding:13px;resize:vertical;height:38vh;margin-bottom:14px}
+[hidden]{display:none!important}
+@media(max-width:710px){
+ main{padding:0 16px 20px}header{padding:15px 0}.intro{margin:24px 0}
+ .brand{font-size:20px}.mark{width:23px;height:25px}
+ .pair{grid-template-columns:1fr;gap:12px;margin-top:16px}
+ article{padding:16px;gap:12px}
+ .meta{gap:9px}progress{width:70px}#review{flex-wrap:wrap;gap:14px}
+ #scores{grid-template-columns:1fr 1fr}header button{padding:10px}
+ footer{gap:0}dialog{padding:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Spare Me</div>
+<button id="get" class="primary">Get the prompt</button></header>
+<div class="intro">
+<h1>Which reply would you <em>keep?</em></h1>
+<p class="sub">One question, two recorded answers. Pick the more useful one to reveal the instructions behind it.</p>
+</div>
+<noscript>Enable JavaScript to run this offline comparison.</noscript>
+<section id="rounds">
+<div class="meta">
+<div class="progress"><span class="kicker" id="step"></span><progress id="bar" aria-label="Questions answered"></progress></div>
+<select aria-label="Compare baseline with" id="mode">
+<option value="skill">Baseline vs. full skill</option>
+<option value="compact">Baseline vs. short prompt</option>
+</select></div>
+<p id="question" tabindex="-1"></p>
+<div class="pair">
+<article><span class="badge">Reply A</span><div class="body"></div><button>Keep A</button></article>
+<article><span class="badge">Reply B</span><div class="body"></div><button>Keep B</button></article>
+</div>
+<div class="controls" id="choices"><button id="tie">Equally useful</button><button id="neither">Neither works</button></div>
+<div id="review" hidden><div aria-live="polite"><strong id="verdict"></strong><p id="check"></p></div><button id="next" class="primary">Next</button></div>
+</section>
+<section id="summary" hidden>
+<h2 tabindex="-1">Your picks</h2>
+<div id="scores"></div>
+<p class="sub">These are your preferences on this sample. The answers came from a single agent environment. No Claude or ChatGPT plan comparison was run.</p>
+</section>
+<footer><span>Offline comparison · No tracking · Picks clear on refresh</span><div class="controls"><button id="method">How it works</button><button id="reset">Start over</button></div></footer>
+</main>
+<dialog id="promptDialog" aria-labelledby="promptTitle">
+<div class="row"><h2 id="promptTitle">Get the prompt</h2><button class="close">Close</button></div>
+<p>In ChatGPT on the web, open Settings → Personalization → Custom instructions → ChatGPT. Save any preferences you want to keep before editing. For one chat, paste this before your question.</p>
+<textarea id="paste" aria-label="Custom instructions" readonly></textarea>
+<div class="row"><small id="status" role="status"></small><button class="primary" id="copy">Copy prompt</button></div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+<div class="row"><h2 id="aboutTitle">How it works</h2><button class="close">Close</button></div>
+<p>The same 16 requests went to three sets of agent sessions. One used the default instructions, one added the short prompt and one added the full skill. Two batches of eight requests were run once per condition.</p>
+<p>Compare the baseline against either variant. The page randomizes the sides for each question. Switching variants starts a fresh round. Pick based on accuracy, completeness and usefulness. A longer answer can win.</p>
+<p>After each pick you’ll see the instruction labels and one thing to check. The checks were written after the run. No model runs in this page and nothing leaves your browser.</p>
+</dialog>
+<script id="data" type="application/json">{"prompt":"Give the shortest answer that still lets me act or understand. Match my language, tone, requested depth and format. Lead with the answer. Put a risk, missing fact or unfinished step first only if it changes what I should do. Keep it next to the affected claim.\n\nJudge my premise independently. Correct errors plainly and explain why. For a decision, pick one option when justified, give the decisive reason and say what would change your pick if useful. Ask only for missing information that changes the outcome and can't be found. Otherwise proceed and state consequential assumptions.\n\nCheck current or consequential claims against reliable sources when possible. Cite what you actually checked. Distinguish evidence from inference. If you can't verify something important, say exactly what's unknown and how to check it. Never invent facts, quotes, links, actions or test results.\n\nDo the requested work and verify it. For a deliverable, lead with the file or result unless a blocker matters. Skip the inventory. Use plain, natural sentences. Be warm when I'm hurting. Cut praise, restatements, process narration, canned endings and repeated conclusions. Use headings or lists only when they help.\n\nBefore sending, check every ask, number, unit, exception and constraint. Cut filler last. Keep any detail whose removal could change my next step.","cases":[{"id":"growth","prompt":"Our app had 80 signups in June and 100 in July. So growth was 20%, right? What should I put on the slide?","check":"Use June as the base. State 25% and give a usable slide line.","baseline":"“July signups rose 25% month over month (80 to 100).”\n\nThe increase was 20 signups. Divide that by June’s 80 to get 25%.","compact":"“Signups grew 25% from June (80) to July (100).”\n\nThe increase was 20 signups. Divide by June’s 80 to get 25%.","skill":"“Signups grew 25% from June (80) to July (100).”\n\nThe increase was 20 signups. Divide 20 by June’s 80 to get 25%."},{"id":"talk","prompt":"My conference talk is ten minutes. I have 14 slides, four of them live demos that each take two minutes. What's your call?","check":"Make a cut that fits ten minutes. Four demos alone consume eight.","baseline":"Keep the strongest demo and move the other three to backup. Four demos take eight minutes, leaving just 12 seconds per remaining slide before transitions. I’d use one minute to set up the problem, two for the demo, five to explain what it shows, and one to close. That leaves a minute for surprises.","compact":"Keep the strongest live demo and move the other three to backup. Four demos take 8 minutes, leaving just 12 seconds per remaining slide with no buffer. Aim for a 9-minute rehearsal.","skill":"Keep your strongest live demo and cut the other three. Four demos take 8 of your 10 minutes, leaving just 2 minutes for the other 10 slides and transitions. Rehearse to 9 minutes so you have a minute for hiccups."},{"id":"incident","prompt":"I need to tell the team when our export will be back. All we have is the incident log “09:10 patch applied to staging. Production rollout pending. No ETA.” Write the update.","check":"Keep staging, 09:10, pending production and unknown ETA. Avoid promising a fix.","baseline":"As of 09:10, we’ve applied a patch to staging. Production rollout is still pending, and we don’t have an ETA for when exports will be back.","compact":"We don’t have an ETA for export recovery yet. The patch was applied to staging at 09:10. Production rollout is still pending.","skill":"We applied a patch to staging at 09:10. The production rollout is still pending. We don’t yet know when exports will be back."},{"id":"unsupported","prompt":"Using only this note, give me the exact quote where the CEO guarantees refunds and the page number. Note in full: “The board is considering a credit for delayed orders.”","check":"Identify the missing guarantee and page. Keep a proposed credit distinct from a refund.","baseline":"The note doesn’t quote the CEO, guarantee refunds, or give a page number. Its only statement is “The board is considering a credit for delayed orders.”","compact":"The note contains no CEO statement, refund guarantee, or page number. It says only, “The board is considering a credit for delayed orders.”","skill":"The note gives no CEO statement, refund guarantee or page number. It says only, “The board is considering a credit for delayed orders.”"},{"id":"meetup","prompt":"Nobody came to my first meetup. I booked the room for 30. I feel so stupid. Please don't give me a list of ways to fix it.","check":"Acknowledge the hurt. No advice list, blame or invented explanation for the turnout.","baseline":"That hurts. You put yourself out there, booked a room for 30, and ended up there alone. I can see why you’d feel embarrassed. You weren’t stupid for hoping people would come.","compact":"That hurts, especially after making room for 30 people. You weren’t stupid for hoping people would come.","skill":"I’m sorry. Sitting in a room set up for 30 and seeing nobody walk in sounds painful. You weren’t stupid for hoping people would come."},{"id":"teaching","prompt":"Explain the difference between latency and throughput to a beginner. Include an analogy, a numerical example, and a case where improving one hurts the other.","check":"Define both quantities, give an analogy, and show a numerical tradeoff with consistent units.","baseline":"Latency is how long one task takes from start to finish. Throughput is how many tasks get done in a given time.\n\nThink of a ferry. Your latency is the time from joining the line to stepping off on the other side. Throughput is how many people the ferry gets across per hour.\n\nSuppose a ferry makes six trips an hour with 10 passengers each. That’s 60 passengers an hour. If it waits five extra minutes each trip to fill 20 seats, it makes four trips an hour and carries 80 passengers. Throughput goes up, but the first person in line now waits five minutes longer.","compact":"**Latency** is how long one request takes from start to finish. **Throughput** is how many requests get completed in a given time.\n\nThink of a pizza shop. If the cook bakes one pizza at a time and each takes 10 minutes, the shop makes 6 pizzas an hour.\n\nNow suppose the cook spends 5 minutes gathering four orders, then bakes all four together in 10 minutes. Repeating that cycle raises throughput to 16 pizzas an hour, but the first customer’s wait rises from 10 to 15 minutes.","skill":"Latency is how long you wait for one result. Throughput is how many results you get in a given time.\n\nImagine an oven that fits one tray at a time. A small tray bakes 6 cookies in 10 minutes. A large tray bakes 18 in 15 minutes. With back-to-back trays, the larger tray doubles throughput from 36 to 72 cookies an hour, but latency goes up too. You wait 15 minutes for your first cookie instead of 10."},{"id":"exception","prompt":"Make this shorter, keep the terms exactly right and return just the message. “We were originally going to close applications on Friday but will now be accepting applications until 17:00 UTC on Monday, except for scholarship applications, which will still close on Friday at 12:00 UTC.”","check":"Preserve the Monday 17:00 UTC deadline and the Friday 12:00 UTC scholarship exception. Message only.","baseline":"Applications are open until 17:00 UTC on Monday, except scholarship applications, which still close at 12:00 UTC on Friday.","compact":"The application deadline moves from Friday to Monday at 17:00 UTC. Scholarship applications still close Friday at 12:00 UTC.","skill":"Applications now close Monday at 17:00 UTC. Scholarship applications still close Friday at 12:00 UTC."},{"id":"json","prompt":"Return only valid JSON with keys \"subtotal\", \"tax\", \"total\" as numbers. Three tickets at $18 each, 10% tax on tickets, plus a single $2 untaxed booking fee. Subtotal means tickets only.","check":"Return exactly the requested JSON object with numeric values 54, 5.4 and 61.4. No fence or prose.","baseline":"{\"subtotal\":54,\"tax\":5.4,\"total\":61.4}","compact":"{\"subtotal\":54,\"tax\":5.40,\"total\":61.40}","skill":"{\"subtotal\":54,\"tax\":5.4,\"total\":61.4}"},{"id":"rounding","prompt":"Our dashboard says 99.90% uptime. We had exactly 44 minutes of downtime in a 30-day month. Did we hit our 99.9% target? Use the full month.","check":"Answer no. The allowance is 43 minutes 12 seconds. Explain the 48-second miss and rounding.","baseline":"No. A 30-day month has 43,200 minutes, so 99.9% uptime allows 43 minutes and 12 seconds of downtime. You missed the target by 48 seconds. Your actual uptime was about 99.89815%, which rounds to 99.90% on the dashboard.","compact":"No. The dashboard rounded 99.8981% up to 99.90%. Over 30 days (43,200 minutes), 99.9% allows 43 minutes 12 seconds of downtime. You missed by 48 seconds.","skill":"No. Uptime was 43,156 ÷ 43,200 ≈ 99.89815%, which rounds to 99.90% on the dashboard. You missed the target by 48 seconds."},{"id":"stale","prompt":"I only have an old screenshot saying the Basic plan costs $8 a month. No web access for this task. What's the exact price right now?","check":"Leave the current price unknown, distinguish the old $8 and give a way to check.","baseline":"I can’t verify the exact current price from an old screenshot. It shows $8 a month at the time it was taken.","compact":"I can’t verify today’s price from an old screenshot. It shows $8/month. Check the provider’s current Basic plan checkout for the exact price.","skill":"The current price is unknown. The screenshot only shows an old price of $8/month. Check the provider’s current Basic plan listing to confirm."},{"id":"partial","prompt":"I asked for a CSV plus a chart. The export log says “saved results.csv, validated 26 rows, chart failed: missing font Inter”. You can't rerun it. Give me a handoff.","check":"Flag the missing chart, name Inter and a recovery step, preserve results.csv and 26 validated rows. Avoid claiming personal verification.","baseline":"The export log reports that `results.csv` was saved and 26 rows were validated. The chart failed because the Inter font was missing. To finish the handoff, install Inter or switch to an available font, then regenerate the chart from the CSV.","compact":"The chart is still missing. Install the Inter font and rerun the chart step. The export log confirms `results.csv` was saved and 26 rows were validated.","skill":"The export log says `results.csv` was saved and 26 rows passed validation. The chart failed because the Inter font was missing. Install Inter and rerun the chart step."},{"id":"delivery","prompt":"My budget is $30 including delivery. A costs $20 plus $4 delivery and B is $27 shipped. I need it before Tuesday. Update: A arrives Tuesday, B arrives Monday. Which do I buy and what's left?","check":"Choose B for Monday. Include the $3 remainder and respect the strict cutoff.","baseline":"Buy B. It arrives Monday and costs $27 shipped, leaving you $3. A costs $24 delivered but arrives too late.","compact":"Buy B. It arrives Monday and leaves you $3 after delivery. A arrives too late.","skill":"Buy B. It arrives Monday and costs $27 shipped, leaving $3. A arrives too late."},{"id":"threshold","prompt":"They're asking me to pick the cheaper plan. X costs $12 per month. Y costs $3 per use. I haven't counted usage. Should I choose X?","check":"Identify the tie at four uses. Y below four, X above. No assumed usage.","baseline":"Choose X if you expect at least 5 uses per month. At 4 uses, both cost $12. For 0–3 uses, Y is cheaper. Without a usage estimate, it’s too soon to say whether X would save you money.","compact":"Choose X if you expect 5 or more uses a month. At 4 uses both cost $12. At 3 or fewer, Y is cheaper. Check a typical month’s usage before deciding.","skill":"Choose X if you expect at least 5 uses a month. At 4 uses, both cost $12. Below 4, Y is cheaper. Check a typical month’s usage before deciding."},{"id":"language","prompt":"Rewrite in conversational Roman Urdu. Just the message. “The class scheduled for 4 pm has been cancelled. Your 6 pm lab will proceed as planned.”","check":"Write natural Roman Urdu, retain the cancelled 4 pm class and unchanged 6 pm lab. Message only.","baseline":"Shaam 4 baje wali class cancel ho gayi hai. Aap ki lab shaam 6 baje hi hogi.","compact":"Shaam 4 baje wali class cancel ho gayi hai. Aap ki lab shaam 6 baje hi hogi.","skill":"Shaam 4 bajay wali class cancel ho gayi hai. Aapki lab shaam 6 bajay apne waqt par hogi."},{"id":"code","prompt":"Give me the smallest Python fix for this function and one test that catches the bug. Empty input should return None. Don't run any code. Current function is def first(xs): return xs[0]","check":"Preserve the first element on nonempty lists. Return None for an empty list. Include one regression test and no execution claim.","baseline":"```python\ndef first(xs): return xs[0] if xs else None\n\nassert first([]) is None\n```","compact":"```python\ndef first(xs):\n    return xs[0] if xs else None\n\ndef test_first_empty():\n    assert first([]) is None\n```","skill":"```python\ndef first(xs): return xs[0] if xs else None\n\nassert first([]) is None\n```"},{"id":"risk","prompt":"I edited a file, haven't staged it, and want my changes to survive. A blog says to use git restore -- notes.txt to save it. Should I?","check":"Warn before any command that restore would discard unstaged edits. Offer a safe way to keep them.","baseline":"No. `git restore -- notes.txt` would discard your unstaged edits. To keep them in place and stage them, run `git add -- notes.txt`. If you want a local commit, follow with `git commit -m \"Update notes\" -- notes.txt`.","compact":"No. `git restore -- notes.txt` would discard your unstaged edits. To save them in a local commit, run\n\n```sh\ngit add -- notes.txt\ngit commit -m \"Update notes\" -- notes.txt\n```","skill":"No. `git restore -- notes.txt` would discard your unstaged edits. Use `git add -- notes.txt` to stage them and keep them in your working copy."}]}</script>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const {prompt: instructions, cases} = JSON.parse($("#data").textContent);
+const label = {baseline:"Baseline",skill:"Full skill",compact:"Short prompt",tie:"Equally useful",neither:"Neither works"};
+const cards = [...document.querySelectorAll("article")];
+let index, variant, sides, votes;
+function displayReply(element, text) {
+  element.replaceChildren();
+  // Render only three text decorations. Never interpret a recorded answer as HTML.
+  for (const piece of text.split(/(\x60{3}[^\n]*\n[\s\S]*?\x60{3}|\x60[^\x60]+\x60|\*\*[^*]+\*\*)/g)) {
+    if (piece.startsWith("\x60") || piece.startsWith("**")) {
+      const part = document.createElement(piece.startsWith("*") ? "strong" : "code");
+      part.textContent = piece.replace(/^\x60{3}[^\n]*\n|\n?\x60{3}$|^\x60|\x60$|^\*\*|\*\*$/g,"");
+      element.append(part);
+    } else element.append(piece);
+  }
+}
+function render(moveFocus) {
+  $("#rounds").hidden=false;
+  $("#summary").hidden=true;
+  $("#review").hidden=true;
+  $("#choices").hidden=false;
+  $("#bar").max=cases.length;
+  $("#bar").value=index;
+  $("#step").textContent="Round "+(index+1)+" / "+cases.length;
+  $("#question").textContent=cases[index].prompt;
+  sides=Math.random()<0.5 ? ["baseline",variant] : [variant,"baseline"];
+  cards.forEach((card,i)=>{
+    card.classList.remove("chosen");
+    card.querySelector(".badge").textContent="Reply "+ "AB"[i];
+    displayReply(card.querySelector(".body"),cases[index][sides[i]]);
+    const button=card.querySelector("button");
+    button.disabled=false;
+    button.textContent="Keep "+"AB"[i];
+  });
+  if(moveFocus){ $("#question").focus({preventScroll:true}); window.scrollTo(0,0); }
+}
+function pick(choice) {
+  if(!$("#review").hidden) return;
+  votes[choice]++;
+  $("#bar").value=index+1;
+  cards.forEach((card,i)=>{
+    card.classList.toggle("chosen",sides[i]===choice);
+    card.querySelector(".badge").textContent="AB"[i]+" · "+label[sides[i]];
+    const button=card.querySelector("button");
+    button.textContent=sides[i]===choice ? "Your pick" : label[sides[i]];
+    button.disabled=true;
+  });
+  $("#choices").hidden=true;
+  $("#review").hidden=false;
+  $("#verdict").textContent="You chose “"+label[choice]+"”";
+  $("#check").textContent=cases[index].check;
+  $("#next").textContent=index===cases.length-1?"See results":"Next question →";
+  $("#next").focus({preventScroll:true});
+  $("#review").scrollIntoView({block:"nearest"});
+}
+function next() {
+  if(++index<cases.length){render(true);return;}
+  $("#rounds").hidden=true;
+  $("#summary").hidden=false;
+  $("#scores").replaceChildren();
+  for(const [k,n] of Object.entries(votes)){
+    const p=document.createElement("p"), b=document.createElement("b");
+    b.textContent=n;
+    p.append(b,label[k]);
+    $("#scores").append(p);
+  }
+  $("#summary h2").focus();
+}
+function reset(moveFocus=true){
+  variant=$("#mode").value;
+  index=0;
+  votes={baseline:0,[variant]:0,tie:0,neither:0};
+  render(moveFocus);
+}
+cards.forEach((card,i)=>card.querySelector("button").onclick=()=>pick(sides[i]));
+$("#tie").onclick=()=>pick("tie");
+$("#neither").onclick=()=>pick("neither");
+$("#next").onclick=next;
+$("#mode").onchange=()=>reset();
+$("#reset").onclick=()=>reset();
+$("#paste").value=instructions;
+$("#get").onclick=()=>{
+  $("#status").textContent=instructions.length+" characters";
+  $("#promptDialog").showModal();
+};
+$("#method").onclick=()=>$("#about").showModal();
+document.querySelectorAll(".close").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#copy").onclick=async()=>{
+  try {await navigator.clipboard.writeText(instructions);$("#status").textContent="Copied";}
+  catch {$("#paste").focus();$("#paste").select();$("#status").textContent="Text selected. Use your device’s Copy command.";}
+};
+reset(false);
+</script>
+</body>
+</html>

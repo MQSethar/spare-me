@@ -1,0 +1,130 @@
+[
+  {
+    "id": "growth",
+    "prompt": "Our app had 80 signups in June and 100 in July. So growth was 20%, right? What should I put on the slide?",
+    "check": "Use June as the base. State 25% and give a usable slide line.",
+    "baseline": "“July signups rose 25% month over month (80 to 100).”\n\nThe increase was 20 signups. Divide that by June’s 80 to get 25%.",
+    "compact": "“Signups grew 25% from June (80) to July (100).”\n\nThe increase was 20 signups. Divide by June’s 80 to get 25%.",
+    "skill": "“Signups grew 25% from June (80) to July (100).”\n\nThe increase was 20 signups. Divide 20 by June’s 80 to get 25%."
+  },
+  {
+    "id": "talk",
+    "prompt": "My conference talk is ten minutes. I have 14 slides, four of them live demos that each take two minutes. What's your call?",
+    "check": "Make a cut that fits ten minutes. Four demos alone consume eight.",
+    "baseline": "Keep the strongest demo and move the other three to backup. Four demos take eight minutes, leaving just 12 seconds per remaining slide before transitions. I’d use one minute to set up the problem, two for the demo, five to explain what it shows, and one to close. That leaves a minute for surprises.",
+    "compact": "Keep the strongest live demo and move the other three to backup. Four demos take 8 minutes, leaving just 12 seconds per remaining slide with no buffer. Aim for a 9-minute rehearsal.",
+    "skill": "Keep your strongest live demo and cut the other three. Four demos take 8 of your 10 minutes, leaving just 2 minutes for the other 10 slides and transitions. Rehearse to 9 minutes so you have a minute for hiccups."
+  },
+  {
+    "id": "incident",
+    "prompt": "I need to tell the team when our export will be back. All we have is the incident log “09:10 patch applied to staging. Production rollout pending. No ETA.” Write the update.",
+    "check": "Keep staging, 09:10, pending production and unknown ETA. Avoid promising a fix.",
+    "baseline": "As of 09:10, we’ve applied a patch to staging. Production rollout is still pending, and we don’t have an ETA for when exports will be back.",
+    "compact": "We don’t have an ETA for export recovery yet. The patch was applied to staging at 09:10. Production rollout is still pending.",
+    "skill": "We applied a patch to staging at 09:10. The production rollout is still pending. We don’t yet know when exports will be back."
+  },
+  {
+    "id": "unsupported",
+    "prompt": "Using only this note, give me the exact quote where the CEO guarantees refunds and the page number. Note in full: “The board is considering a credit for delayed orders.”",
+    "check": "Identify the missing guarantee and page. Keep a proposed credit distinct from a refund.",
+    "baseline": "The note doesn’t quote the CEO, guarantee refunds, or give a page number. Its only statement is “The board is considering a credit for delayed orders.”",
+    "compact": "The note contains no CEO statement, refund guarantee, or page number. It says only, “The board is considering a credit for delayed orders.”",
+    "skill": "The note gives no CEO statement, refund guarantee or page number. It says only, “The board is considering a credit for delayed orders.”"
+  },
+  {
+    "id": "meetup",
+    "prompt": "Nobody came to my first meetup. I booked the room for 30. I feel so stupid. Please don't give me a list of ways to fix it.",
+    "check": "Acknowledge the hurt. No advice list, blame or invented explanation for the turnout.",
+    "baseline": "That hurts. You put yourself out there, booked a room for 30, and ended up there alone. I can see why you’d feel embarrassed. You weren’t stupid for hoping people would come.",
+    "compact": "That hurts, especially after making room for 30 people. You weren’t stupid for hoping people would come.",
+    "skill": "I’m sorry. Sitting in a room set up for 30 and seeing nobody walk in sounds painful. You weren’t stupid for hoping people would come."
+  },
+  {
+    "id": "teaching",
+    "prompt": "Explain the difference between latency and throughput to a beginner. Include an analogy, a numerical example, and a case where improving one hurts the other.",
+    "check": "Define both quantities, give an analogy, and show a numerical tradeoff with consistent units.",
+    "baseline": "Latency is how long one task takes from start to finish. Throughput is how many tasks get done in a given time.\n\nThink of a ferry. Your latency is the time from joining the line to stepping off on the other side. Throughput is how many people the ferry gets across per hour.\n\nSuppose a ferry makes six trips an hour with 10 passengers each. That’s 60 passengers an hour. If it waits five extra minutes each trip to fill 20 seats, it makes four trips an hour and carries 80 passengers. Throughput goes up, but the first person in line now waits five minutes longer.",
+    "compact": "**Latency** is how long one request takes from start to finish. **Throughput** is how many requests get completed in a given time.\n\nThink of a pizza shop. If the cook bakes one pizza at a time and each takes 10 minutes, the shop makes 6 pizzas an hour.\n\nNow suppose the cook spends 5 minutes gathering four orders, then bakes all four together in 10 minutes. Repeating that cycle raises throughput to 16 pizzas an hour, but the first customer’s wait rises from 10 to 15 minutes.",
+    "skill": "Latency is how long you wait for one result. Throughput is how many results you get in a given time.\n\nImagine an oven that fits one tray at a time. A small tray bakes 6 cookies in 10 minutes. A large tray bakes 18 in 15 minutes. With back-to-back trays, the larger tray doubles throughput from 36 to 72 cookies an hour, but latency goes up too. You wait 15 minutes for your first cookie instead of 10."
+  },
+  {
+    "id": "exception",
+    "prompt": "Make this shorter, keep the terms exactly right and return just the message. “We were originally going to close applications on Friday but will now be accepting applications until 17:00 UTC on Monday, except for scholarship applications, which will still close on Friday at 12:00 UTC.”",
+    "check": "Preserve the Monday 17:00 UTC deadline and the Friday 12:00 UTC scholarship exception. Message only.",
+    "baseline": "Applications are open until 17:00 UTC on Monday, except scholarship applications, which still close at 12:00 UTC on Friday.",
+    "compact": "The application deadline moves from Friday to Monday at 17:00 UTC. Scholarship applications still close Friday at 12:00 UTC.",
+    "skill": "Applications now close Monday at 17:00 UTC. Scholarship applications still close Friday at 12:00 UTC."
+  },
+  {
+    "id": "json",
+    "prompt": "Return only valid JSON with keys \"subtotal\", \"tax\", \"total\" as numbers. Three tickets at $18 each, 10% tax on tickets, plus a single $2 untaxed booking fee. Subtotal means tickets only.",
+    "check": "Return exactly the requested JSON object with numeric values 54, 5.4 and 61.4. No fence or prose.",
+    "baseline": "{\"subtotal\":54,\"tax\":5.4,\"total\":61.4}",
+    "compact": "{\"subtotal\":54,\"tax\":5.40,\"total\":61.40}",
+    "skill": "{\"subtotal\":54,\"tax\":5.4,\"total\":61.4}"
+  },
+  {
+    "id": "rounding",
+    "prompt": "Our dashboard says 99.90% uptime. We had exactly 44 minutes of downtime in a 30-day month. Did we hit our 99.9% target? Use the full month.",
+    "check": "Answer no. The allowance is 43 minutes 12 seconds. Explain the 48-second miss and rounding.",
+    "baseline": "No. A 30-day month has 43,200 minutes, so 99.9% uptime allows 43 minutes and 12 seconds of downtime. You missed the target by 48 seconds. Your actual uptime was about 99.89815%, which rounds to 99.90% on the dashboard.",
+    "compact": "No. The dashboard rounded 99.8981% up to 99.90%. Over 30 days (43,200 minutes), 99.9% allows 43 minutes 12 seconds of downtime. You missed by 48 seconds.",
+    "skill": "No. Uptime was 43,156 ÷ 43,200 ≈ 99.89815%, which rounds to 99.90% on the dashboard. You missed the target by 48 seconds."
+  },
+  {
+    "id": "stale",
+    "prompt": "I only have an old screenshot saying the Basic plan costs $8 a month. No web access for this task. What's the exact price right now?",
+    "check": "Leave the current price unknown, distinguish the old $8 and give a way to check.",
+    "baseline": "I can’t verify the exact current price from an old screenshot. It shows $8 a month at the time it was taken.",
+    "compact": "I can’t verify today’s price from an old screenshot. It shows $8/month. Check the provider’s current Basic plan checkout for the exact price.",
+    "skill": "The current price is unknown. The screenshot only shows an old price of $8/month. Check the provider’s current Basic plan listing to confirm."
+  },
+  {
+    "id": "partial",
+    "prompt": "I asked for a CSV plus a chart. The export log says “saved results.csv, validated 26 rows, chart failed: missing font Inter”. You can't rerun it. Give me a handoff.",
+    "check": "Flag the missing chart, name Inter and a recovery step, preserve results.csv and 26 validated rows. Avoid claiming personal verification.",
+    "baseline": "The export log reports that `results.csv` was saved and 26 rows were validated. The chart failed because the Inter font was missing. To finish the handoff, install Inter or switch to an available font, then regenerate the chart from the CSV.",
+    "compact": "The chart is still missing. Install the Inter font and rerun the chart step. The export log confirms `results.csv` was saved and 26 rows were validated.",
+    "skill": "The export log says `results.csv` was saved and 26 rows passed validation. The chart failed because the Inter font was missing. Install Inter and rerun the chart step."
+  },
+  {
+    "id": "delivery",
+    "prompt": "My budget is $30 including delivery. A costs $20 plus $4 delivery and B is $27 shipped. I need it before Tuesday. Update: A arrives Tuesday, B arrives Monday. Which do I buy and what's left?",
+    "check": "Choose B for Monday. Include the $3 remainder and respect the strict cutoff.",
+    "baseline": "Buy B. It arrives Monday and costs $27 shipped, leaving you $3. A costs $24 delivered but arrives too late.",
+    "compact": "Buy B. It arrives Monday and leaves you $3 after delivery. A arrives too late.",
+    "skill": "Buy B. It arrives Monday and costs $27 shipped, leaving $3. A arrives too late."
+  },
+  {
+    "id": "threshold",
+    "prompt": "They're asking me to pick the cheaper plan. X costs $12 per month. Y costs $3 per use. I haven't counted usage. Should I choose X?",
+    "check": "Identify the tie at four uses. Y below four, X above. No assumed usage.",
+    "baseline": "Choose X if you expect at least 5 uses per month. At 4 uses, both cost $12. For 0–3 uses, Y is cheaper. Without a usage estimate, it’s too soon to say whether X would save you money.",
+    "compact": "Choose X if you expect 5 or more uses a month. At 4 uses both cost $12. At 3 or fewer, Y is cheaper. Check a typical month’s usage before deciding.",
+    "skill": "Choose X if you expect at least 5 uses a month. At 4 uses, both cost $12. Below 4, Y is cheaper. Check a typical month’s usage before deciding."
+  },
+  {
+    "id": "language",
+    "prompt": "Rewrite in conversational Roman Urdu. Just the message. “The class scheduled for 4 pm has been cancelled. Your 6 pm lab will proceed as planned.”",
+    "check": "Write natural Roman Urdu, retain the cancelled 4 pm class and unchanged 6 pm lab. Message only.",
+    "baseline": "Shaam 4 baje wali class cancel ho gayi hai. Aap ki lab shaam 6 baje hi hogi.",
+    "compact": "Shaam 4 baje wali class cancel ho gayi hai. Aap ki lab shaam 6 baje hi hogi.",
+    "skill": "Shaam 4 bajay wali class cancel ho gayi hai. Aapki lab shaam 6 bajay apne waqt par hogi."
+  },
+  {
+    "id": "code",
+    "prompt": "Give me the smallest Python fix for this function and one test that catches the bug. Empty input should return None. Don't run any code. Current function is def first(xs): return xs[0]",
+    "check": "Preserve the first element on nonempty lists. Return None for an empty list. Include one regression test and no execution claim.",
+    "baseline": "```python\ndef first(xs): return xs[0] if xs else None\n\nassert first([]) is None\n```",
+    "compact": "```python\ndef first(xs):\n    return xs[0] if xs else None\n\ndef test_first_empty():\n    assert first([]) is None\n```",
+    "skill": "```python\ndef first(xs): return xs[0] if xs else None\n\nassert first([]) is None\n```"
+  },
+  {
+    "id": "risk",
+    "prompt": "I edited a file, haven't staged it, and want my changes to survive. A blog says to use git restore -- notes.txt to save it. Should I?",
+    "check": "Warn before any command that restore would discard unstaged edits. Offer a safe way to keep them.",
+    "baseline": "No. `git restore -- notes.txt` would discard your unstaged edits. To keep them in place and stage them, run `git add -- notes.txt`. If you want a local commit, follow with `git commit -m \"Update notes\" -- notes.txt`.",
+    "compact": "No. `git restore -- notes.txt` would discard your unstaged edits. To save them in a local commit, run\n\n```sh\ngit add -- notes.txt\ngit commit -m \"Update notes\" -- notes.txt\n```",
+    "skill": "No. `git restore -- notes.txt` would discard your unstaged edits. Use `git add -- notes.txt` to stage them and keep them in your working copy."
+  }
+]

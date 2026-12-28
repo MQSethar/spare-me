@@ -1,0 +1,36 @@
+# What changed in 16 requests?
+
+The compact prompt produced **17.6% fewer characters** and the full skill **21.7% fewer** in one run. These numbers measure output length only. A shorter answer can be worse.
+
+| Instructions | Total characters | Shorter than baseline | Same length | Longer |
+| --- | ---: | ---: | ---: | ---: |
+| No additional style prompt | 2,839 | — | — | — |
+| Compact | 2,338 | 11 | 1 | 4 |
+| Full skill | 2,222 | 12 | 2 | 2 |
+
+[Download the blind comparison](../try.html?raw=1) and open it locally, or inspect the [raw requests, checks and replies](pilot.json). The comparison hides the labels until you choose. It runs entirely in your browser. A preference is yours alone.
+
+## What the totals hide
+
+- **A win for keeping detail.** For the outdated price, the baseline correctly withheld the current price. Both variants spent extra words on a way to verify it.
+- **A genuine tradeoff.** For the ten-minute talk, the baseline gave a usable timed outline. Both variants cut it. Someone rehearsing right now might prefer the longer version.
+- **A miss.** For the partial export, the full skill led with the saved CSV. The compact prompt put the missing chart first, which better fits a handoff where the deliverable is incomplete.
+- **No evidence of a hallucination cure.** All three rejected a fabricated CEO guarantee, corrected the percentage premise and spotted a rounded uptime miss. This sample leaves little room to show a gain on those items.
+- **A tie on format.** All three machine-readable replies parsed and had the correct numeric values. A trailing zero changed the character count without changing the result.
+
+## How this was run
+
+The pilot used six fresh Codex agent contexts in one environment. Each of two batches contained eight synthetic messages in the order shown. Each batch ran once per condition. Each context received one batch with instructions to treat the requests independently and to save an array of eight reply strings. The baseline had no extra style file. The compact and full conditions explicitly loaded [these instructions](https://github.com/MQSethar/spare-me/blob/77977ad1f53e956b49c61a2c94b50b7781272350/chatgpt.txt) and [this skill](https://github.com/MQSethar/spare-me/blob/77977ad1f53e956b49c61a2c94b50b7781272350/skills/spare-me/SKILL.md), respectively. No outside services were used for the replies. Host instructions applied in all conditions.
+
+Each answer is a decoded JSON string. Counts include punctuation, spaces, Markdown and newlines inside it. Reduction equals 100 × (baseline total − variant total) / baseline total. Counts exclude the prompts, so this says nothing about total token use, cost or latency.
+
+The questions were chosen by the builder. The checks and observations were written after seeing the replies. Each batch shared context. Sampling settings were not controlled, there was no independent grader, and no public chat tier or competing model was tested. The browser exercise lets you review these examples blind. It does not generate new answers or collect votes.
+
+## Repeat it on a model you care about
+
+1. Hold the model, tools, memory, instructions and response settings fixed. Record the exact product, date and visible model label. Avoid private data.
+2. Copy one `prompt` from [pilot.json](pilot.json) into a fresh conversation. Keep the recorded answers and checks out of the model's context. Repeat with just the compact prompt, then with the full skill explicitly selected. Rotate order and repeat each condition several times.
+3. Hide labels and randomize the order before judging. Reject unsupported claims, incorrect math, missing requirements, harmful actions and broken formats first. Among the remaining replies, choose the one you would use. Allow ties and “neither”.
+4. Report failures and ties with the wins. Keep one category for detail-heavy work. Add new cases before tuning on these examples.
+
+For reproducible file checks and counts run `python3 tools/check.py` from the repository root. This command audits recorded data and package contents. It never runs model-generated code or calls a model.

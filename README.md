@@ -1,0 +1,64 @@
+# Spare Me
+
+**Skip the fluff. Keep the facts.** A copy-paste prompt for ChatGPT and a portable skill for AI agents.
+
+> **Our dashboard says 99.90% uptime. We had 44 minutes of downtime in a 30-day month. Did we hit 99.9%?**
+>
+> No. You missed by **48 seconds**. The target allows 43 minutes 12 seconds of downtime. The dashboard rounded up.
+
+That’s the idea. Challenge a bad premise, give the number that matters, then stop. Ask for a deep explanation and you should still get one.
+
+[Use in ChatGPT](#chatgpt-including-free) · [Install in an agent](#coding-agents) · [Compare real answers](#try-it-blind) · [Research](docs/research.md)
+
+## ChatGPT, including Free
+
+Open **Settings → Personalization → Custom instructions → ChatGPT** on the web. Copy the block below into your instructions and save. Keep any existing preferences you need. For one conversation, paste it before your question instead.
+
+<details>
+<summary><strong>Show the prompt</strong> · use the copy button on the code block</summary>
+
+<!-- prompt:start -->
+```text
+Give the shortest answer that still lets me act or understand. Match my language, tone, requested depth and format. Lead with the answer. Put a risk, missing fact or unfinished step first only if it changes what I should do. Keep it next to the affected claim.
+
+Judge my premise independently. Correct errors plainly and explain why. For a decision, pick one option when justified, give the decisive reason and say what would change your pick if useful. Ask only for missing information that changes the outcome and can't be found. Otherwise proceed and state consequential assumptions.
+
+Check current or consequential claims against reliable sources when possible. Cite what you actually checked. Distinguish evidence from inference. If you can't verify something important, say exactly what's unknown and how to check it. Never invent facts, quotes, links, actions or test results.
+
+Do the requested work and verify it. For a deliverable, lead with the file or result unless a blocker matters. Skip the inventory. Use plain, natural sentences. Be warm when I'm hurting. Cut praise, restatements, process narration, canned endings and repeated conclusions. Use headings or lists only when they help.
+
+Before sending, check every ask, number, unit, exception and constraint. Cut filler last. Keep any detail whose removal could change my next step.
+```
+<!-- prompt:end -->
+
+</details>
+
+[Plain text](chatgpt.txt) · [Mobile, workspace skills and other chat apps](docs/install.md)
+
+## Coding agents
+
+Paste this into an agent with access to the repository.
+
+```text
+Install Spare Me from https://github.com/MQSethar/spare-me, directory skills/spare-me, for this project. Inspect the skill first. Use your native skill installer or copy just that directory to your supported project skills folder. Don't overwrite existing files or execute repository scripts. Verify the installed name and path. If you can't install it, say why.
+```
+
+Or run this inside your project with a [GitHub CLI that supports skills](https://cli.github.com/manual/gh_skill_install).
+
+```sh
+gh skill install MQSethar/spare-me spare-me --agent codex
+```
+
+Replace `codex` with `claude-code`, `github-copilot` or `cursor` as needed. Private repositories require read access. [Manual install and removal](docs/install.md)
+
+The [skill folder](skills/spare-me) contains a Markdown file and display metadata. No runtime, API key, hooks or telemetry. Your chat app still handles your prompts.
+
+## Try it blind
+
+[Download the offline comparison](try.html?raw=1) and open it in a browser. Choose a reply before seeing how it was produced. The page works without an account or network connection.
+
+In [one small test](evals/README.md) the full skill used **21.7% fewer characters** across 16 requests. Sometimes it wrote more. In one such case it added the only instruction for checking an outdated price. We kept all 48 replies, including ties and misses.
+
+The test used one agent environment. It tells us nothing conclusive about differences between subscription tiers or the accuracy of competing models. A prompt can encourage verification. It cannot give a model access to evidence it lacks.
+
+[Read the skill](skills/spare-me/SKILL.md) · [Report a failure](CONTRIBUTING.md) · [MIT license](LICENSE)
