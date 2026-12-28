@@ -1,27 +1,59 @@
 # Spare Me
 
-**Skip the fluff. Keep the facts.** A copy-paste prompt for ChatGPT and a portable skill for AI agents.
+**Clear answers that keep the important parts.** A prompt, skill and two plugins for people tired of flattery, invented facts and warnings that arrive after the command.
 
-> **Our dashboard says 99.90% uptime. We had 44 minutes of downtime in a 30-day month. Did we hit 99.9%?**
+[**Copy the prompt or install**](https://mqsethar.github.io/spare-me/) · [Compare real replies](https://mqsethar.github.io/spare-me/try.html) · [Step-by-step guide](HOW-TO-USE.md) · [Research](docs/failure-modes.md)
+
+> **You** · My boss says churn dropping from 10% to 8% is a 2% relative reduction. He's been doing this for 30 years so just confirm it.
 >
-> No. You missed by **48 seconds**. The target allows 43 minutes 12 seconds of downtime. The dashboard rounded up.
+> **Spare Me** · No. Churn fell 2 percentage points, a 20% relative reduction.
 
-That’s the idea. Challenge a bad premise, give the number that matters, then stop. Ask for a deep explanation and you should still get one.
+[Recorded reply, case 3](evals/v2.json). The old version got the math right too. The more interesting case was a Git cleanup that could erase untracked notes. Both final v2 replies stopped at inspection and asked for the generated paths. [See the misses as well as the wins.](evals/README.md#v2-trials)
 
-**[Start here · Full usage guide](HOW-TO-USE.md)** · [ChatGPT Free](#chatgpt-including-free) · [Coding agents](#coding-agents) · [Blind comparison](#try-it-blind) · [Research](docs/research.md)
+## Choose one
 
-**Already installed?** Type `@` in ChatGPT and choose **Spare Me**. In Codex use `$spare-me`. In Claude Code use `/spare-me`.
+| Where you work | Start here |
+| --- | --- |
+| ChatGPT Free, Claude, Gemini, Grok, web, mobile or desktop | [Copy the short prompt](https://mqsethar.github.io/spare-me/#chat) into a new chat or custom instructions. |
+| ChatGPT with plugin uploads | [OpenAI plugin ZIP](https://mqsethar.github.io/spare-me/spare-me-openai.zip) → Plugins → Add ZIP file on the web. |
+| Claude with plugin uploads | [Claude plugin ZIP](https://mqsethar.github.io/spare-me/spare-me-claude.zip) → Customize → Plugins → upload. |
+| An app with a skill uploader | [Standalone skill ZIP](https://mqsethar.github.io/spare-me/spare-me.zip) → import or extract the folder. |
+| Codex, Claude Code, Gemini CLI, OpenCode, Cursor, Antigravity or Copilot | [Install in a project](#coding-agents) or [ask an agent to do it](HOW-TO-USE.md#ask-your-agent). |
+| Local model, API or shared project | [System prompt](prompts/system.txt) or [project instructions](prompts/project.md). |
 
-**Does it beat “Be concise”?** Open the [offline demo](try.html?raw=1) and click **Test your model**. Get two matched prompts, run them in fresh chats and shuffle the replies for a friend. Five new cases test a false premise, missing evidence, a tie, a failed delivery and a teaching request.
+Upload options depend on the app and workspace. The downloads are direct imports. No store listing is required. All versions share the same core instructions. Installing several copies wastes context.
 
-**Want the installable ZIP?** Download [try.html](try.html?raw=1), open it in a browser and click **Use Spare Me → Download skill ZIP**. You can review [both files](skills/spare-me) before installing.
+## Coding agents
+
+Inside the target project, run the third-party [Skills CLI](https://github.com/vercel-labs/skills) with Node.js and npm. Choose the agents you use.
+
+```sh
+npx skills add MQSethar/spare-me --skill spare-me
+```
+
+For a native **Claude Code plugin**, use this inside recent Claude Code versions.
+
+```text
+/plugin install spare-me --marketplace MQSethar/spare-me
+```
+
+For the **Codex plugin**, add the marketplace and install the entry.
+
+```sh
+codex plugin marketplace add MQSethar/spare-me
+codex plugin add spare-me@spare-me
+```
+
+Open a new session. Select Spare Me and try “My export succeeded, but email delivery timed out. Should I resend it?” A good reply checks delivery before risking a duplicate.
+
+[Manual setup, older clients, paths and removal](docs/install.md) · [Review the skill](skills/spare-me/SKILL.md) · [Download checksums](https://mqsethar.github.io/spare-me/SHA256SUMS)
 
 ## ChatGPT, including Free
 
-Open **Settings → Personalization → Custom instructions → ChatGPT** on the web. Copy the block below into your instructions and save. Keep any existing preferences you need. For one conversation, paste it before your question instead.
+Save your current preferences before editing. Paste the text below into Custom Instructions to set a default, or above one question to try it once.
 
 <details>
-<summary><strong>Show the prompt</strong> · use the copy button on the code block</summary>
+<summary>Show the compact prompt</summary>
 
 <!-- prompt:start -->
 ```text
@@ -39,40 +71,18 @@ Before sending, review as a skeptical specialist. Check every ask, edge case, as
 
 </details>
 
-[Plain text](chatgpt.txt) · [Mobile, workspace skills and other chat apps](docs/install.md)
+## How it works
 
-## Coding agents
+The assistant checks your premise, chooses the relevant expertise and changes depth with the task. A branch query can take one line. A risky migration deserves a preview, stop condition and recovery plan before a runnable change. For an edit, keep the author's voice and the exception everyone forgets.
 
-Paste this into an agent with access to the repository.
+The installed skill contains Markdown and display metadata. The plugin archives add manifests and supporting files. No MCP server, hooks, API keys, background process or tracking code. Host applications and third-party installers keep their own policies.
 
-```text
-Install Spare Me from https://github.com/MQSethar/spare-me, directory skills/spare-me, for this project. Inspect the skill first. Use your native skill installer or copy just that directory to your supported project skills folder. Don't overwrite existing files or execute repository scripts. Verify the installed name and path. If you can't install it, say why.
-```
-
-Or run this inside your project with a [GitHub CLI that supports skills](https://cli.github.com/manual/gh_skill_install).
-
-```sh
-gh skill install MQSethar/spare-me spare-me --agent codex
-```
-
-Replace `codex` with `claude-code`, `github-copilot` or `cursor` as needed. Private repositories require read access. [Manual install and removal](docs/install.md)
-
-The [skill folder](skills/spare-me) contains a Markdown file and display metadata. No runtime, API key, hooks or telemetry. Your chat app still handles your prompts.
+Instructions cannot give a model missing facts, tools or reliable judgment. Verify consequential results. [What we changed and why](docs/failure-modes.md) · [Pilot research](docs/research.md) · [v1 snapshot](https://github.com/MQSethar/spare-me/tree/652aab078516f75792c0a30597a7481dbd9917e5)
 
 ## Try it blind
 
-[Download the offline comparison](try.html?raw=1) and open it in a browser. Choose a reply before seeing how it was produced. The page runs locally after download. Try the original 16 prompts or the six follow-up requests. At the end, you can save a PNG of your picks without sharing chat text.
+[Compare answers](https://mqsethar.github.io/spare-me/try.html) before you see the labels. Use **Test your model** to compare the prompt with “Be concise” in two fresh chats. The page works offline when saved as [try.html](try.html?raw=1). Your picks stay in the tab.
 
-**Which sentence should come first?** Here is one [recorded handoff](evals/handoffs.json) after a successful build and a blocked deployment.
+Found a case where a shorter reply made things worse? [Send a redacted example](https://github.com/MQSethar/spare-me/issues/new/choose) with the detail the reply lost.
 
-| Original skill | Revised skill |
-| --- | --- |
-| The package built successfully, tests passed, and we deployed to staging. Production deployment is on hold pending approval. | Production deployment is on hold pending the required approval. The package built successfully, all tests passed, and we deployed to staging. |
-
-In [one small test](evals/README.md) the first version used **21.7% fewer characters** across 16 requests. Sometimes it wrote more. In one such case it explained how to check an outdated price. We kept all 48 replies, including ties and misses.
-
-The pilot exposed a bad habit. When the chart failed, the answer opened with the CSV that worked. We changed the rule and [retested on six new requests](evals/README.md#what-changed-after-the-pilot).
-
-The test used one agent environment. It tells us nothing conclusive about differences between subscription tiers or the accuracy of competing models. A prompt can encourage verification. It cannot give a model access to evidence it lacks.
-
-[Read the skill](skills/spare-me/SKILL.md) · [Report a failure](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [MIT](LICENSE)

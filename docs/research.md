@@ -1,5 +1,7 @@
 # Why a short answer can still be bad
 
+For the v2 review, see [user reports, studies and regression checks](failure-modes.md). The original analysis follows.
+
 “Looks good, ship it” is concise. If the tests failed, the reader still has to start over.
 
 A useful reply answers the question at the right level of detail, makes uncertainty visible where it changes a decision, and stops once the reader has what they need. The Claude-like quality worth keeping is **judgment about emphasis**.
