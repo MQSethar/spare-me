@@ -58,12 +58,14 @@ def check_copies(sync=False):
 name: Spare Me
 description: Direct answers with important warnings before actions
 keep-coding-instructions: true
+force-for-plugin: true
 ---
 
 """
     refresh(ROOT / "chatgpt.txt", prompt + "\n", sync)
+    refresh(ROOT / "prompts/project.md", prompt + "\n", sync)
     refresh(ROOT / "prompts/system.txt", full, sync)
-    refresh(ROOT / "output-styles/spare-me.md", style + full, sync)
+    refresh(ROOT / "output-styles/spare-me.md", style + prompt + "\n", sync)
     return prompt
 
 

@@ -1,0 +1,47 @@
+name: Measure model replies
+on:
+  workflow_dispatch:
+  push:
+    branches: [bench/spare-me-1.1.0]
+    paths: [skills/spare-me/SKILL.md, tools/measure.py, .github/workflows/measure.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: 'qwen2.5:1.5b', name: qwen}
+          - {model: 'smollm2:1.7b', name: smollm}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare a disposable CPU model with no workspace mounts
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          docker run -d --name inference -p 127.0.0.1:11434:11434 ollama/ollama:0.11.10
+          curl -sSf --retry 10 --retry-connrefused http://127.0.0.1:11434/api/version
+          for n in 1 2 3; do
+            if docker exec inference ollama pull "$MODEL" > /tmp/pull.log 2>&1; then exit 0; fi
+            tail -c 300 /tmp/pull.log
+            sleep 5
+          done
+          exit 1
+      - name: Run 30 questions in four conditions, with no tools
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          python3 tools/measure.py "$MODEL" > replies.jsonl 2> model.json || { cat model.json; exit 1; }
+          cat model.json
+          python3 tools/contracts.py --score replies.jsonl --runs 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            model.json
+            replies.jsonl
