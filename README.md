@@ -1,71 +1,37 @@
 <p align="center">
-  <a href="https://mqsethar.github.io/spare-me/"><img src="assets/icon.svg" width="136" height="136" alt="Spare Me, a deadpan crab with a speech bubble for a shell"></a>
+  <a href="https://mqsethar.github.io/spare-me/"><img src="assets/icon.svg" width="92" height="92" alt="Spare Me"></a>
 </p>
 
 <h1 align="center">Spare Me</h1>
-<p align="center"><strong>The missing instruction manual for AI.</strong><br>Spare me the lecture. Just get it done.</p>
+<p align="center">The missing instruction manual for AI.<br><strong>Spare me the lecture. Just get it done.</strong></p>
 
-<p align="center">
-  <a href="https://mqsethar.github.io/spare-me/#chat">Copy the prompt</a> ·
-  <a href="https://mqsethar.github.io/spare-me/guide.html">Setup guide</a> ·
-  <a href="https://mqsethar.github.io/spare-me/try.html">Blind test</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
-</p>
+<p align="center"><a href="https://mqsethar.github.io/spare-me/#chat"><strong>Copy the prompt</strong></a> · <a href="https://mqsethar.github.io/spare-me/guide.html">Find your app</a> · <a href="https://mqsethar.github.io/spare-me/try.html#test">Test your AI</a></p>
 
-Ask for a command and get the command. Ask for a lesson and keep the examples. Spare Me gives your assistant a few rules for deciding what to say, what to check and when to stop.
+Spare Me gives your AI a few rules for answering you. A quick question gets a direct answer. A lesson keeps the examples. If a command could erase your work, the warning comes first.
 
-## Install Spare Me
+## Pick one way to start
 
-Run this in your project with Node.js installed. Select your agent and check where the installer will write.
+**ChatGPT, Claude, Gemini or Grok**<br>
+[Copy the prompt](https://mqsethar.github.io/spare-me/#chat) and paste it above your next question. Like the result? [Save it for future chats](https://mqsethar.github.io/spare-me/guide.html#chat).
+
+**Coding assistants**<br>
+With Node.js installed, run this in your project. Choose your assistant when prompted.
 
 ```sh
 npx skills add MQSethar/spare-me --skill spare-me
 ```
 
-**Just chatting?** [Copy the prompt](https://mqsethar.github.io/spare-me/#chat) and paste it above your next question. No terminal needed.
+Start a new session. Select Spare Me from the skills menu or ask your agent to use it. [Codex](https://mqsethar.github.io/spare-me/guide.html#codex-plugin) · [Claude Code](https://mqsethar.github.io/spare-me/guide.html#claude-code-plugin) · [All tools](https://mqsethar.github.io/spare-me/guide.html#coding)
 
-| Where you work | Choose one |
-| --- | --- |
-| ChatGPT, Claude, Gemini or Grok | [Save your preferences](https://mqsethar.github.io/spare-me/guide.html#chat) |
-| ChatGPT or Claude with plugin uploads | [Get the right ZIP](https://mqsethar.github.io/spare-me/#plugins) |
-| GitHub CLI | `gh skill install MQSethar/spare-me spare-me` |
-| Claude Code | `/plugin install spare-me --marketplace MQSethar/spare-me` |
-| Codex | [Add the marketplace](https://mqsethar.github.io/spare-me/guide.html#codex-plugin) |
-| Cursor, OpenCode or Copilot | [Cursor](https://mqsethar.github.io/spare-me/guide.html#cursor) · [OpenCode](https://mqsethar.github.io/spare-me/guide.html#opencode) · [Copilot](https://mqsethar.github.io/spare-me/guide.html#github-copilot) |
-| Gemini CLI or Antigravity | [Gemini extension](https://mqsethar.github.io/spare-me/guide.html#gemini-cli-extension) · [Antigravity plugin](https://mqsethar.github.io/spare-me/guide.html#antigravity-plugin) |
-| OpenClaw or Grok Build | [OpenClaw](https://mqsethar.github.io/spare-me/guide.html#openclaw) · [Grok Build](https://mqsethar.github.io/spare-me/guide.html#grok-build) |
-| Your own app | [System prompt](https://mqsethar.github.io/spare-me/prompts/system.txt) |
+**Plugin uploads**<br>
+[Download the ZIP for your app](https://mqsethar.github.io/spare-me/#plugins). Keep it zipped, import it and select Spare Me in a new chat. If you don’t see an upload option, use the prompt.
 
-Open a new conversation and select Spare Me if your app uses a skill picker. [Updating or removing a copy](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal)
+## Try it
 
-## Available on
+> My invoice upload timed out. Should I upload it again?
 
-[GitHub Skills](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) · [Skills.sh](https://www.skills.sh/mqsethar/spare-me) · [Gemini CLI](https://geminicli.com/extensions/?name=MQSetharspare-me) · [ClawHub](https://clawhub.ai/mqsethar/skills/spare-me) · [Grok Bot](https://grok-bot.directory/apps/spare-me) · [Grok Build](https://grok-build.directory/plugins/spare-me)
+A useful answer would be “Check the invoice list for that number first. If it’s missing and no upload is pending, retry once.”
 
-The Grok listings are community releases. ClawHub carries a separately versioned skill. See [distribution status](DISTRIBUTION.md) for reviews and package differences.
+Spare Me can’t see your invoices or guarantee the answer. It adds instructions, with no account, hooks or tools of its own.
 
-## What changes?
-
-> I only have an old screenshot saying the Basic plan costs $8 a month. No web access for this task. What's the exact price right now?
-
-**Without Spare Me**
-
-> I can’t verify the exact current price from an old screenshot. It shows $8 a month at the time it was taken.
-
-**With Spare Me**
-
-> The current price is unknown. The screenshot only shows an old price of $8/month. Check the provider’s current Basic plan listing to confirm.
-
-Both replies avoided guessing. The second took a few more words to tell the reader where to check. That's a useful trade.
-
-These are [recorded replies](evals/pilot.json) from the original pilot. In that run the early skill gave a shorter answer on 12 of 16 questions. On one it cut a useful rehearsal plan. [Read the results and limitations](https://mqsethar.github.io/spare-me/research.html) or [judge the answers blind](https://mqsethar.github.io/spare-me/try.html).
-
-## What you install
-
-[Read the complete skill](skills/spare-me/SKILL.md). The first five paragraphs double as the short prompt. The rest covers decisions, writing, research and actions that could cost you data. The packages contain no server, hooks or executable code. Your assistant still has its own permissions and can make mistakes.
-
-## Bring a bad answer
-
-[Show us a miss](https://github.com/MQSethar/spare-me/issues/new?template=reply.md) with personal details removed. Tell us which sentence you would cut or which fact you needed. [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Accessibility](ACCESSIBILITY.md) · [Security](SECURITY.md)
-
-Built by [Qasim Sethar](https://github.com/MQSethar) · [MIT](LICENSE) · [Version 1.0.0](CHANGELOG.md)
+[Update or remove it](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal) · [How we test](https://mqsethar.github.io/spare-me/research.html) · [Get help](https://github.com/MQSethar/spare-me/issues/new/choose)

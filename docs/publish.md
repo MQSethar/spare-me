@@ -6,11 +6,11 @@ Most people should start with the [installer](https://mqsethar.github.io/spare-m
 
 The source is [MQSethar/spare-me](https://github.com/MQSethar/spare-me). Use the root of that public repository for plugins. Use `skills/spare-me` for registries that ask for a skill folder. Use Qasim Sethar as the developer, Spare Me as the display name and `1.0.0` as the package version. Leave the version fixed until the maintainer requests a change.
 
-- Website — [Spare Me](https://mqsethar.github.io/spare-me/)
-- Artwork — [Square PNG](https://mqsethar.github.io/spare-me/assets/icon.png) or [SVG](https://mqsethar.github.io/spare-me/assets/icon.svg)
-- Help — [Setup and removal](https://mqsethar.github.io/spare-me/guide.html) and [privacy](https://mqsethar.github.io/spare-me/guide.html#privacy)
-- Subtitle — Direct answers in your format
-- Short description — Get a direct answer in the format you asked for. Spare Me keeps the details that matter and flags risks before you act.
+- Website · [Spare Me](https://mqsethar.github.io/spare-me/)
+- Artwork · [Square PNG](https://mqsethar.github.io/spare-me/assets/icon.png) or [SVG](https://mqsethar.github.io/spare-me/assets/icon.svg)
+- Help · [Setup and removal](https://mqsethar.github.io/spare-me/guide.html) and [privacy](https://mqsethar.github.io/spare-me/guide.html#privacy)
+- Subtitle · Direct answers in your format
+- Short description · Get a direct answer in the format you asked for. Spare Me keeps the details that matter and flags risks before you act.
 
 Use one test request across channels. Ask for the current directory in Bash, command only. Check for just `pwd`. Then ask for a beginner lesson and verify that a requested example survives. A directory entry and a working installation are separate checks.
 
@@ -24,10 +24,15 @@ The project includes its own Claude Code and Codex marketplaces. The [native com
 
 GitHub uses the ordinary release for this repository. The [GitHub CLI publisher](https://cli.github.com/manual/gh_skill_publish) validates the skill, checks the agent-skills topic and creates a release. There is no additional store form.
 
-1. Open [Releases](https://github.com/MQSethar/spare-me/releases) first. [v1.0.0](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) is already published. Do not publish it again. Never move the tag to ship a later change.
-2. From a clean checkout of the approved revision, use a current authenticated GitHub CLI. Run `gh skill publish --dry-run`. The command reads the skill front matter and reports repository warnings. The dry run makes no release.
-3. Only for the initial approved release, run `gh skill publish --tag v1.0.0` or create that same tag and release in GitHub's web interface. Use one route. Confirm the exact commit and the public release before sharing.
-4. Once a tag exists, in a temporary directory test `gh skill install MQSethar/spare-me spare-me --pin v1.0.0`. Review the selected target and check `gh skill list`. For new work on main, use the universal installer until another tag is approved.
+The [first release](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) is live. Keep the tag unchanged. The homepage downloads track the current main branch.
+
+1. Check the approved commit and run `gh skill publish --dry-run` in a clean checkout. Resolve unexpected warnings before any new release.
+2. Wait for a new version to be approved before publishing again. Use one release route and confirm its tag in [Releases](https://github.com/MQSethar/spare-me/releases).
+3. In a temporary project, install the intended tag and inspect the result with `gh skill list`. To verify the original release, use this command.
+
+```sh
+gh skill install MQSethar/spare-me spare-me --pin v1.0.0
+```
 
 ### Gemini CLI
 

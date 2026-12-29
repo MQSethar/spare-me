@@ -24,7 +24,9 @@ For a first pull request, try correcting a menu path in [the setup guide](HOW-TO
 
 Use Git and Python 3.10 or later in a checkout. No API key is needed. Work on a branch in your own fork. Review every changed file before committing.
 
-The paragraphs before the first secondary heading in the skill also serve as the short prompt. Keep them within 1,500 characters. After editing the skill, examples or logo, regenerate the embedded copies.
+The text before “When it matters” also serves as the short prompt. Keep it within 1,500 characters. For an intentional change to the skill, review the diff and add a failing case and a passing control in [the test set](evals/contracts.json). Only then update the reviewed digest with `sha256sum skills/spare-me/SKILL.md | cut -d" " -f1 > evals/reviewed.sha256`. The digest detects changes. It cannot judge wording.
+
+After editing the skill, examples or logo, regenerate the copies including the Claude output style.
 
 ```sh
 python3 tools/check.py --sync

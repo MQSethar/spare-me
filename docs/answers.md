@@ -1,10 +1,16 @@
-# How much should an AI say?
+# How we test Spare Me
 
-“Read everything” describes the work. “Tell me how to set it up” describes the answer. The old instructions blurred those two requests.
+A short answer fails if it drops a deadline, skips a warning or invents a fact. Check those first. Judge the writing second.
+
+## Try the current prompt
+
+[Choose one of 30 questions](https://mqsethar.github.io/spare-me/try.html#test). Paste each test into a separate clean chat with the same model. Compare the replies before revealing which one used Spare Me. The page keeps your replies in this tab.
+
+Each question has a specific requirement, such as warning before a destructive step or returning valid JSON. We test the scoring rules on hand-written examples that should pass and fail. That checks the scoring software. We have no independent score for the current instructions. The homepage shows illustrative answers.
 
 ## Original pilot
 
-The [homepage examples](https://mqsethar.github.io/spare-me/#sample-title) reproduce three pairs from the first 16-question pilot. The first column used the baseline. The second used the early full skill. They were recorded in one agent environment before the current revision. On the talk question, both replies caught the eight minutes of demos. The shorter one gave up a minute-by-minute plan. On the pricing question, it added a way to check. The test includes ties and longer answers.
+The first pilot compared 16 questions with and without an earlier skill. On the talk question, both replies caught the eight minutes of demos. The shorter one gave up a minute-by-minute plan. On the pricing question, it added a way to check. The test includes ties and longer answers.
 
 [Compare all 16](https://mqsethar.github.io/spare-me/try.html) by choosing Pilot · Full skill vs. default in the menu. These are project tests. We have no independent answer-quality score yet.
 
@@ -25,8 +31,8 @@ We gave the same product notes to seven separate agent sessions. The question as
 | Draft prompt | 77 | Added licensing and an extra reminder. |
 | Second draft skill | 50 | Explained the product, linked to it and stopped after saving. Included the author. |
 | Second draft prompt | 47 | Gave the definition, link and menu path. |
-| Current skill | 47 | Kept one working route and stopped at Save. |
-| Current prompt | 44 | Kept the URL, menu path and save step. |
+| Final trial skill | 47 | Kept one working route and stopped at Save. |
+| Final trial prompt | 44 | Kept the URL, menu path and save step. |
 
 These are whitespace counts, including Markdown. One setup question cannot establish typical savings. [Compare the replies](https://mqsethar.github.io/spare-me/try.html) or [read the seven recorded batches](https://mqsethar.github.io/spare-me/requests.json).
 

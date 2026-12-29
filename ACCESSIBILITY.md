@@ -11,7 +11,7 @@ Spare Me aims to make installation, instructions and comparisons usable with a k
 
 ## Test coverage and limits
 
-The [browser checks](https://github.com/MQSethar/spare-me/actions/workflows/check.yml) exercise the homepage at 320, 390, 680, 768 and 1280 CSS pixels in Chrome. The comparison and supporting pages run at 390 and 1280 pixels. These checks cover layout and selected interactions. They are not a full accessibility audit.
+The [browser checks](https://github.com/MQSethar/spare-me/actions/workflows/check.yml) exercise the homepage at 320, 390, 680, 768 and 1280 CSS pixels in Chrome. The guides run at the same widths. The comparison runs at 320, 390 and 1280 pixels. These checks cover layout and selected interactions. They are not a full accessibility audit.
 
 The interactive comparison needs JavaScript. Wide tables may scroll sideways. A downloaded score image has no embedded text alternative. We have not completed a screen reader audit or tested every browser, magnification level or client. The project makes no formal conformance claim.
 

@@ -11,7 +11,7 @@ TEST = """
 <script>
 function expect(ok, message) { if (!ok) throw new Error(message); }
 try {
-  const click = s => document.querySelector(s).click();
+  const click = s => {expect(document.querySelector(s), "missing control "+s); document.querySelector(s).click()};
   click("#test");
   expect($("#lab").open && tasks.length === 30, "trial dialog");
   for (let i=0; i<tasks.length; i++) {
@@ -24,7 +24,7 @@ try {
     click("#shuffle");
     expect(!$("#judge").hidden && !$("#judge img") && !$("#lab").querySelector("script"), "plain text");
     expect($("#lab").scrollWidth <= $("#lab").clientWidth, "lab overflow");
-    click(["#chooseA","#chooseB","#both","#none","#chooseA"][i]);
+    click(["#chooseA","#chooseB","#both","#none"][i % 4]);
     expect($("#decision").textContent.includes("Your pick"), "trial verdict");
     click("#again");
     expect(fields.every(f=>!f.value) && trialCards.every(c=>!c.querySelector(".body").textContent), "cleared");
@@ -108,7 +108,7 @@ try {
   check(window.getSelection().toString()===el("command").textContent,"command selection");
   await trigger("prompt");
   check(el("plain").open&&!el("chat").hidden&&el("prompt").selectionEnd===el("prompt").value.length,"fallback");
-  document.body.textContent="BROWSER_PASS";
+  document.body.textContent="BROWSER_PASS "+window.innerWidth;
 } catch(error){document.body.textContent="BROWSER_FAIL "+error}
 })();
 </script>
@@ -128,9 +128,9 @@ def exercise(browser, filename, tests, label):
             run = subprocess.run([
                 browser, "--headless", "--disable-gpu", "--disable-background-networking",
                 "--no-first-run", f"--user-data-dir={work}/profile", "--dump-dom",
-                f"--window-size={width},850", "--no-first-run", target.as_uri()
+                f"--window-size={width},850", "--hide-scrollbars", target.as_uri()
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
-            if run.returncode or "<body>BROWSER_PASS" not in run.stdout:
+            if run.returncode or f"<body>BROWSER_PASS {width}" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
             print(f"{width}px passed {label}.")
 
@@ -140,6 +140,9 @@ def main():
     if not browser:
         raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
     exercise(browser, "index.html", LANDING, "setup pages")
+    page = (ROOT / "_site/index.html").read_text(encoding="utf-8")
+    if page.count("<blockquote>") != 3 or not all(t in page for t in ('href="chatgpt.txt"', 'href="spare-me.zip"', '<code id="command"')):
+        raise SystemExit("Static setup or example fallback missing")
     for filename in ("guide.html", "research.html", "publish.html"):
         exercise(browser, filename, """<script>
         try {
@@ -154,7 +157,7 @@ def main():
           heads[1].scrollIntoView();
           track();
           if(!document.querySelector(".toc [aria-current]")) throw Error("current heading");
-          document.body.textContent="BROWSER_PASS";
+          document.body.textContent="BROWSER_PASS "+window.innerWidth;
         } catch(error){document.body.textContent="BROWSER_FAIL "+error}
         </script>""", filename)
     exercise(browser, "try.html", TEST, "all eight comparisons and PNG export")

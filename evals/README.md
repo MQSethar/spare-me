@@ -1,10 +1,27 @@
 # How Spare Me was tested
 
+## Test the current instructions
+
+[30 cases](contracts.json) cover pressure, repeated risk, unsupported claims, exceptions, task depth, mixed instructions and terse follow-ups. Each comes with a human rubric and two authored examples for testing the checker. The examples are not model responses. Run locally with Python 3.10 or newer.
+
+```sh
+python3 tools/contracts.py
+python3 tools/contracts.py --export > batch.jsonl
+```
+
+The export contains 360 shuffled inputs. Each of 30 questions has three repetitions across four conditions. The conditions are no style instruction, “Be concise”, the short prompt and the full text. Each input has a stable ID. Send only the message field to a fresh, tool-free session. Do not execute the test requests. For each model configuration save one JSON object per line with the original id and the exact reply string. Keep results outside the repo until reviewed for private information.
+
+```sh
+python3 tools/contracts.py --score replies.jsonl
+```
+
+Unknown IDs, duplicates and incomplete batches fail. Pattern matches can accept a bad answer or miss a good paraphrase. Check every answer against its rubric before reporting results. This tests prompt text in a message. Measure automatic skill selection and native output styles separately. Do not claim independent validation for familiar questions. Use fresh questions, multiple vendors and the [replication protocol](#independent-replication) for that.
+
 ## Answer scope
 
 [Results and limitations](https://mqsethar.github.io/spare-me/research.html) · [84 recorded replies](requests.json)
 
-The conditions in order are the previous skill, two drafts in both lengths, then the current skill and short prompt. The keys `final` and `final_short` identify the last two. The product notes were available to every condition. Word counts use whitespace splitting. The expected checks predate the runs. The two final configurations were revised after the earlier ones and were tested on the same prompts.
+The conditions in order are the previous skill, two drafts in both lengths, then that trial’s final skill and short prompt. The keys `final` and `final_short` identify the last two. The product notes were available to every condition. Word counts use whitespace splitting. The expected checks predate the runs. The two final configurations were revised after the earlier ones and were tested on the same prompts.
 
 ## Historical trials
 
