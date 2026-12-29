@@ -4,7 +4,7 @@ Most people should start with the [installer](https://mqsethar.github.io/spare-m
 
 ## Publish once
 
-The source is [MQSethar/spare-me](https://github.com/MQSethar/spare-me). Use the root of that public repository for plugins. Use `skills/spare-me` for registries that ask for a skill folder. Use Qasim Sethar as the developer, Spare Me as the display name and `1.0.0` as the package version. Leave the version fixed until the maintainer requests a change.
+The source is [MQSethar/spare-me](https://github.com/MQSethar/spare-me). Use the root of that public repository for plugins. Use `skills/spare-me` for registries that ask for a skill folder. Use Qasim Sethar as the developer, Spare Me as the display name and `1.0.1` as the package version. Leave the version fixed until the maintainer requests a change.
 
 - Website · [Spare Me](https://mqsethar.github.io/spare-me/)
 - Artwork · [Square PNG](https://mqsethar.github.io/spare-me/assets/icon.png) or [SVG](https://mqsethar.github.io/spare-me/assets/icon.svg)
@@ -24,19 +24,19 @@ The project includes its own Claude Code and Codex marketplaces. The [native com
 
 GitHub uses the ordinary release for this repository. The [GitHub CLI publisher](https://cli.github.com/manual/gh_skill_publish) validates the skill, checks the agent-skills topic and creates a release. There is no additional store form.
 
-The [first release](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) is live. Keep the tag unchanged. The homepage downloads track the current main branch.
+Keep [previous release tags](https://github.com/MQSethar/spare-me/releases) unchanged. The homepage downloads track the current main branch.
 
 1. Check the approved commit and run `gh skill publish --dry-run` in a clean checkout. Resolve unexpected warnings before any new release.
 2. Wait for a new version to be approved before publishing again. Use one release route and confirm its tag in [Releases](https://github.com/MQSethar/spare-me/releases).
-3. In a temporary project, install the intended tag and inspect the result with `gh skill list`. To verify the original release, use this command.
+3. In a temporary project, install the intended tag and inspect the result with `gh skill list`. To verify this release, use this command.
 
 ```sh
-gh skill install MQSethar/spare-me spare-me --pin v1.0.0
+gh skill install MQSethar/spare-me spare-me --pin v1.0.1
 ```
 
 ### Gemini CLI
 
-The [Gemini CLI gallery](https://geminicli.com/extensions/?name=MQSetharspare-me) lists version 1.0.0. To keep it discoverable, follow these steps.
+The [Gemini CLI gallery](https://geminicli.com/extensions/?name=MQSetharspare-me) can lag behind the repository. To keep it discoverable, follow these steps.
 
 1. Keep `gemini-extension.json` in the public repository root with the skill under `skills/`.
 2. In GitHub's About settings add the topic `gemini-cli-extension`. Leave that tag in place for future builds.
@@ -70,7 +70,7 @@ The [Gemini CLI gallery](https://geminicli.com/extensions/?name=MQSetharspare-me
 
 ### Google Antigravity
 
-Google confirmed receipt of the project’s application on 29 December 2026. Wait for the decision before sending another form. For later revisions, follow these steps.
+Check for an existing application before submitting.
 
 1. Open [Validate Antigravity](https://github.com/MQSethar/spare-me/actions/workflows/antigravity.yml). Check the latest run for your revision or choose Run workflow on main. The job runs the official CLI in a temporary profile, checks the standalone package in strict mode and tests a local installation. Resolve any warnings about Antigravity files before submitting. The project includes `.antigravity-plugin/plugin.json`, a bundled logo, starter prompts and a README.
 2. Use Google's [partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9) with an email you want Google to use for follow-up. Choose Next and use the repository, publisher name and description above. Follow the review instructions in [Build plugins](https://antigravity.google/docs/build-plugins/).
@@ -84,7 +84,7 @@ The Skills CLI or a project skill works today. For community discovery, first ch
 
 ### ClawHub for OpenClaw
 
-The [existing entry](https://clawhub.ai/mqsethar/skills/spare-me) is a skill. It shows 0.1.0 and MIT-0. The repository uses MIT. Review [ClawHub’s licensing and publication process](https://docs.openclaw.ai/clawhub/publishing) before updating. Check the owner, open the existing entry and choose a new version only when ready to replace the uploaded snapshot. Use the folder `skills/spare-me`. Check the listing and install in a fresh workspace. A second plugin entry is unnecessary.
+The [existing entry](https://clawhub.ai/mqsethar/skills/spare-me) is a skill. Its registry license is MIT-0. The repository uses MIT. Review [ClawHub’s licensing and publication process](https://docs.openclaw.ai/clawhub/publishing) before updating. Check the owner, open the existing entry and choose a new version only when ready to replace the uploaded snapshot. Use the folder `skills/spare-me`. Check the listing and install in a fresh workspace. A second plugin entry is unnecessary.
 
 ### Grok community directories
 
@@ -100,7 +100,7 @@ For an audience that wants a dedicated assistant, a [public GPT](https://help.op
 
 ### Other clients and catalogs
 
-OpenCode, Grok chat, local models and editors can use the [existing skill or instructions](https://mqsethar.github.io/spare-me/guide.html). Community catalogs such as [SkillsMP](https://skillsmp.com/) may discover a public repository. Check the exact owner and source before linking a listing. A separate npm package, an editor extension and an MCP registry entry would add maintenance without improving this instruction-only install.
+OpenCode, Grok chat, local models and editors can use the [existing skill or instructions](https://mqsethar.github.io/spare-me/guide.html). Community catalogs such as [SkillsMP](https://skillsmp.com/) may discover a public repository. Check the exact owner and source before linking a listing. The npm installer runs from GitHub.
 
 ## Updates
 

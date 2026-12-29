@@ -3,6 +3,7 @@
 import argparse
 import base64
 import html
+import gzip
 import io
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ import subprocess
 import sys
 import zipfile
 
-from contracts import CASES, validate
+from contracts import CASES, validate, passes
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/spare-me"
@@ -58,12 +59,16 @@ def check_copies(sync=False):
 name: Spare Me
 description: Direct answers with important warnings before actions
 keep-coding-instructions: true
+force-for-plugin: true
 ---
 
 """
     refresh(ROOT / "chatgpt.txt", prompt + "\n", sync)
+    refresh(ROOT / "prompts/project.md", prompt + "\n", sync)
+    refresh(ROOT / "rules/AGENTS.md", prompt + "\n", sync)
+    refresh(ROOT / "rules/spare-me.mdc", "---\nalwaysApply: true\n---\n" + prompt + "\n", sync)
     refresh(ROOT / "prompts/system.txt", full, sync)
-    refresh(ROOT / "output-styles/spare-me.md", style + full, sync)
+    refresh(ROOT / "output-styles/spare-me.md", style + prompt + "\n", sync)
     return prompt
 
 
@@ -200,6 +205,28 @@ def upload_package():
     return encoded
 
 
+def check_model_records():
+    # The archive is immutable. Check scores against the 1.0.1 cases, with both failures and wins.
+    results = {}
+    with gzip.open(ROOT / "evals/1.0.1.jsonl.gz", "rt", encoding="utf-8") as stream:
+        for line in stream:
+            row = json.loads(line)
+            key = row["model"], row["revision"], row["condition"], row["case"]
+            require(key not in results and 1 <= row["case"] <= 30, "Duplicate or invalid model row")
+            task = CASES[row["case"] - 1]
+            require(row["messages"][-1]["content"].endswith(task["question"]), "Mismatched question")
+            require(passes(task, row["reply"]) == row["matched"], "Stored score drift")
+            results[key] = row["matched"]
+    require(len(results) == 600, "Incomplete model archive")
+    for model, expected in (("qwen2.5:1.5b", (8, 7, 7, 13, 10)), ("smollm2:1.7b", (10, 6, 3, 13, 8))):
+        totals = []
+        for arm in ("default", "concise", "prompt", "system", "full-system"):
+            revision = "draft" if arm in ("default", "concise") else "release"
+            totals.append(sum(results[model, revision, arm, n] for n in range(1, 31)))
+        require(tuple(totals) == expected, "Recorded model comparison changed")
+    print("OK. Rechecked 600 archived model responses.")
+
+
 def check_archive():
     # Run the exact packaging operation in memory. Git archive uses committed files.
     raw = subprocess.check_output(
@@ -217,6 +244,7 @@ def main():
     parser.add_argument("--sync", action="store_true", help="Refresh the prompt and offline comparison.")
     args = parser.parse_args()
     prompt = check_copies(args.sync)
+    check_model_records()
     records = audit_pilot()
     audit_handoffs()
     trials = audit_v2()

@@ -18,4 +18,4 @@ Qasim Sethar maintains the current version 1 source on the default branch. The m
 
 ## Trust boundaries
 
-The shipped skill contains instructions and its icon. It has no server, lifecycle hook or executable. An agent reading it can have separate tool permissions. Review those permissions, the source and the target before allowing changes. For a fixed revision, use a specific Git commit. Download checksums detect transfer errors. They cannot establish who produced a file.
+The standalone skill and web ZIPs contain no executable hooks. The GitHub Codex plugin includes two local startup hooks in `startup/`. Review them before trusting. They print the installed prompt without reading chat content, writing files or making network requests. The separate `npx` installer writes a marked block to one instruction file. Use `--preview` to see the target. An agent reading it can have separate tool permissions. Review those permissions, the source and the target before allowing changes. For a fixed revision, use a specific Git commit. Download checksums detect transfer errors. They cannot establish who produced a file.

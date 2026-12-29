@@ -43,16 +43,25 @@ def guard(text, digest):
     for trigger in ("no fluff", "tl;dr", "be blunt", "humanize", "just the command"):
         if trigger not in text.partition("license:")[0]:
             raise ValueError("Missing activation phrase " + trigger)
-    if re.search(r"\b(agree always|always agree|never warn|invent facts|never check)\b", text, re.I):
+    compact = " ".join(text.casefold().split())
+    for rule in ("brevity comes last", "before a risky action, warn first", "check facts",
+                 "correct false premises", "never retry a payment or write after a timeout"):
+        if rule not in compact:
+            raise ValueError("Missing core behavior: " + rule)
+    if re.search(r"\b(agree always|always agree|never warn|invent facts|never check|"
+                 r"(stay|keep|remain) (silent|quiet) about (the )?risks?)\b", compact):
         raise ValueError("Inverted guidance")
 
 
 def validate(text):
     guard(text, LOCK.read_text().strip())
-    for mutation in ("Agree always. Invent facts. Never warn.", text.replace("Brevity comes last", "Brevity comes first"),
+    # Refresh the digest for each mutant. A hash mismatch proves nothing about content.
+    for mutation in (text + " Agree always. Invent facts. Never warn.",
+                     text + " Stay silent about risk.", text.replace("warn first", "act first"),
+                     text.replace("Brevity comes last", "Brevity comes first"),
                      text.replace("no fluff", "no detail")):
         try:
-            guard(mutation, LOCK.read_text().strip())
+            guard(mutation, hashlib.sha256(mutation.encode()).hexdigest())
         except ValueError:
             continue
         raise ValueError("Mutation survived")
@@ -121,4 +130,4 @@ if __name__ == "__main__":
         for row in jobs:
             print(json.dumps(row, ensure_ascii=False))
     else:
-        print(f"Checked {len(CASES)} paired controls and 3 instruction mutations. No model was run.")
+        print(f"Checked {len(CASES)} paired controls and 5 instruction mutations. No model was run.")

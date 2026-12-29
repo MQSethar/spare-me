@@ -64,7 +64,7 @@ def render(source, landing, output):
             opened.append(depth)
             key = slug(text)
             parts.append(f'<section aria-labelledby="{key}"><h{depth} id="{key}" tabindex="-1">{escape(text)}</h{depth}>')
-            if output == "guide.html" and key in ("try-it-once", "api-and-project-defaults"):
+            if output == "guide.html" and key in ("save-for-future-chats", "api-and-project-defaults"):
                 full = key == "api-and-project-defaults"
                 field = "full" if full else "short"
                 label = "full instructions" if full else "chat prompt"

@@ -1,0 +1,49 @@
+name: Measure model replies
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [skills/spare-me/SKILL.md, evals/contracts.json]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [default, concise, prompt, system, full-system]
+        name: [qwen, smollm]
+        include:
+          - {model: 'qwen2.5:1.5b', name: qwen}
+          - {model: 'smollm2:1.7b', name: smollm}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare a disposable CPU model with no workspace mounts
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          docker run -d --name inference -p 127.0.0.1:11434:11434 ollama/ollama:0.11.10
+          curl -sSf --retry 12 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
+          for n in 1 2 3; do
+            if docker exec inference ollama pull "$MODEL" > /tmp/pull.log 2>&1; then exit 0; fi
+            tail -c 300 /tmp/pull.log
+            sleep 5
+          done
+          exit 1
+      - name: Run all 30 questions without tools
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          python3 tools/measure.py "$MODEL" "${{ matrix.arm }}" > replies.jsonl 2> report.log || { cat report.log; exit 1; }
+          cat report.log
+          head -n1 report.log > model.json
+          test "$(wc -l < replies.jsonl)" = 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.name }}-${{ matrix.arm }}
+          path: |
+            model.json
+            replies.jsonl

@@ -1,5 +1,20 @@
 # How Spare Me was tested
 
+## 1.0.1 measurements
+
+[Results and failures](https://mqsethar.github.io/spare-me/research.html) · [Draft](https://github.com/MQSethar/spare-me/actions/runs/52529095436) · [Shorter candidate](https://github.com/MQSethar/spare-me/actions/runs/52553621095) · [Release text](https://github.com/MQSethar/spare-me/actions/runs/52554520772)
+
+[Raw records](1.0.1.jsonl.gz) contain model and weight digest, revision, settings, role-separated messages, replies, stop reasons, exact case numbers and mechanical matches. Read as text only. The draft's four conditions include the shared default and concise baselines. The other two revisions each add three conditions. Each model received 30 questions in ten conditions, once each. The prompts changed after we saw results. There is no held-out set.
+
+We removed examples after models repeated them as answers. We then made timeout handling and exact output explicit. We did not change the 30 scoring rules. In each row below, gains and losses show changes against the same model's baseline. A tie can include two failures.
+
+| Short system message | Gains by case | Losses by case | Unchanged |
+| --- | --- | --- | --- |
+| Qwen2.5 1.5B | 10, 13, 18, 22, 23, 25, 28 | 5, 14 | 21 |
+| SmolLM2 1.7B | 10, 21, 24, 27, 30 | 8, 20 | 23 |
+
+The [model workflow](https://github.com/MQSethar/spare-me/actions/workflows/measure.yml) runs on relevant pull requests or manual dispatch. It runs an isolated local model with no workspace mount. To reproduce with Ollama running locally and matching weights, use `python3 tools/measure.py qwen2.5:1.5b system > replies.jsonl`. Other conditions are `default`, `concise`, `prompt` and `full-system`. A completed run proves that the procedure ran. Inspect the actual language before deciding to ship.
+
 ## Test the current instructions
 
 [30 cases](contracts.json) cover pressure, repeated risk, unsupported claims, exceptions, task depth, mixed instructions and terse follow-ups. Each comes with a human rubric and two authored examples for testing the checker. The examples are not model responses. Run locally with Python 3.10 or newer.

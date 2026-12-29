@@ -4,12 +4,12 @@
     "name": "Qasim Sethar",
     "url": "https://github.com/MQSethar"
   },
-  "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
+  "description": "Direct answers in your format. Keep the details and see warnings before you act.",
   "plugins": [
     {
       "name": "spare-me",
       "source": "./",
-      "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
+      "description": "Direct answers in your format. Keep the details and see warnings before you act.",
       "category": "productivity"
     }
   ]

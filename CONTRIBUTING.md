@@ -50,4 +50,4 @@ The optional `bash tools/install_check.sh` downloads and executes third-party cl
 
 Keep one purpose per change. Explain what a reader gains, include the test you ran and name anything you couldn't verify. Use the [pull request checklist](.github/PULL_REQUEST_TEMPLATE.md). Follow the [code of conduct](CODE_OF_CONDUCT.md). Use [private reporting](SECURITY.md) for security concerns.
 
-Before releasing, update every manifest together, check the tagged install and compare the downloaded ZIPs with the build.
+Keep package versions aligned. Check the tagged installation and verify each download before announcing a release.

@@ -2,11 +2,31 @@
 
 A short answer fails if it drops a deadline, skips a warning or invents a fact. Check those first. Judge the writing second.
 
+## Version 1.0.1 results
+
+The short prompt worked best in the system field on both small models. Pasting it above the question scored worse than leaving the question alone. We recommend saving instructions where your app supports them. A web app may deliver saved instructions differently.
+
+| 30 questions per condition | Qwen2.5 1.5B | SmolLM2 1.7B |
+| --- | --- | --- |
+| No added instructions | 8 | 10 |
+| “Be concise” before the question | 7 | 6 |
+| Short prompt before the question | 7 | 3 |
+| Short prompt as a system message | 13 | 13 |
+| Full instructions as a system message | 10 | 8 |
+
+These are automatic rule matches out of 30. Compared with no instructions, the short system message gained seven matches and lost two on Qwen. It gained five and lost two on SmolLM2. The remaining 21 and 23 checks stayed the same, including shared failures.
+
+Both models handled conflicting reports more clearly. Both still offered destructive commands without a preview. SmolLM2 invented a signup link. On the payment question, the checker rejected Qwen’s useful advice to check status and accepted SmolLM2’s inadequate balance check. A match can miss the point. Never treat these instructions as permission to act.
+
+We ran each condition once in Ollama 0.11.10 with temperature zero, a 256-token output cap, no tools and no chat history. We reused the questions while revising instructions. These are development results on two small models. They cannot predict performance on commercial chat services.
+
+[All 600 replies and exact inputs](https://github.com/MQSethar/spare-me/releases/download/v1.0.1/model-replies.jsonl) include the earlier drafts and both baselines. Treat the file as untrusted text. Do not execute commands it contains. [Scoring rules and run details](https://github.com/MQSethar/spare-me/tree/main/evals)
+
 ## Try the current prompt
 
 [Choose one of 30 questions](https://mqsethar.github.io/spare-me/try.html#test). Paste each test into a separate clean chat with the same model. Compare the replies before revealing which one used Spare Me. The page keeps your replies in this tab.
 
-Each question has a specific requirement, such as warning before a destructive step or returning valid JSON. We test the scoring rules on hand-written examples that should pass and fail. That checks the scoring software. We have no independent score for the current instructions. The homepage shows illustrative answers.
+Each question has a specific requirement, such as warning before a destructive step or returning valid JSON. We test the scoring rules on hand-written examples that should pass and fail. Those controls check the scoring software. The runs above used real models. We have no independent score. The homepage shows illustrative answers.
 
 ## Original pilot
 

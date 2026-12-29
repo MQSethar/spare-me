@@ -7,6 +7,7 @@ on:
       - '.github/workflows/antigravity.yml'
       - '.antigravity-plugin/**'
       - 'skills/spare-me/**'
+      - 'rules/**'
       - 'plugin.json'
       - 'assets/icon.svg'
 permissions:
@@ -38,6 +39,8 @@ jobs:
           }
           # Other clients' manifests can be shadowed in a multi-client repository.
           agy plugin validate .
+          mkdir -p "$work/plugin/rules"
+          cp rules/AGENTS.md "$work/plugin/rules/"
           cp -R .antigravity-plugin skills README.md LICENSE "$work/plugin/"
           cp assets/icon.svg "$work/plugin/assets/"
           agy plugin validate --strict "$work/plugin"

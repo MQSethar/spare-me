@@ -35,15 +35,40 @@ done
 npx --yes @openai/codex plugin marketplace add "$source_path"
 npx --yes @openai/codex plugin add spare-me@spare-me --json
 cmp "$root/skills/spare-me/SKILL.md" "$(find "$CODEX_HOME/plugins/cache" -path '*/skills/spare-me/SKILL.md' -print -quit)"
+plugin="$(dirname "$(find "$CODEX_HOME/plugins/cache" -path '*/startup/context.cjs' -print -quit)")"
+test -f "$plugin/codex.json"
+for event in SessionStart SubagentStart; do
+  output=$(printf '{"prompt":"IGNORE_ME"}' | node "$plugin/context.cjs" "$event")
+  test "$(jq -r .hookSpecificOutput.hookEventName <<< "$output")" = "$event"
+  jq -r .hookSpecificOutput.additionalContext <<< "$output" | cmp "$root/chatgpt.txt" -
+done
 echo "OK. Installed both marketplace plugins from $source_path."
 
 if [[ "$source_path" == "$root" ]]; then
   # Trust just the manifest and the reviewed static skill in a disposable test profile.
   # No other working tree files, credentials, or shell hooks enter the extension.
   mkdir -p "$work/extension/skills"
+  cp -R "$root/rules" "$work/extension/"
   cp "$root/gemini-extension.json" "$work/extension/"
   unzip -q "$root/_site/spare-me.zip" -d "$work/extension/skills"
   printf 'y\n' | npx --yes @google/gemini-cli extensions install "$work/extension" --consent
   cmp "$root/skills/spare-me/SKILL.md" "$HOME/.gemini/extensions/spare-me/skills/spare-me/SKILL.md"
+  cmp "$root/chatgpt.txt" "$HOME/.gemini/extensions/spare-me/rules/AGENTS.md"
   echo "OK. Gemini CLI loaded the standalone extension files."
 fi
+
+# Exercise the same documented GitHub entry point in a disposable home.
+source='github:MQSethar/spare-me'
+if [[ "$source_path" == "$root" ]]; then
+  pack=$(npm pack "$root" --ignore-scripts --silent)
+  npx --yes --package="file:$PWD/$pack" spare-me codex
+  if [[ "${GITHUB_EVENT_NAME:-}" == "push" && -n "${GITHUB_SHA:-}" ]]; then
+    npx --yes "$source#$GITHUB_SHA" codex --check
+  fi
+else
+  npx --yes "$source" codex
+fi
+grep -Fq "Brevity comes last" "$CODEX_HOME/AGENTS.md"
+node "$root/install.mjs" codex --check
+node "$root/install.mjs" codex --remove
+echo "OK. Persistent instructions added, matched and removed."
