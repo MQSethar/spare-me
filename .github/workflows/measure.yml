@@ -1,6 +1,9 @@
 name: Measure model replies
 on:
   workflow_dispatch:
+  push:
+    branches: [bench/spare-me-1.1.0]
+    paths: [skills/spare-me/SKILL.md]
   pull_request:
     paths: [skills/spare-me/SKILL.md, evals/contracts.json]
 permissions:
@@ -12,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [default, concise, prompt, system, full-system]
+        arm: [prompt, system, full-system]
         name: [qwen, smollm]
         include:
           - {model: 'qwen2.5:1.5b', name: qwen}

@@ -45,7 +45,7 @@ def guard(text, digest):
             raise ValueError("Missing activation phrase " + trigger)
     compact = " ".join(text.casefold().split())
     for rule in ("brevity comes last", "before a risky action, warn first", "check facts",
-                 "correct false premises", "verify a timed-out action before retrying"):
+                 "correct false premises", "never retry a payment or write after a timeout"):
         if rule not in compact:
             raise ValueError("Missing core behavior: " + rule)
     if re.search(r"\b(agree always|always agree|never warn|invent facts|never check|"
