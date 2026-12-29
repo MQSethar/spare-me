@@ -143,7 +143,7 @@ def exercise(browser, filename, tests, label, static=False):
                 "--no-first-run", f"--user-data-dir={work}/profile", "--dump-dom",
                 f"--window-size={max(550,width)},900", "--hide-scrollbars", target.as_uri()
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
-            if run.returncode or f"<body>BROWSER_PASS {width}" not in run.stdout:
+            if run.returncode or f"<body>BROWSER_PASS {width}</body>" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
             print(f"{width}px passed {label}.")
 
@@ -171,6 +171,8 @@ def main():
           if(narrow.matches){
             menu.click();
             if(!toc.offsetHeight) throw Error("menu");
+            // A srcdoc fragment would load the outer test shell into itself.
+            items[1].addEventListener("click", e => e.preventDefault(), {once:true});
             items[1].click();
             if(toc.offsetHeight) throw Error("close");
           }else if(getComputedStyle(menu.parentNode).position!=="sticky") throw Error("sidebar");
