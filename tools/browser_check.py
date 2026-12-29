@@ -73,6 +73,7 @@ try {
 
 LANDING = """
 <script>
+(async()=>{
 try {
   const check = (ok, message) => {if(!ok) throw Error(message)};
   check(el("prompt").value.startsWith("Answer the actual request.") && el("prompt").value.length <= 1500,"prompt");
@@ -89,8 +90,23 @@ try {
   el("next").click();el("next").click();
   check(start===el("ask").textContent,"rotation");
   check(document.querySelectorAll("a.btn[download]").length===3,"missing downloads");
+  check(document.querySelectorAll(".available a").length===3,"verified destinations");
+  const trigger = id => document.querySelector('[data-copy="'+id+'"]').onclick();
+  let copied="";
+  Object.defineProperty(navigator, "clipboard", {value:{writeText:async value=>{copied=value}}});
+  choose("agents");
+  for(const id of ["command","prompt"]){
+    await trigger(id);
+    check(copied===(el(id).value||el(id).textContent),"copy value");
+  }
+  navigator.clipboard.writeText=async()=>{throw Error("permission denied")};
+  await trigger("command");
+  check(window.getSelection().toString()===el("command").textContent,"command selection");
+  await trigger("prompt");
+  check(el("plain").open&&!el("chat").hidden&&el("prompt").selectionEnd===el("prompt").value.length,"fallback");
   document.body.textContent="BROWSER_PASS";
 } catch(error){document.body.textContent="BROWSER_FAIL "+error}
+})();
 </script>
 """
 
@@ -104,7 +120,7 @@ def exercise(browser, filename, tests, label):
         page = page.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
         target = Path(work) / "test.html"
         target.write_text(page.replace("</body>", tests + "</body>"), encoding="utf-8")
-        for width in (390, 1280):
+        for width in ((320, 390, 680, 768, 1280) if filename == "index.html" else (390, 1280)):
             run = subprocess.run([
                 browser, "--headless", "--disable-gpu", "--disable-background-networking",
                 "--no-first-run", f"--user-data-dir={work}/profile", "--dump-dom",

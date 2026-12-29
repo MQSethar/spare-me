@@ -2,6 +2,12 @@
 
 “Read everything” describes the work. “Tell me how to set it up” describes the answer. The old instructions blurred those two requests.
 
+## Original pilot
+
+The [homepage examples](https://mqsethar.github.io/spare-me/#sample-title) reproduce three pairs from the first 16-question pilot. The first column used the baseline. The second used the early full skill. They were recorded in one agent environment before the current revision. On the talk question, both replies caught the eight minutes of demos. The shorter one gave up a minute-by-minute plan. On the pricing question, it added a way to check. The test includes ties and longer answers.
+
+[Compare all 16](https://mqsethar.github.io/spare-me/try.html) by choosing the original pilot in the menu. These are project tests. We have no independent answer-quality score yet.
+
 ## What changed
 
 Ask for a setup and you should get one working route for your device. Ask for every option and you should get a comparison. Ask for a reply you can send and the assistant should skip the introduction.

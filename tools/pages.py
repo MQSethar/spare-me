@@ -42,7 +42,7 @@ def render(source, landing, output):
     footer = landing.split('<footer')[1].split('</footer>')[0]
     parts = [start, f'<title>{title} · Spare Me</title>',
              f'<link rel="canonical" href="{BASE}{output}"></head><body>', header,
-             '<main><article class="article"><div class="label">Spare Me / Version 1</div>',
+             '<main><article class="article">',
              f'<h1>{title}</h1>']
     toc = [f'<a href="#{slug(t)}">{escape(t)}</a>' for t in re.findall('^## (.+)$', source, re.M)]
     for i, block in enumerate(source.strip().split('\n\n')):

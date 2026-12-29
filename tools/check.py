@@ -205,6 +205,16 @@ def main():
     full = read(SKILL / "SKILL.md").split("# Spare Me\n\n", 1)[1]
     refresh(ROOT / "prompts/system.txt", full, args.sync)
     embed(ROOT / "index.html", 'rows="8" readonly>', '</textarea><small id="size">', html.escape(prompt, quote=False), args.sync)
+    by_id = {r["id"]: r for r in records}
+    examples = [[by_id[k][s] for s in ("prompt", "baseline", "skill")]
+                for k in ("talk", "stale", "delivery")]
+    embed(ROOT / "index.html", '<script id="examples" type="application/json">',
+          '</script>\n<script src=', json.dumps(examples, ensure_ascii=False).replace("<", r"\u003c"), args.sync)
+    logo = read(ROOT / "assets/icon.svg").strip()
+    embed(ROOT / "try.html", '<a class="brand" href="https://mqsethar.github.io/spare-me/">',
+          'Spare Me</a>', logo.replace('width="128" height="128"', 'width="42" height="42" aria-hidden="true"'), args.sync)
+    for dest in (".claude-plugin/icon.svg", "skills/spare-me/assets/icon.svg"):
+        refresh(ROOT / dest, logo + "\n", args.sync)
     requests = audit_requests()
     handoffs = json.loads(read(ROOT / "evals/handoffs.json"))
     payload = json.dumps({"prompt": prompt, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,

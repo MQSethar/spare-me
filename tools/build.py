@@ -95,7 +95,7 @@ def main():
     allowed = {"index.html", "try.html", "chatgpt.txt", "prompts", "prompts/system.txt",
                "prompts/project.md", "LICENSE", "spare-me.zip", "spare-me-openai.zip",
                "spare-me-claude.zip", "SHA256SUMS"}
-    assets = {"assets/icon.png", "assets/icon.svg", "site.css", "site.js"}
+    assets = {"assets/space-grotesk.woff", "assets/space-grotesk-license.txt", "assets/icon.png", "assets/icon.svg", "site.css", "site.js"}
     copies = {"requests.json": "evals/requests.json", "prompts/project.txt": "prompts/project.md"}
     allowed.update({"assets", *assets, *PAGES, *copies})
     for path in SITE.rglob("*"):
