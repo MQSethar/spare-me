@@ -83,6 +83,17 @@ gemini extensions install https://github.com/MQSethar/spare-me
 gemini extensions list
 ```
 
+### Antigravity plugin
+
+In the Antigravity CLI, review the repository and any trust prompt before accepting. Check for Spare Me in the list after installation.
+
+```sh
+agy plugin install https://github.com/MQSethar/spare-me
+agy plugin list
+```
+
+To remove this copy, use `agy plugin uninstall spare-me`.
+
 ### Manual installation
 
 Extract the [standalone skill](https://mqsethar.github.io/spare-me/spare-me.zip). Check for local edits before copying the whole folder. The final path must end in `spare-me/SKILL.md`, with no double nesting.

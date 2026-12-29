@@ -1,0 +1,48 @@
+name: Validate Antigravity
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/antigravity.yml'
+      - '.antigravity-plugin/**'
+      - 'skills/spare-me/**'
+      - 'plugin.json'
+      - 'assets/icon.svg'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the repository and the standalone plugin in a temporary profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          mkdir -p "$work/home" "$work/plugin/assets" "$work/bin"
+          # Keep the vendor installer separate from the Pages job and its credentials.
+          curl --proto '=https' --proto-redir '=https' --max-time 60 --retry 2 -fsSL --compressed \
+            https://antigravity.google/cli/install.sh -o "$work/install.sh"
+          gzip -cdf "$work/install.sh" > "$work/setup.sh"
+          (cd "$work" && env -i HOME="$work/home" PATH=/usr/local/bin:/usr/bin:/bin \
+            bash ./setup.sh --dir "$work/bin")
+          agy() {
+            env -i HOME="$work/home" PATH="$work/bin:/usr/local/bin:/usr/bin:/bin" CI=true \
+              "$work/bin/agy" "$@"
+          }
+          # Other clients' manifests can be shadowed in a multi-client repository.
+          agy plugin validate .
+          cp -R .antigravity-plugin skills README.md LICENSE "$work/plugin/"
+          cp assets/icon.svg "$work/plugin/assets/"
+          agy plugin validate --strict "$work/plugin"
+          cd "$work"
+          agy plugin install "$work/plugin"
+          agy plugin list --json > installed.json
+          grep -q '"spare-me"' installed.json
+          echo 'OK. Antigravity validated and installed Spare Me.'

@@ -54,8 +54,8 @@ The project includes its own Claude Code and Codex marketplaces. The [native com
 
 ### Google Antigravity
 
-1. In a clean checkout, use an up-to-date Antigravity CLI. Run `agy plugin validate .` and resolve errors and warnings affecting Antigravity. The project includes `.antigravity-plugin/plugin.json`, a bundled logo, starter prompts and a README.
-2. Use Google's [partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9) with the repository, publisher contact and the product description above. Follow the review instructions in [Build plugins](https://antigravity.google/docs/build-plugins/).
+1. Open [Validate Antigravity](https://github.com/MQSethar/spare-me/actions/workflows/antigravity.yml). Check the latest run for your revision or choose Run workflow on main. The job runs the official CLI in a temporary profile, checks the standalone package in strict mode and tests a local installation. Resolve any warnings about Antigravity files before submitting. The project includes `.antigravity-plugin/plugin.json`, a bundled logo, starter prompts and a README.
+2. Use Google's [partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9) with an email you want Google to use for follow-up. Choose Next and use the repository, publisher name and description above. Follow the review instructions in [Build plugins](https://antigravity.google/docs/build-plugins/).
 3. Verify the Marketplace entry before promoting it. The skill installer remains available while a review is pending.
 
 ### GitHub Copilot
@@ -66,7 +66,7 @@ The Skills CLI or a project skill works today. For community discovery, first ch
 
 ### ClawHub for OpenClaw
 
-Use this for an OpenClaw audience once the prompt is stable. Follow the [official publishing guide](https://docs.openclaw.ai/clawhub/publishing). In a clean checkout with the ClawHub CLI installed, sign in using `clawhub login`. Verify the publisher identity and check the intended slug. Choose the right owner before publishing. Replace `OWNER` with the confirmed handle.
+Use this for an OpenClaw audience once the prompt is stable. Follow the [official publishing guide](https://docs.openclaw.ai/clawhub/publishing). In a clean checkout with the ClawHub CLI installed, sign in using `clawhub login`. Review the requested GitHub access to profile, email addresses and organization membership before authorizing. Verify the publisher identity and check the intended slug. Choose the right owner before publishing. Replace `OWNER` with the confirmed handle.
 
 ```sh
 clawhub skill publish ./skills/spare-me --slug spare-me --name "Spare Me" --owner OWNER --version 1.0.0
