@@ -1,16 +1,16 @@
-# Spare Me · Version 1
+# Spare Me · 29 December 2026
 
 ## What changed
 
-- Rewrote the skill and prompt around the requested output. The assistant should give one setup path, keep required examples and put material risks before actions.
-- Added [84 recorded replies](https://mqsethar.github.io/spare-me/research.html). On one setup question, the earlier skill used 95 words. The revised skill used 47 and the short prompt used 44. Both also met a 120–160 word teaching request.
-- Shipped the [new site](https://mqsethar.github.io/spare-me/), setup guide, blind comparison, publishing guide and three downloads under Qasim Sethar, with one textless logo. All packages stay at 1.0.0.
-- [Verified](https://github.com/MQSethar/spare-me/actions/runs/52455959000) the public Skills CLI, Claude Code and Codex installs, local Gemini extension, five pages at two screen sizes and all 18 live files. [Antigravity](https://github.com/MQSethar/spare-me/actions/runs/52455959010) passed strict standalone validation and installed locally.
-- Enabled Gemini gallery discovery. The project’s own Claude Code and Codex marketplaces are live. No vendor directory approval has been confirmed.
+- Published [v1.0.0](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) under Qasim Sethar. [GitHub CLI installed the pinned release](https://github.com/MQSethar/spare-me/actions/runs/52500112034). All three ZIPs matched their checksums.
+- Redesigned the [site](https://mqsethar.github.io/spare-me/) and [README](README.md) around one install command, a copyable chat prompt and six verified destinations. The new crab has a speech bubble for a shell and claws that snip filler.
+- Added [recorded comparisons](https://mqsethar.github.io/spare-me/research.html#original-pilot), [blind testing](https://mqsethar.github.io/spare-me/try.html) and a way to [submit independent results](https://github.com/MQSethar/spare-me/issues/new?template=trial.md). Independent answer quality is still unmeasured.
+- Completed the [GitHub community checklist](https://github.com/MQSethar/spare-me/community), added accessibility guidance and expanded [automated checks](https://github.com/MQSethar/spare-me/actions/runs/52500695005). Enabled secret scanning, push protection and private vulnerability reports. Tag rules stayed unchanged.
+- Submitted Antigravity to Google and published on both Grok community directories. The official Grok Marketplace declined the earlier application. [Distribution tracker](DISTRIBUTION.md)
 
 ## What Qasim needs to do
 
-1. **Test now.** If you have the old 2.0.0 build, save your edits and [replace only that copy](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal). Repeat both original requests in fresh chats on the same model, with and without Spare Me. Confirm activation and keep the exact prompts and replies.
-2. **Check discovery after 48 hours.** Look for the repository in the [Gemini gallery](https://mqsethar.github.io/spare-me/publish.html#gemini-cli). Skills.sh uses real installs.
-3. **When the answers are ready, submit once.** [Claude](https://mqsethar.github.io/spare-me/publish.html#claude-and-claude-code) needs an eligible paid login. [OpenAI](https://mqsethar.github.io/spare-me/publish.html#chatgpt-and-codex) requires developer verification before upload and limits skills-only submissions. [Cursor](https://mqsethar.github.io/spare-me/publish.html#cursor-and-grok-build) requires publisher sign-in. Choose a contact for [Antigravity](https://mqsethar.github.io/spare-me/publish.html#google-antigravity) and review GitHub permissions before using [ClawHub](https://mqsethar.github.io/spare-me/publish.html#clawhub-for-openclaw).
-4. **For the next revision**, merge passing changes to main. The site and ZIPs rebuild automatically. [Update existing listings](https://mqsethar.github.io/spare-me/publish.html#updates) only when necessary. Keep 1.0.0 until you approve a version change.
+1. Watch for Google and Cursor decisions. Record replies in the tracker. Neither application needs resubmission.
+2. Before updating [ClawHub](https://clawhub.ai/mqsethar/skills/spare-me), resolve the license difference. Its existing skill shows MIT-0 and 0.1.0. GitHub uses MIT and 1.0.0. Update the same listing once resolved.
+3. For public directories, check [OpenAI eligibility and publisher verification](https://mqsethar.github.io/spare-me/publish.html#chatgpt-and-codex) and use an [eligible Claude publisher account](https://mqsethar.github.io/spare-me/publish.html#claude-and-claude-code). Direct installs already work.
+4. Invite an outside tester to run the [blind comparison](https://mqsethar.github.io/spare-me/try.html) before making performance claims. Defer Agensi until updates settle and an organization transfer until a second trusted owner can help.
