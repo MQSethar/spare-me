@@ -37,10 +37,10 @@ try {
   click("#method");
   expect($("#about").open, "method");
   click("#about .close");
-  for (const mode of ["v2_full", "v2_compact", "skill", "compact", "revised_skill", "revised_compact"]) {
+  for (const mode of ["focus", "brief", "archive_full", "archive_compact", "skill", "compact", "revised_skill", "revised_compact"]) {
     $("#mode").value = mode;
     $("#mode").dispatchEvent(new Event("change"));
-    const size = mode.startsWith("v2_") ? 12 : mode.startsWith("revised_") ? 6 : 16;
+    const size = (mode.startsWith("archive_") || ["focus","brief"].includes(mode)) ? 12 : mode.startsWith("revised_") ? 6 : 16;
     expect(cases.length === size, "case count");
     for (let i = 0; i < size; i++) {
       expect($("#question").textContent === cases[i].prompt, "request " + i);
@@ -75,11 +75,11 @@ LANDING = """
 <script>
 try {
   const check = (ok, message) => {if(!ok) throw Error(message)};
-  check(el("prompt").value.startsWith("Give the shortest") && el("prompt").value.length <= 1500,"prompt");
+  check(el("prompt").value.startsWith("Answer the actual request.") && el("prompt").value.length <= 1500,"prompt");
   check(el("command").textContent.includes("skills add MQSethar/spare-me"),"source");
   for(const btn of modes){
     btn.click();
-    check(document.querySelectorAll(".panels:not([hidden])").length===1,"selected panel count");
+    check(document.querySelectorAll(".panel:not([hidden])").length===1,"selected panel count");
     check(!el(btn.getAttribute("aria-controls")).hidden,"wrong panel");
     check(document.documentElement.scrollWidth<=window.innerWidth,"width at "+btn.textContent);
   }
@@ -88,7 +88,7 @@ try {
   check(start!==el("ask").textContent,"example did not change");
   el("next").click();el("next").click();
   check(start===el("ask").textContent,"rotation");
-  check(document.querySelectorAll("a.button[download]").length===3,"missing downloads");
+  check(document.querySelectorAll("a.btn[download]").length===3,"missing downloads");
   document.body.textContent="BROWSER_PASS";
 } catch(error){document.body.textContent="BROWSER_FAIL "+error}
 </script>
@@ -96,8 +96,12 @@ try {
 
 
 def exercise(browser, filename, tests, label):
-    page = (ROOT / filename).read_text(encoding="utf-8")
+    page = (ROOT / "_site" / filename).read_text(encoding="utf-8")
     with TemporaryDirectory() as work:
+        for asset in ("site.js", "site.css"):
+            shutil.copy(ROOT / "_site" / asset, work)
+        shutil.copytree(ROOT / "_site/assets", Path(work) / "assets")
+        page = page.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
         target = Path(work) / "test.html"
         target.write_text(page.replace("</body>", tests + "</body>"), encoding="utf-8")
         for width in (390, 1280):
@@ -116,7 +120,11 @@ def main():
     if not browser:
         raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
     exercise(browser, "index.html", LANDING, "setup pages")
-    exercise(browser, "try.html", TEST, "all six comparisons and PNG export")
+    for filename in ("guide.html", "research.html", "publish.html"):
+        exercise(browser, filename, """<script>document.body.textContent =
+          document.documentElement.scrollWidth<=window.innerWidth && document.querySelector("h1")
+          ? "BROWSER_PASS" : "BROWSER_FAIL layout"</script>""", filename)
+    exercise(browser, "try.html", TEST, "all eight comparisons and PNG export")
 
 
 if __name__ == "__main__":

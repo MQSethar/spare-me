@@ -3,9 +3,9 @@ import base64
 import hashlib
 import io
 import json
-import re
 import zipfile
 
+from pages import PAGES, build_guides, verify_links
 from check import ROOT, check_skill, read, require, upload_package
 
 SITE = ROOT / "_site"
@@ -75,6 +75,9 @@ def main():
     allowed = {"index.html", "try.html", "chatgpt.txt", "prompts", "prompts/system.txt",
                "prompts/project.md", "LICENSE", "spare-me.zip", "spare-me-openai.zip",
                "spare-me-claude.zip", "SHA256SUMS"}
+    assets = {"assets/icon.png", "assets/icon.svg", "site.css", "site.js"}
+    copies = {"requests.json": "evals/requests.json", "prompts/project.txt": "prompts/project.md"}
+    allowed.update({"assets", *assets, *PAGES, *copies})
     for path in SITE.rglob("*"):
         require(not path.is_symlink() and path.relative_to(SITE).as_posix() in allowed,
                 f"Unexpected {path}. Build in a clean directory.")
@@ -83,13 +86,16 @@ def main():
         target = SITE / path
         target.parent.mkdir(exist_ok=True)
         target.write_bytes(read(ROOT / path).encode())
+    for dest, src in {**{item: item for item in assets}, **copies}.items():
+        out = SITE / dest
+        out.parent.mkdir(exist_ok=True)
+        out.write_bytes((ROOT / src).read_bytes())
+    build_guides(SITE)
     (SITE / "spare-me.zip").write_bytes(base64.b64decode(upload_package(), validate=True))
     for kind, manifests in (("openai", OPENAI), ("claude", CLAUDE)):
         (SITE / f"spare-me-{kind}.zip").write_bytes(plugin(manifests))
     files = sorted(path for path in SITE.rglob("*") if path.is_file() and path.name != "SHA256SUMS")
-    for href in re.findall(r'href="([^"]+)"', read(SITE / "index.html")):
-        if not href.startswith(("https://", "#")):
-            require(href == "SHA256SUMS" or SITE / href in files, f"Missing public file {href}")
+    verify_links(SITE)
     lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(SITE).as_posix()}\n"
              for path in files]
     (SITE / "SHA256SUMS").write_bytes("".join(lines).encode())

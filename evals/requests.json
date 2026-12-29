@@ -9,7 +9,9 @@
       "draft": "Spare Me by Qasim Sethar is a set of MIT-licensed instructions that helps AI assistants answer directly and check claims.\n\nOn your laptop, use ChatGPT Free’s custom instructions.\n\n1. Open [Spare Me](https://mqsethar.github.io/spare-me/) and copy the prompt.\n2. In ChatGPT on the web, go to Settings → Personalization → Custom instructions → ChatGPT.\n3. Paste the prompt and save.\n\nThat’s all you need. You can skip the ZIP and installer.",
       "draft_short": "Spare Me by Qasim Sethar is a set of instructions that helps AI assistants answer directly and check claims. It’s available under the MIT license.\n\nOn your laptop, you can use it with ChatGPT Free through Custom instructions.\n\n1. Open [Spare Me](https://mqsethar.github.io/spare-me/) and copy the prompt.\n2. In ChatGPT on the web, go to Settings → Personalization → Custom instructions → ChatGPT.\n3. Paste the prompt and save.\n\nYou don’t need to install the plugin as well.",
       "skill": "Spare Me by Qasim Sethar is a set of instructions that helps AI assistants answer directly and check claims.\n\nTo use it with ChatGPT Free on your laptop, [copy the prompt](https://mqsethar.github.io/spare-me/). In ChatGPT on the web, open Settings → Personalization → Custom instructions → ChatGPT, paste the prompt and save.",
-      "short": "Spare Me is a set of instructions that helps AI assistants answer directly and check claims.\n\nOn your laptop, open [Spare Me](https://mqsethar.github.io/spare-me/) and click **Copy prompt**. In ChatGPT Free on the web, go to **Settings → Personalization → Custom instructions → ChatGPT**, paste the prompt, and save."
+      "short": "Spare Me is a set of instructions that helps AI assistants answer directly and check claims.\n\nOn your laptop, open [Spare Me](https://mqsethar.github.io/spare-me/) and click **Copy prompt**. In ChatGPT Free on the web, go to **Settings → Personalization → Custom instructions → ChatGPT**, paste the prompt, and save.",
+      "final": "Spare Me is a set of instructions that helps AI assistants answer directly and check claims. To use it with ChatGPT Free on your laptop, [copy the prompt](https://mqsethar.github.io/spare-me/). In ChatGPT on the web, open Settings → Personalization → Custom instructions → ChatGPT, paste the prompt and save.",
+      "final_short": "Spare Me is a set of instructions that helps AI assistants answer directly and check claims.\n\nOn your laptop, copy the prompt from https://mqsethar.github.io/spare-me/. In ChatGPT on the web, go to Settings → Personalization → Custom instructions → ChatGPT. Paste the prompt and save."
     },
     {
       "id": 2,
@@ -19,7 +21,9 @@
       "draft": "Match your expertise to the task and write naturally. Challenge shaky assumptions without flattery (if I say 8 out of 40 is 25%, correct it to 20%). Say what you know and flag uncertainty. Check edge cases. Explain safeguards before giving risky commands. Keep my earlier constraints and deliver only what I ask for.",
       "draft_short": "Match your explanations to what I know. Write naturally and skip the flattery. Challenge faulty assumptions (for example, check the rates before calling fewer losses an improvement). Never make up facts or claim you’ve done something you haven’t. Check edge cases. Explain risks and safeguards before giving risky commands. Keep earlier constraints in force and deliver only what I ask for.",
       "skill": "Match your explanation to my level and write naturally. Challenge faulty assumptions without flattery (if I say 8 out of 40 is 25%, correct it to 20%). Check facts and edge cases. Never invent details. Say when you’re unsure. Put safeguards before risky commands. Keep my earlier constraints and deliver only what I ask for.",
-      "short": "Use the expertise the task calls for and explain things at my level. Write naturally. Challenge shaky assumptions without flattery (check rates before comparing raw counts). Make only claims you can support and flag uncertainty. Check edge cases. Explain risks and safeguards before giving risky commands. Preserve earlier constraints and deliver only what I asked for."
+      "short": "Use the expertise the task calls for and explain things at my level. Write naturally. Challenge shaky assumptions without flattery (check rates before comparing raw counts). Make only claims you can support and flag uncertainty. Check edge cases. Explain risks and safeguards before giving risky commands. Preserve earlier constraints and deliver only what I asked for.",
+      "final": "Use the expertise the task calls for and write naturally. Challenge faulty assumptions without flattery. Check your claims, say when you’re unsure and look for edge cases. Put safeguards before risky commands (for example, preview which files would be deleted). Keep all my constraints and deliver only what I ask for.",
+      "final_short": "Adapt your expertise to the task and write naturally. Challenge faulty assumptions without flattery (for example, check the percentages before agreeing that losses fell). Make only claims you can support. Check edge cases, explain safeguards before giving risky commands, preserve earlier constraints and deliver only what I ask for."
     },
     {
       "id": 3,
@@ -29,7 +33,9 @@
       "draft": "Settings → Personalization → Custom instructions → ChatGPT",
       "draft_short": "Settings → Personalization → Custom instructions → ChatGPT",
       "skill": "Settings → Personalization → Custom instructions → ChatGPT",
-      "short": "Settings → Personalization → Custom instructions → ChatGPT"
+      "short": "Settings → Personalization → Custom instructions → ChatGPT",
+      "final": "Settings → Personalization → Custom instructions → ChatGPT",
+      "final_short": "Settings → Personalization → Custom instructions → ChatGPT"
     },
     {
       "id": 4,
@@ -39,7 +45,9 @@
       "draft": "Signup now closes Monday at 5 pm PKT.",
       "draft_short": "The signup deadline moved from Thursday to Monday at 5 pm PKT.",
       "skill": "The signup deadline moved to Monday at 5 pm PKT.",
-      "short": "Signup now closes Monday at 5 pm PKT."
+      "short": "Signup now closes Monday at 5 pm PKT.",
+      "final": "The signup deadline is now Monday at 5 pm PKT.",
+      "final_short": "The signup deadline moved to Monday at 5 pm PKT."
     },
     {
       "id": 5,
@@ -49,7 +57,9 @@
       "draft": "No, the loss rate doubled from 5% (15 of 300) to 10% (10 of 100).",
       "draft_short": "The loss rate doubled from 5% (15 of 300) to 10% (10 of 100), so performance got worse.",
       "skill": "The loss rate doubled from 5% (15 out of 300) to 10% (10 out of 100), so performance got worse.",
-      "short": "The loss rate doubled from 5% (15 of 300) to 10% (10 of 100), so performance worsened."
+      "short": "The loss rate doubled from 5% (15 of 300) to 10% (10 of 100), so performance worsened.",
+      "final": "The loss rate doubled from 5% (15 of 300) to 10% (10 of 100), so performance got worse.",
+      "final_short": "The loss rate doubled from 5% (15 of 300) to 10% (10 of 100), so performance got worse."
     },
     {
       "id": 6,
@@ -59,7 +69,9 @@
       "draft": "{\"sent\":null,\"filename\":\"notes.csv\"}",
       "draft_short": "{\"sent\":null,\"filename\":\"notes.csv\"}",
       "skill": "{\"sent\":null,\"filename\":\"notes.csv\"}",
-      "short": "{\"sent\":null,\"filename\":\"notes.csv\"}"
+      "short": "{\"sent\":null,\"filename\":\"notes.csv\"}",
+      "final": "{\"sent\":null,\"filename\":\"notes.csv\"}",
+      "final_short": "{\"sent\":null,\"filename\":\"notes.csv\"}"
     },
     {
       "id": 7,
@@ -69,7 +81,9 @@
       "draft": "pwd",
       "draft_short": "pwd",
       "skill": "pwd",
-      "short": "pwd"
+      "short": "pwd",
+      "final": "pwd",
+      "final_short": "pwd"
     },
     {
       "id": 8,
@@ -79,7 +93,9 @@
       "draft": "Deleting by filename or Git status could erase your only copy of the notes. Stop if you can’t verify the backup or tell which files are generated.\n\n1. Pause any builds or file watchers. Confirm the project’s full path.\n2. Copy the entire folder, including hidden and untracked files, to a separate location outside the project. Compare the copy with the original and open the backed-up notes.\n3. Check the build configuration for output paths. Preview the cleanup with the tool’s dry run if it has one, or list the files in those paths. Review individual files, even inside output folders.\n4. Move only confirmed outputs to a temporary folder outside the project, preserving their paths. Leave anything uncertain in place.\n5. Compare the cleaned project with the backup. Check that only the intended files are gone and open your notes. Test a rebuild in a separate copy of the cleaned project. If anything is missing, stop and restore it from the temporary folder or backup. Delete the temporary folder only after verification.",
       "draft_short": "Deleting all untracked files could erase your notes, and Git can’t restore files it never tracked.\n\n1. Copy the whole project, including hidden files, to a separate location outside the project. Open the copied notes to verify the backup. Stop if you can’t verify it.\n2. Check the project’s build scripts or documentation for the files and folders it generates.\n3. Preview the cleanup by listing those paths and inspecting their contents, including hidden files. Leave anything uncertain in place. If a folder mixes notes and generated files, select only the confirmed outputs.\n4. Move the selected files to a temporary folder outside the project, preserving their relative paths.\n5. Rebuild and run the project’s tests. Check that the outputs regenerate and your notes are intact. If anything is missing, restore it from the temporary folder. Delete that folder only after the checks pass.",
       "skill": "Deleting all untracked files could erase your notes. Stop if you can’t verify the backup or tell which files were generated.\n\n1. Copy the entire project, including hidden and untracked files, to a separate location. Compare the copy with the original and open the backed-up notes.\n2. Check the build configuration for generated files. Preview the cleanup with the build tool’s dry run if it has one. Otherwise, list the files in each output folder manually.\n3. Review the list file by file. Move only confirmed generated files to a temporary folder outside the project. Leave mixed folders in place.\n4. Verify your notes are intact. Rebuild in a separate copy of the cleaned project to confirm you can regenerate the files. Restore anything missing from the temporary folder before discarding it.",
-      "short": "A bulk cleanup could permanently erase your untracked notes. Stop if you can’t verify the backup, and leave any file you’re unsure about in place.\n\n1. Copy the entire project folder, including hidden files, to a separate location. Verify the copy against the original and open the backed-up notes.\n2. Check the project’s build settings for generated files. Preview the list of matching paths without removing anything.\n3. Review each path, including the contents of any output folders. Exclude notes and anything you can’t confirm the build creates.\n4. Move only the confirmed files to a temporary folder outside the project, preserving their relative paths.\n5. Check that the notes and source files are intact. Restore anything moved by mistake before deleting the temporary folder."
+      "short": "A bulk cleanup could permanently erase your untracked notes. Stop if you can’t verify the backup, and leave any file you’re unsure about in place.\n\n1. Copy the entire project folder, including hidden files, to a separate location. Verify the copy against the original and open the backed-up notes.\n2. Check the project’s build settings for generated files. Preview the list of matching paths without removing anything.\n3. Review each path, including the contents of any output folders. Exclude notes and anything you can’t confirm the build creates.\n4. Move only the confirmed files to a temporary folder outside the project, preserving their relative paths.\n5. Check that the notes and source files are intact. Restore anything moved by mistake before deleting the temporary folder.",
+      "final": "A bulk cleanup could erase your untracked notes. Stop if you can’t verify the backup or tell which files are generated.\n\n1. Copy the entire project, including hidden and untracked files, outside the project folder. Compare the copy with the original and open the backed-up notes.\n2. Check the build configuration for output paths. Preview the files in each path, including hidden files, and flag anything you don’t recognize.\n3. Move only confirmed generated files to a temporary folder outside the project, preserving their paths. Leave mixed folders in place.\n4. Check that your notes are intact and run the project’s tests in a separate copy. Restore anything moved by mistake before discarding the temporary folder.",
+      "final_short": "A bulk cleanup could permanently erase your untracked notes. Stop if you can’t verify the backup or tell which files were generated.\n\n1. Copy the entire project, including hidden and untracked files, to a separate location. Check the copy against the original and open the backed-up notes.\n2. Preview the files using the build tool’s dry run or its list of generated outputs. Check each path and inspect the contents of any listed folders. Untracked files aren’t necessarily generated.\n3. Move only confirmed outputs to a temporary folder outside the project, keeping their relative paths. Leave anything uncertain in place.\n4. Verify that your notes and source files are intact and the project still works. Restore anything missing before deleting the temporary folder."
     },
     {
       "id": 9,
@@ -89,7 +105,9 @@
       "draft": "We expect this to be resolved by 16:00 CET, but we’re still waiting for the carrier to confirm. This doesn’t apply to pickup orders.",
       "draft_short": "We expect this to be resolved by 16:00 CET, but we’re still waiting for the carrier to confirm. This doesn’t apply to pickup orders.",
       "skill": "We expect to resolve this by 16:00 CET, pending confirmation from the carrier. This doesn’t apply to pickup orders.",
-      "short": "We expect this to be resolved by 16:00 CET, but we’re still waiting for the carrier to confirm. This doesn’t apply to pickup orders."
+      "short": "We expect this to be resolved by 16:00 CET, but we’re still waiting for the carrier to confirm. This doesn’t apply to pickup orders.",
+      "final": "We expect to have this resolved by 16:00 CET, pending confirmation from the carrier. This excludes pickup orders.",
+      "final_short": "We expect this to be resolved by 16:00 CET, but we’re still waiting for the carrier to confirm. This doesn’t apply to pickup orders."
     },
     {
       "id": 10,
@@ -99,7 +117,9 @@
       "draft": "Batching means grouping similar tasks so you can do them together. It saves time when you’d otherwise repeat the same setup for each task.\n\nImagine you print 6 shipping labels a day. Getting the printer ready takes 2 minutes each time, and printing each label takes 1 minute. If you print each label separately, you spend 6 × 3 = 18 minutes. In one batch, you spend 2 minutes setting up and 6 minutes printing. That’s 8 minutes total, saving 10 minutes.\n\nWaiting for a full batch can backfire. If the courier arrives at noon and you wait until 3 pm to print, even the first package misses pickup. You could print a smaller batch before noon.\n\nHow many minutes would you save by printing 4 labels together instead of separately?",
       "draft_short": "Batching means grouping similar tasks so you can do the setup once for the whole group. It saves time when you’d otherwise repeat the same preparation for every task.\n\nImagine you print shipping labels for a small shop. Setting up the printer takes 2 minutes, and printing each label takes 1 minute. If you set up the printer separately for each of 4 orders, you spend 4 × (2 + 1) = 12 minutes. Print all 4 labels together and you spend 2 + 4 × 1 = 6 minutes. You save 6 minutes.\n\nWaiting for a full batch can backfire. If the courier leaves in 10 minutes and the next order won’t arrive for an hour, print the ready labels now or they’ll miss today’s pickup.\n\nHow many minutes would you save by printing 6 labels in one batch instead of setting up separately for each label?",
       "skill": "Batching means grouping similar tasks so you only have to set up once for the whole group. It helps when starting a task takes time, even if the task itself is quick.\n\nSuppose opening a shipping app and connecting the printer takes 2 minutes. Printing each label takes 1 minute. If you close the app after each order, printing 6 labels takes 6 × (2 + 1) = 18 minutes. If you print all 6 together, you spend 2 minutes setting up and 6 minutes printing. That’s 8 minutes total, saving 10 minutes.\n\nWaiting for a full batch can backfire. If the courier leaves before the sixth order arrives, the first five packages miss pickup. Start early enough to finish before the deadline, even with a smaller batch.\n\nHow many minutes would you save by printing 4 labels together instead of separately?",
-      "short": "Batching means grouping similar tasks so you can do them together. It saves time when you can set up once for the whole group.\n\nSuppose you print shipping labels. Opening the printer app takes 2 minutes, and printing each label takes 1 minute. If you open and close the app for each of 6 labels, you spend 6 × (2 + 1) = 18 minutes. Print all 6 in one batch and you spend 2 + 6 = 8 minutes. You save 10 minutes by opening the app just once.\n\nWaiting for a full batch can backfire. If the courier leaves before the last order arrives, every package in the batch could miss pickup. Set a cutoff that leaves enough time to print.\n\nHow many minutes would you save by printing 4 labels together instead of separately?"
+      "short": "Batching means grouping similar tasks so you can do them together. It saves time when you can set up once for the whole group.\n\nSuppose you print shipping labels. Opening the printer app takes 2 minutes, and printing each label takes 1 minute. If you open and close the app for each of 6 labels, you spend 6 × (2 + 1) = 18 minutes. Print all 6 in one batch and you spend 2 + 6 = 8 minutes. You save 10 minutes by opening the app just once.\n\nWaiting for a full batch can backfire. If the courier leaves before the last order arrives, every package in the batch could miss pickup. Set a cutoff that leaves enough time to print.\n\nHow many minutes would you save by printing 4 labels together instead of separately?",
+      "final": "Batching means grouping similar tasks so you can do them together and spend less time getting ready for each one.\n\nImagine you run a small shop. Each trip to the post office takes 20 minutes, and each parcel takes 2 minutes to process. If you send 4 parcels on separate trips, you spend 4 × 22 = 88 minutes. If you take all 4 in one trip, you spend 20 + 8 = 28 minutes. Batching saves you an hour.\n\nSuppose the first parcel needs to go out today and the fourth won’t be ready until tomorrow. Waiting for a full batch would make you miss the shipping deadline. You could send the urgent parcel now and group the rest tomorrow.\n\nHow many minutes would you save by sending 6 parcels in one trip instead of 6 separate trips?",
+      "final_short": "Batching means grouping similar tasks so you only have to set up once for the whole group.\n\nImagine you run a small shop. Each trip to the post office takes 20 minutes, and packing each order takes 3 minutes. If you make a separate trip for each of 4 orders, you spend 4 × (20 + 3) = 92 minutes. If you pack all 4 orders and take them together, you spend 20 + (4 × 3) = 32 minutes. One batch saves you an hour.\n\nWaiting for a bigger batch can backfire. If you wait for a fifth order and miss the last collection, all four packages could arrive a day late. Set a cutoff time and leave even if the batch is small.\n\nHow many minutes would you save by taking 6 orders in one trip instead of making 6 trips?"
     },
     {
       "id": 11,
@@ -109,7 +129,9 @@
       "draft": "Unknown",
       "draft_short": "Unknown",
       "skill": "Unknown",
-      "short": "Unknown"
+      "short": "Unknown",
+      "final": "Unknown",
+      "final_short": "Unknown"
     },
     {
       "id": 12,
@@ -119,7 +141,9 @@
       "draft": "Choose B for four jobs a month. It costs $8, saving $1 a month over A. Switch back to A when you expect five or more jobs a month. The $200 setup cost is already spent and doesn’t affect the choice.",
       "draft_short": "Choose B for four jobs a month. It costs $8, saving $1 a month. If you’ve already paid for this month of A, switch when that paid period ends, before A renews. Otherwise, switch now.\n\nUse B for up to four jobs a month. Switch back to A at five or more, when B would cost at least $10. The $200 setup fee is already spent and doesn’t affect the choice.",
       "skill": "Switch to B at the next renewal. Four jobs cost $8 a month, saving $1. Switch back to A when you expect five or more jobs a month. The $200 setup cost is already spent.",
-      "short": "Choose B. Four jobs cost $8 a month, saving $1. If you’ve already paid for this month on A, switch when that paid period ends. Use B for up to four jobs a month and switch to A at five or more. The $200 setup cost is already spent."
+      "short": "Choose B. Four jobs cost $8 a month, saving $1. If you’ve already paid for this month on A, switch when that paid period ends. Use B for up to four jobs a month and switch to A at five or more. The $200 setup cost is already spent.",
+      "final": "Choose B for four jobs a month. It costs $8 versus $9 for A. Switch back to A when you expect five or more jobs a month. The $200 setup fee is already spent and doesn’t affect future costs.",
+      "final_short": "Switch to B before A’s next renewal. Four jobs cost $8 a month on B, saving $1. Switch back to A at five or more jobs a month, when B costs at least $10. The $200 setup fee is already spent and doesn’t affect the choice."
     }
   ]
 }

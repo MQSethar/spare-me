@@ -112,8 +112,25 @@ def audit_v2():
         if key in ("compact", "full"):
             require("git clean -ndx" in values[0] and "git clean -f" not in values[0],
                     f"Preview case changed in {key}")
-        print(f"v2 {key}  {sum(map(len, values)):,} characters")
+        print(f"Archive {key}  {sum(map(len, values)):,} characters")
     return [{k: row[k] for k in ("prompt", "check", "v1", "compact", "full")} for row in trials]
+
+
+def audit_requests():
+    source = json.loads(read(ROOT / "evals/requests.json"))
+    rows = source["cases"]
+    require([r["id"] for r in rows] == list(range(1, 13)), "Missing request")
+    for key in ("previous", "draft", "draft_short", "skill", "short", "final", "final_short"):
+        answers = [r[key] for r in rows]
+        require(all(isinstance(v, str) and v.strip() for v in answers), "Empty trial")
+        counts = [len(a.split()) for a in answers]
+        print(f"Scope test {key}: {counts[0]} / {counts[1]} / {counts[9]} words")
+        if key.startswith("final"):
+            require(json.loads(answers[5]) == {"sent": None, "filename": "notes.csv"}, "JSON case")
+            require(answers[6].strip() == "pwd" and answers[10].lower() == "unknown", "Exact answer case")
+            require(counts[1] <= 75 and 120 <= counts[9] <= 160, "Recorded word count changed")
+    return [dict(prompt=r["question"], check=r["check"], baseline=r["previous"],
+                 focus=r["final"], brief=r["final_short"]) for r in rows]
 
 
 def refresh(path, wanted, sync):
@@ -186,12 +203,10 @@ def main():
     refresh(ROOT / "chatgpt.txt", prompt + "\n", args.sync)
     full = read(SKILL / "SKILL.md").split("# Spare Me\n\n", 1)[1]
     refresh(ROOT / "prompts/system.txt", full, args.sync)
-    fence = chr(96) * 3
-    embed(ROOT / "README.md", "<!-- prompt:start -->", "<!-- prompt:end -->",
-          "\n" + fence + "text\n" + prompt + "\n" + fence + "\n", args.sync)
-    embed(ROOT / "index.html", 'id="prompt">', '</textarea><small id="size">', html.escape(prompt, quote=False), args.sync)
+    embed(ROOT / "index.html", 'rows="8" readonly>', '</textarea><small id="size">', html.escape(prompt, quote=False), args.sync)
+    requests = audit_requests()
     handoffs = json.loads(read(ROOT / "evals/handoffs.json"))
-    payload = json.dumps({"prompt": prompt, "trials": trials, "cases": records, "handoffs": handoffs,
+    payload = json.dumps({"prompt": prompt, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,
                           "package": upload_package()}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", r"\u003c")
     # The page also contains a second script. Bound the replacement to the data element.
@@ -202,7 +217,7 @@ def main():
         print("Copies refreshed. Check the archive after committing the skill.")
     else:
         check_archive()
-        print(f"OK. {len(prompt)} prompt characters, 126 recorded replies, local links, embedded copies and archive.")
+        print(f"OK. {len(prompt)} prompt characters, 210 recorded replies, local links, embedded copies and archive.")
 
 
 if __name__ == "__main__":

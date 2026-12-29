@@ -81,9 +81,10 @@ jobs:
             sleep 6
           done
           echo "$EXPECTED  SHA256SUMS" | sha256sum -c -
-          mkdir prompts
-          for file in index.html try.html chatgpt.txt LICENSE prompts/system.txt prompts/project.md spare-me{,-openai,-claude}.zip; do
+          mkdir -p prompts assets
+          while read -r hash file; do
+            [[ "$file" =~ ^(assets/|prompts/)?[a-zA-Z0-9._-]+$ ]] || exit 1
             curl -fsSL --retry 3 --max-time 20 "${URL%/}/$file?rev=$GITHUB_SHA" -o "$file"
-          done
+          done < SHA256SUMS
           sha256sum -c SHA256SUMS
           for zip in *.zip; do unzip -t "$zip"; done

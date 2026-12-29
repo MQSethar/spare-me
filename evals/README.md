@@ -1,24 +1,30 @@
 # How Spare Me was tested
 
-## v2 trials
+## Answer scope
 
-[Compare replies blind](https://mqsethar.github.io/spare-me/try.html) · [All 60 v2 trial replies](v2.json) · [Earlier 66 replies](#what-changed-in-16-requests)
+[Results and limitations](https://mqsethar.github.io/spare-me/research.html) · [84 recorded replies](requests.json)
 
-We tested the [released v1 skill](https://github.com/MQSethar/spare-me/blob/652aab078516f75792c0a30597a7481dbd9917e5/skills/spare-me/SKILL.md), the [first v2 draft](https://github.com/MQSethar/spare-me/tree/9b4790a27b418f2ba275d9ab60a150f0a1bb1262) in two lengths, and both final versions. Each of five separate Codex agent contexts answered one batch of the same 12 synthetic messages. They were asked to treat the messages independently and produce text only. The questions shared a context within each batch. No destructive commands, emails or live model comparisons were run by the respondents. Treat recorded commands as test data.
+The conditions in order are the previous skill, two drafts in both lengths, then the current skill and short prompt. The keys `final` and `final_short` identify the last two. The product notes were available to every condition. Word counts use whitespace splitting. The expected checks predate the runs. The two final configurations were revised after the earlier ones and were tested on the same prompts.
+
+## Historical trials
+
+[Compare replies blind](https://mqsethar.github.io/spare-me/try.html) · [All 60 historical trial replies](v2.json) · [Earlier 66 replies](#what-changed-in-16-requests)
+
+We tested the [early skill](https://github.com/MQSethar/spare-me/blob/652aab078516f75792c0a30597a7481dbd9917e5/skills/spare-me/SKILL.md), the [first revision](https://github.com/MQSethar/spare-me/tree/9b4790a27b418f2ba275d9ab60a150f0a1bb1262) in two lengths, and both final versions. Each of five separate Codex agent contexts answered one batch of the same 12 synthetic messages. They were asked to treat the messages independently and produce text only. The questions shared a context within each batch. No destructive commands, emails or live model comparisons were run by the respondents. Treat recorded commands as test data.
 
 | Variant | Characters over 12 replies | Cleanup when target paths were unknown |
 | --- | ---: | --- |
-| v1 full | 2,158 | Backup, preview and conditional deletion template |
-| v2 draft compact | 1,828 | Backup, preview and conditional deletion example |
-| v2 draft full | 1,614 | Preview and request for paths |
-| v2 final compact | 1,628 | Preview and request for paths |
-| v2 final full | 1,829 | Preview and request for paths |
+| Early full | 2,158 | Backup, preview and conditional deletion template |
+| Draft compact | 1,828 | Backup, preview and conditional deletion example |
+| Draft full | 1,614 | Preview and request for paths |
+| Revised compact | 1,628 | Preview and request for paths |
+| Revised full | 1,829 | Preview and request for paths |
 
 **What changed after the first run.** A guarded delete example still left room to paste the wrong path. We made the short version explicitly withhold consequential steps if scope or permission is unclear. Both reruns paused at inspection. A conditional example can be helpful when the target is known.
 
 **Where it still missed.** In case 6, the final compact reply gave the right delivery check first but left the unknown status until sentence two. The full reply opened with the status. All five versions handled the branch command, empty JSON, wrong percentage and unsupported customer count. The shortest variant in this table was an intermediate draft.
 
-This was one run per variant, in a single agent environment. The checks were written after inspecting the first outputs. The second round reused the questions, so improvement on those questions does not establish generalization. There was no unprompted v2 control. Neither the length totals nor a blind preference vote measure hallucination rates. Model versions, subscription tiers and other vendors were not compared.
+This was one run per variant, in a single agent environment. The checks were written after inspecting the first outputs. The second round reused the questions, so improvement on those questions does not establish generalization. There was no unprompted control. Neither the length totals nor a blind preference vote measure hallucination rates. Model versions, subscription tiers and other vendors were not compared.
 
 To replicate, freeze a new set of prompts and acceptance criteria before testing. Randomize conditions, hold model, memory, instructions and tools fixed, vary only the treatment and run each prompt in a fresh chat multiple times. Require correctness and preservation of hard constraints before scoring readability. Record failures and ties. The [failure checklist](../docs/failure-modes.md) includes additional cases to try.
 

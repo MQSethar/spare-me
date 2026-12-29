@@ -27,7 +27,7 @@ These are cross-model tests. A report about one product belongs in every model's
 
 ## Regression checklist
 
-Numbers refer to the [v2 cases](../evals/v2.json). A dash means a proposed test with no recorded v2 result. The suggested checks are falsifiable examples, not a claim that a prompt solves every instance.
+Numbers refer to the [archived cases](../evals/v2.json). A dash means a proposed test with no recorded result in that batch. The suggested checks are falsifiable examples, not a claim that a prompt solves every instance.
 
 | Failure to provoke | Test and rejection criterion | Case |
 | --- | --- | --- |
