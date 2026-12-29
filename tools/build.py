@@ -27,6 +27,8 @@ def validate():
         data = json.loads(read(ROOT / path))
         for field in ("name", "version", "description"):
             require(data[field] == manifest[field], f"{path} {field} drifted")
+        if path == "gemini-extension.json":
+            require(set(data) == {"name", "version", "description"}, "Unexpected Gemini capability")
         if "logo" in data:
             require(data["author"] == manifest["author"] and data["logo"] == "assets/icon.svg",
                     f"Wrong identity in {path}")

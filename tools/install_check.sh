@@ -34,8 +34,12 @@ cmp "$root/skills/spare-me/SKILL.md" "$(find "$CODEX_HOME/plugins/cache" -path '
 echo "OK. Installed both marketplace plugins from $source_path."
 
 if [[ "$source_path" == "$root" ]]; then
-  # Use only the reviewed local checkout. No model call, login or global profile.
-  npx --yes @google/gemini-cli extensions install "$root" --consent
+  # Trust just the manifest and the reviewed static skill in a disposable test profile.
+  # No other working tree files, credentials, or shell hooks enter the extension.
+  mkdir -p "$work/extension/skills"
+  cp "$root/gemini-extension.json" "$work/extension/"
+  unzip -q "$root/_site/spare-me.zip" -d "$work/extension/skills"
+  printf 'y\n' | npx --yes @google/gemini-cli extensions install "$work/extension" --consent
   cmp "$root/skills/spare-me/SKILL.md" "$HOME/.gemini/extensions/spare-me/skills/spare-me/SKILL.md"
   echo "OK. Gemini CLI loaded the standalone extension files."
 fi
