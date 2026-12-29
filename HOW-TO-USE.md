@@ -27,7 +27,7 @@ Menu labels can vary. Look for the box where you can write your own instructions
 
 ### Try it once
 
-Paste the [note](https://mqsethar.github.io/spare-me/chatgpt.txt) into a new chat, add your question underneath and send both together. A message may work differently from saved settings. Try this one.
+Send the [note](https://mqsethar.github.io/spare-me/chatgpt.txt) and this question together in one message in a new chat. Skip the note if you already saved it in settings. A one-time message may work differently from saved instructions.
 
 ```text
 Text Sam that I’m running 10 minutes late. Tell him to order without me.

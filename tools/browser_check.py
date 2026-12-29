@@ -213,7 +213,8 @@ def main():
           if(document.documentElement.scrollWidth>window.innerWidth || !document.querySelector("h1")) throw Error("width");
           if(document.querySelector("#chat")){
             if(!document.querySelector("#short") || !document.querySelector("[data-copy=short]") ||
-              !document.querySelector("#save-for-future-chats")) throw Error("guide copy or old link");
+              !document.querySelector("#save-for-future-chats") ||
+              el("trial").value!==el("short").value+String.fromCharCode(10,10)+document.querySelector("blockquote").textContent) throw Error("guide copy or old link");
           }
           if(items.length!==document.querySelectorAll("article h2,article h3").length || heads.includes(null)) throw Error("contents");
           if(narrow.matches){

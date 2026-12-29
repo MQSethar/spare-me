@@ -92,6 +92,15 @@ def render(source, landing, output):
         elif block.startswith('```'):
             require(lines[-1] == '```', 'Unclosed code block')
             code = escape('\n'.join(lines[1:-1]))
+            if output == "guide.html" and key == "try-it-once":
+                # A phone's clipboard holds a single item. Copy the complete trial in one tap.
+                question = '\n'.join(lines[1:-1])
+                trial = escape(read(ROOT / 'chatgpt.txt').strip() + '\n\n' + question, quote=False)
+                parts.append(f'<blockquote>{code}</blockquote><div class="quick-copy">'
+                             '<button class="secondary" data-copy="trial">Copy note and question</button>'
+                             '<details><summary>See both together</summary>'
+                             f'<textarea id="trial" aria-label="One-chat trial" readonly>{trial}</textarea></details></div>')
+                continue
             parts.append(f'<div class="snippet"><pre><code id="snippet-{i}">{code}</code></pre>'
                          f'<button data-copy="snippet-{i}" aria-label="Copy snippet"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg></button></div>')
         elif block.startswith('|'):

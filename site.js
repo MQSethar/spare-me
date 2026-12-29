@@ -135,7 +135,8 @@ for (const button of document.querySelectorAll("[data-copy]")) {
         el("install").scrollIntoView();
       }
       if (field.id === "prompt") el("copy-note").querySelector("span").textContent = "Copied";
-      el("notice").textContent = field.id === "prompt" ? "Copied. Choose your app to see where to paste." : "Copied";
+      el("notice").textContent = field.id === "prompt" ? "Copied. Choose your app to see where to paste."
+        : field.id === "trial" ? "Both copied. Paste and send in a new chat." : "Copied";
     } catch {
       if (field === el("prompt")) {
         choose("chat");

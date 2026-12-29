@@ -133,7 +133,9 @@ dialog select{background:#121214}
 <section id="rounds">
 <div class="meta">
 <div class="progress"><span class="kicker" id="step"></span><progress id="bar" aria-label="Questions answered"></progress></div>
-<select aria-label="Compare baseline with" id="mode">
+<select aria-label="Choose a comparison" id="mode">
+<option value="release" selected>With or without Spare Me · 4 questions</option>
+<optgroup label="Earlier tests">
 <option value="focus">Setup trial · Skill vs. previous</option>
 <option value="brief">Setup trial · Prompt vs. previous</option>
 <option value="archive_full">Archive · Skill comparison</option>
