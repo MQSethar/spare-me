@@ -2,15 +2,14 @@
 
 ## What changed
 
-- Published [v1.0.0](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) under Qasim Sethar. [GitHub CLI installed the pinned release](https://github.com/MQSethar/spare-me/actions/runs/52500112034). All three ZIPs matched their checksums.
-- Redesigned the [site](https://mqsethar.github.io/spare-me/) and [README](README.md) around one install command, a copyable chat prompt and six verified destinations. The new crab has a speech bubble for a shell and claws that snip filler.
-- Added [recorded comparisons](https://mqsethar.github.io/spare-me/research.html#original-pilot), [blind testing](https://mqsethar.github.io/spare-me/try.html) and a way to [submit independent results](https://github.com/MQSethar/spare-me/issues/new?template=trial.md). Independent answer quality is still unmeasured.
-- Completed the [GitHub community checklist](https://github.com/MQSethar/spare-me/community), added accessibility guidance and expanded [automated checks](https://github.com/MQSethar/spare-me/actions/runs/52500695005). Enabled secret scanning, push protection and private vulnerability reports. Tag rules stayed unchanged.
-- Submitted Antigravity to Google and published on both Grok community directories. The official Grok Marketplace declined the earlier application. [Distribution tracker](DISTRIBUTION.md)
+- Shipped the [new homepage](https://mqsethar.github.io/spare-me/), [setup guide](https://mqsethar.github.io/spare-me/guide.html) and [publishing guide](https://mqsethar.github.io/spare-me/publish.html). The [README](README.md) starts with three ways to use Spare Me. On phones, the section menu follows you as you scroll.
+- Changed the [instructions](skills/spare-me/SKILL.md) to put safety, accuracy and the requested format ahead of brevity. Follow-ups keep required details. A timed-out action gets a status check before a retry.
+- Added an [optional Claude Code output style](https://mqsethar.github.io/spare-me/guide.html#claude-code-plugin) and `/spare-me:cut` to shorten a reply without running the task again.
+- Added [30 comparison questions](https://mqsethar.github.io/spare-me/try.html#test). The checker now rejects unreviewed prompt changes. The 210 historical replies remain separate from this build.
+- [Verified 28 browser checks, public installs and all 23 deployed files, including three ZIPs](https://github.com/MQSethar/spare-me/actions/runs/52522725414) and [the Antigravity install](https://github.com/MQSethar/spare-me/actions/runs/52522725712). Version 1.0.0 and its original release are unchanged.
 
 ## What Qasim needs to do
 
-1. Watch for Google and Cursor decisions. Record replies in the tracker. Neither application needs resubmission.
-2. Before updating [ClawHub](https://clawhub.ai/mqsethar/skills/spare-me), resolve the license difference. Its existing skill shows MIT-0 and 0.1.0. GitHub uses MIT and 1.0.0. Update the same listing once resolved.
-3. For public directories, check [OpenAI eligibility and publisher verification](https://mqsethar.github.io/spare-me/publish.html#chatgpt-and-codex) and use an [eligible Claude publisher account](https://mqsethar.github.io/spare-me/publish.html#claude-and-claude-code). Direct installs already work.
-4. Invite an outside tester to run the [blind comparison](https://mqsethar.github.io/spare-me/try.html) before making performance claims. Defer Agensi until updates settle and an organization transfer until a second trusted owner can help.
+1. Look for “Brevity comes last” in your installed copy. If it’s missing, save your edits and [refresh the prompt or plugin](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal). Use the website for this build.
+2. [Compare replies](https://mqsethar.github.io/spare-me/try.html#test) in fresh chats with tools off. Ask an independent reader to judge the answers before seeing the labels. Record missed requirements, ties and losses. Hold off on claims about beating other models until those results exist.
+3. Track [Cursor and Antigravity reviews](DISTRIBUTION.md). Resolve the ClawHub license mismatch before updating its listing.
