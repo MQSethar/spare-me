@@ -53,7 +53,8 @@ try {
       expect(cards[0].querySelector(".badge").textContent === "Reply A", "hidden labels");
       expect(cards.every(card => card.querySelector(".body").textContent.length), "missing reply");
       click(["article:first-child button", "article:last-child button", "#tie", "#neither"][i % 4]);
-      expect(!$("#review").hidden && cases[i].check && $("#check").textContent === cases[i].check, "review");
+      const attribution = mode==="release" ? " · "+cases[i].model : "";
+      expect(!$("#review").hidden && cases[i].check && $("#check").textContent === cases[i].check+attribution, "review "+mode+" "+i);
       expect(cards.every(card => card.querySelector(".badge").textContent.includes(" · ")), "labels");
       expect(document.documentElement.scrollWidth <= window.innerWidth, "review overflow " + i);
       click("#next");
