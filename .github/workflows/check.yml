@@ -25,14 +25,30 @@ jobs:
         run: echo "digest=$(sha256sum _site/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Exercise the setup and offline comparison
         run: python3 tools/browser_check.py
-      - name: Test local installation when gh supports skills
+      - name: Validate GitHub Skills publishing and install into an empty directory
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if gh skill install --help >/dev/null 2>&1; then
-            gh skill install . spare-me --from-local --dir "$RUNNER_TEMP/skills"
-            test -s "$RUNNER_TEMP/skills/spare-me/SKILL.md"
-          else
-            echo "::notice::This gh version lacks the skill subcommand. Skipping local CLI test."
-          fi
+          gh --version
+          gh skill install . spare-me --from-local --dir "$RUNNER_TEMP/skills"
+          test -s "$RUNNER_TEMP/skills/spare-me/SKILL.md"
+          gh skill publish --dry-run
+      - name: Check discovery in the Gemini CLI public registry
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          try:
+              with urllib.request.urlopen("https://geminicli.com/extensions.json", timeout=25) as response:
+                  entries = json.load(response)
+              match = next((e for e in entries if e.get("fullName","").lower()=="mqsethar/spare-me"
+                            or e["url"].rstrip("/").lower()=="https://github.com/mqsethar/spare-me"), {})
+              print("INDEX_RESULT", {k:match.get(k) for k in ("id","fullName","url","extensionName","extensionVersion","hasSkills")})
+              if not match:
+                  print("::notice::Gemini gallery indexing pending. Direct installs still work.")
+          except (ValueError, KeyError, OSError, TypeError) as error:
+              print(f"::notice::Gallery lookup unavailable ({type(error).__name__})")
+          PY
       - name: Bundle the public files
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

@@ -1,6 +1,7 @@
 ---
 name: spare-me
 description: Use for direct answers, personal setup help, decisions, fact checks, writing, technical work and status updates. Apply when asked to keep it short, follow a precise format, give a candid take or use Spare Me. Keep requested depth.
+license: MIT
 ---
 
 # Spare Me

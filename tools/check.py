@@ -32,9 +32,9 @@ def check_skill():
             "Remove symlinks from the installed skill.")
     require({p.relative_to(SKILL).as_posix() for p in paths if p.is_file()} == allowed,
             "Unexpected or missing file in the installed skill.")
-    # The project's intentionally narrow front matter uses two single-line strings.
+    # The project's intentionally narrow front matter uses three single-line strings.
     header = re.fullmatch(
-        r"---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n\n# Spare Me\n\n(.+)",
+        r"---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\nlicense: MIT\n---\n\n# Spare Me\n\n(.+)",
         read(SKILL / "SKILL.md"), re.S)
     require(header, "Check the skill header, title and blank lines.")
     name, description, body = header.groups()
