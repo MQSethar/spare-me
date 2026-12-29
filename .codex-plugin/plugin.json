@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Spare Me",
     "shortDescription": "Direct answers in your format",
-    "longDescription": "Spare Me helps you get an answer you can use. Ask for a message, a command or a decision and it aims to give you just that. Ask for a lesson and it keeps the examples and detail. It prompts your assistant to question shaky claims, flag important risks before you act and say what it couldn't verify. It adds no tools or permissions. Results depend on your model and the information it can access.",
+    "longDescription": "Spare Me helps you get an answer you can use. Ask for a message, a command or a decision and it aims to give you just that. Ask for a lesson and it keeps the examples and detail. It prompts your assistant to question shaky claims, flag important risks before you act and say what it couldn't verify. The Codex GitHub plugin has a local startup hook that supplies these instructions to trusted sessions. ChatGPT users can save the prompt in Custom instructions. Results depend on your model and the information it can access.",
     "developerName": "Qasim Sethar",
     "category": "Productivity",
     "websiteURL": "https://mqsethar.github.io/spare-me/",
@@ -27,5 +27,6 @@
     "capabilities": [],
     "supportURL": "https://github.com/MQSethar/spare-me/issues",
     "privacyPolicyURL": "https://mqsethar.github.io/spare-me/guide.html#privacy"
-  }
+  },
+  "hooks": "./startup/codex.json"
 }

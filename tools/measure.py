@@ -42,7 +42,6 @@ def measure(model, arm):
                               reply=result["message"]["content"], end=result.get("done_reason"),
                               tokens=result.get("eval_count"))), flush=True)
 
-
     if count != len(CASES):
         raise ValueError("Incomplete run")
     print(f"{arm}: {hits}/{count} matched, check the raw answers.", file=sys.stderr)

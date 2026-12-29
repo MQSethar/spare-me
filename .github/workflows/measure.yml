@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [bench/spare-me-1.1.0]
-    paths: [skills/spare-me/SKILL.md, tools/measure.py, evals/contracts.json]
+    paths: [.github/workflows/measure.yml]
+  pull_request:
+    paths: [skills/spare-me/SKILL.md, evals/contracts.json]
 permissions:
   contents: read
 jobs:
@@ -27,7 +29,7 @@ jobs:
           MODEL: ${{ matrix.model }}
         run: |
           docker run -d --name inference -p 127.0.0.1:11434:11434 ollama/ollama:0.11.10
-          curl -sSf --retry 10 --retry-connrefused http://127.0.0.1:11434/api/version
+          curl -sSf --retry 12 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
           for n in 1 2 3; do
             if docker exec inference ollama pull "$MODEL" > /tmp/pull.log 2>&1; then exit 0; fi
             tail -c 300 /tmp/pull.log

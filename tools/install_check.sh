@@ -35,6 +35,13 @@ done
 npx --yes @openai/codex plugin marketplace add "$source_path"
 npx --yes @openai/codex plugin add spare-me@spare-me --json
 cmp "$root/skills/spare-me/SKILL.md" "$(find "$CODEX_HOME/plugins/cache" -path '*/skills/spare-me/SKILL.md' -print -quit)"
+plugin="$(dirname "$(find "$CODEX_HOME/plugins/cache" -path '*/startup/context.cjs' -print -quit)")"
+test -f "$plugin/codex.json"
+for event in SessionStart SubagentStart; do
+  output=$(printf '{"prompt":"IGNORE_ME"}' | node "$plugin/context.cjs" "$event")
+  test "$(jq -r .hookSpecificOutput.hookEventName <<< "$output")" = "$event"
+  jq -r .hookSpecificOutput.additionalContext <<< "$output" | cmp "$root/chatgpt.txt" -
+done
 echo "OK. Installed both marketplace plugins from $source_path."
 
 if [[ "$source_path" == "$root" ]]; then
@@ -53,8 +60,8 @@ fi
 # Exercise the same documented GitHub entry point in a disposable home.
 source='github:MQSethar/spare-me'
 if [[ "$source_path" == "$root" ]]; then
-  npm pack "$root" --ignore-scripts --silent
-  npx --yes --package="file:$PWD/$(ls spare-me-*.tgz)" spare-me codex
+  pack=$(npm pack "$root" --ignore-scripts --silent)
+  npx --yes --package="file:$PWD/$pack" spare-me codex
 else
   npx --yes "$source" codex
 fi
