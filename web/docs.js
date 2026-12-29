@@ -37,6 +37,9 @@ document.addEventListener("keydown", e => {
 document.addEventListener("click", e => {
   if (!menu.contains(e.target)) toggle(false);
 });
+document.addEventListener("focusin", e => {
+  if (!e.target.closest(".rail")) toggle(false);
+});
 toc.addEventListener("click", e => {
   if (e.target.closest("a")) toggle(false);
 });

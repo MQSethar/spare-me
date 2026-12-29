@@ -44,7 +44,8 @@ def render(source, landing, output):
     for n, label in re.findall(r"^(#{2,3}) (.+)$", source, re.M):
         nav.append(f'<a class="level{len(n)}" href="#{slug(label)}">{escape(label)}</a>')
     nav.append('</nav>')
-    parts = [start, f'<title>{title} · Spare Me</title>',
+    page_title = title if "Spare Me" in title else title + " · Spare Me"
+    parts = [start, f'<title>{page_title}</title>',
              '<link rel="stylesheet" href="docs.css">',
              f'<link rel="canonical" href="{BASE}{output}"></head><body>', header,
              '<main class="docs" id="content"><aside class="rail">',

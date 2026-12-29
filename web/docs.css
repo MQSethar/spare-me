@@ -40,7 +40,8 @@ th{background:var(--raised);font-weight:550;color:white}
 td{border-top:1px solid var(--line)}
 @media(max-width:950px){
   .docs{display:block;margin-top:12px;max-width:720px}
-  .rail{top:0;z-index:3;padding:6px 0 8px;background:#050505;border-block:1px solid var(--line)}
+  .rail{top:0;z-index:3;padding:6px 0 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+  html:not(.active) .rail{position:static}
   .caption{display:none}
   .active .menu{display:flex;justify-content:start;width:100%;gap:12px;color:#ddd;font-size:15px}
   .menu span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

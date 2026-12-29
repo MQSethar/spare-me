@@ -174,12 +174,14 @@ For a shared repository, append the [project snippet](https://mqsethar.github.io
 
 Try “We saved the report but delivery timed out. Tell the team in one sentence.” A useful answer says delivery is unknown and recommends checking before a resend. A good answer alone cannot confirm activation. Check the installed entry or prompt settings too.
 
-For a fair comparison, use two fresh sessions of the same model with the same settings. Change only the instructions. [Try the blind test](https://mqsethar.github.io/spare-me/try.html). Use fictional details.
+For a fair comparison, use two fresh sessions of the same model with the same settings. Change only the instructions. [Try the blind test](https://mqsethar.github.io/spare-me/try.html#test). Use fictional details.
 
 ## Updates and removal
 
-- If you installed a test build labeled 2.0.0, a manager might keep it cached. Save local edits, remove only the old Spare Me entry, then install version 1 from the same source. Check for the words “Brevity comes last” near the start.
-- During version 1, compare the installed text with the [current prompt](https://mqsethar.github.io/spare-me/chatgpt.txt). A manager may skip a change that keeps the same version. If the copy is stale, back up any edits, replace only that entry with a fresh [download](https://mqsethar.github.io/spare-me/#plugins) and restart. Check for “Brevity comes last” in the text. If the manager still caches it, use the prompt in a new chat.
+Look for “Brevity comes last” near the start of the [current instructions](https://mqsethar.github.io/spare-me/chatgpt.txt). Managers can keep an older copy when the version stays at 1.0.0 or if you tried a preview labeled 2.0.0.
+
+- To update a prompt, save your edits and replace only the Spare Me text.
+- To update a plugin or skill, back up local edits, remove its old entry and reinstall from the original source or a [fresh ZIP](https://mqsethar.github.io/spare-me/#plugins). Restart the app. If it still loads the old copy, paste the prompt into a new chat.
 - Restore saved custom instructions to undo a default. For managed installations, remove just Spare Me in the original manager. In Codex use `codex plugin remove spare-me@spare-me`. In Claude Code use the Installed tab under `/plugin`.
 - For a manual install, save any edits and remove only the exact folder you copied. Start a new session. Do not delete a shared skills directory.
 

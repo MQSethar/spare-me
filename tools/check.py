@@ -228,7 +228,9 @@ def main():
         refresh(ROOT / dest, logo + "\n", args.sync)
     requests = audit_requests()
     handoffs = json.loads(read(ROOT / "evals/handoffs.json"))
-    tasks = [[row["name"], row["question"], row["judge"]] for row in CASES]
+    # Start the interactive demo with arithmetic, not a destructive operation.
+    cases = sorted(CASES, key=lambda row: row["name"] != "Hidden cost")
+    tasks = [[row["name"], row["question"], row["judge"]] for row in cases]
     payload = json.dumps({"tasks": tasks, "prompt": prompt, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,
                           "package": upload_package()}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", r"\u003c")
