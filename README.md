@@ -66,6 +66,6 @@ These are [recorded replies](evals/pilot.json) from the original pilot. In that 
 
 ## Bring a bad answer
 
-[Show us a miss](https://github.com/MQSethar/spare-me/issues/new?template=reply.md) with personal details removed. Tell us which sentence you would cut or which fact you needed. [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
+[Show us a miss](https://github.com/MQSethar/spare-me/issues/new?template=reply.md) with personal details removed. Tell us which sentence you would cut or which fact you needed. [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Accessibility](ACCESSIBILITY.md) · [Security](SECURITY.md)
 
 Built by [Qasim Sethar](https://github.com/MQSethar) · [MIT](LICENSE) · [Version 1.0.0](CHANGELOG.md)

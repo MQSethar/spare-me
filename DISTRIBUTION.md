@@ -8,7 +8,7 @@ Checked 29 December 2026. The canonical source is [MQSethar/spare-me](https://gi
 | --- | --- | --- | --- | --- |
 | GitHub Pages | Project | — | Live, 29 Dec 2026 | [Installer](https://mqsethar.github.io/spare-me/) |
 | Skills.sh | Automatic discovery | — | Verified 29 Dec 2026 | [Skill](https://www.skills.sh/mqsethar/spare-me) |
-| Gemini CLI | Project added discovery topic | — | Verified 29 Dec 2026, 1.0.0 | [Gallery](https://geminicli.com/extensions/?name=MQSetharspare-me) · [Registry check](https://github.com/MQSethar/spare-me/actions/runs/52496704682) |
+| Gemini CLI | Project added discovery topic | — | Verified 29 Dec 2026, 1.0.0 | [Gallery](https://geminicli.com/extensions/?name=MQSetharspare-me) · [Registry check](https://github.com/MQSethar/spare-me/actions/runs/52499212304) |
 | ClawHub | MQSethar | — | Live, updated 29 Dec 2026 | [Skill 0.1.0](https://clawhub.ai/mqsethar/skills/spare-me) · [Security audit](https://clawhub.ai/mqsethar/skills/spare-me/security-audit) |
 | Claude Code and Codex | Project marketplaces | — | Direct installs verified 29 Dec 2026 | [Commands](https://mqsethar.github.io/spare-me/guide.html#coding) |
 
@@ -21,7 +21,7 @@ ClawHub identifies the uploaded package as a **skill** and displays MIT-0. The G
 | Cursor Marketplace | Qasim | — | Applied, reported 29 Dec 2026 | Track the [existing application](https://cursor.com/marketplace/publish). |
 | Antigravity Marketplace | Project, this sprint | 29 Dec 2026 | Google confirmed receipt | Await review. [Native install](https://mqsethar.github.io/spare-me/guide.html#antigravity-plugin) is available. |
 | Grok Marketplace | Qasim | — | Declined 29 Dec 2026 | Reapply only after a meaningful change. |
-| Grok Bot and Grok Build community directories | — | — | Repository recognized as one skill | Submit via [App](https://grok-bot.directory/submit?kind=app). |
+| Grok Bot and Grok Build community directories | Project, this sprint | 29 Dec 2026 | In review as an app with one skill | Check [Your submissions](https://grok-bot.directory/my-bots) with the submitting GitHub account. |
 
 ## Other channels
 

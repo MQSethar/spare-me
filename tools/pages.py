@@ -106,7 +106,7 @@ def verify_links(site):
         parser = References()
         parser.feed(read(path))
         pages[path.name] = parser
-    for doc in ("README.md", "SUPPORT.md", "CONTRIBUTING.md", "CHANGELOG.md", "DISTRIBUTION.md"):
+    for doc in ("README.md", "SUPPORT.md", "CONTRIBUTING.md", "CHANGELOG.md", "ACCESSIBILITY.md", "DISTRIBUTION.md"):
         refs = References()
         refs.links = re.findall(r'https://mqsethar[.]github[.]io/spare-me/[^)\s"<>]*', read(ROOT / doc))
         pages[doc] = refs

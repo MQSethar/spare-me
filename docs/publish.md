@@ -27,7 +27,7 @@ GitHub uses the ordinary release for this repository. The [GitHub CLI publisher]
 1. Open [Releases](https://github.com/MQSethar/spare-me/releases) first. If v1.0.0 is already there, stop. Never move the tag to ship a later change.
 2. From a clean checkout of the approved revision, use a current authenticated GitHub CLI. Run `gh skill publish --dry-run`. The command reads the skill front matter and reports repository warnings. The dry run makes no release.
 3. Only for the initial approved release, run `gh skill publish --tag v1.0.0` or create that same tag and release in GitHub's web interface. Use one route. Confirm the exact commit and the public release before sharing.
-4. In a temporary directory test `gh skill install MQSethar/spare-me spare-me --pin v1.0.0`. Review the selected target and check `gh skill list`. For new work on main, use the universal installer until another tag is approved.
+4. Once a tag exists, in a temporary directory test `gh skill install MQSethar/spare-me spare-me --pin v1.0.0`. Review the selected target and check `gh skill list`. For new work on main, use the universal installer until another tag is approved.
 
 ### Gemini CLI
 
@@ -63,6 +63,8 @@ GitHub uses the ordinary release for this repository. The [GitHub CLI publisher]
 
 ### Google Antigravity
 
+Google confirmed receipt of the project’s application on 29 December 2026. Wait for the decision before sending another form. For later revisions, follow these steps.
+
 1. Open [Validate Antigravity](https://github.com/MQSethar/spare-me/actions/workflows/antigravity.yml). Check the latest run for your revision or choose Run workflow on main. The job runs the official CLI in a temporary profile, checks the standalone package in strict mode and tests a local installation. Resolve any warnings about Antigravity files before submitting. The project includes `.antigravity-plugin/plugin.json`, a bundled logo, starter prompts and a README.
 2. Use Google's [partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9) with an email you want Google to use for follow-up. Choose Next and use the repository, publisher name and description above. Follow the review instructions in [Build plugins](https://antigravity.google/docs/build-plugins/).
 3. Verify the Marketplace entry before promoting it. The skill installer remains available while a review is pending.
@@ -79,7 +81,7 @@ The [existing entry](https://clawhub.ai/mqsethar/skills/spare-me) is a skill. It
 
 ### Grok community directories
 
-Open the [community app form](https://grok-bot.directory/submit?kind=app) and sign in. Choose App. Paste the public GitHub URL. Confirm Spare Me and one detected skill, then submit once. Track the existing submission. The form covers Grok Bot Directory and Grok Build Directory. The official Grok Marketplace has a separate review.
+The project submitted one skill for review on 29 December 2026. Check [Your submissions](https://grok-bot.directory/my-bots) first. For a new listing, open the [community app form](https://grok-bot.directory/submit?kind=app) and sign in. Choose App. Paste the public GitHub URL. Confirm Spare Me and one detected skill, then submit once. Track the existing submission. The form covers Grok Bot Directory and Grok Build Directory. The official Grok Marketplace has a separate review.
 
 ### Agensi
 
