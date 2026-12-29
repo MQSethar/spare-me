@@ -95,10 +95,10 @@ def main():
     for kind, manifests in (("openai", OPENAI), ("claude", CLAUDE)):
         (SITE / f"spare-me-{kind}.zip").write_bytes(plugin(manifests))
     files = sorted(path for path in SITE.rglob("*") if path.is_file() and path.name != "SHA256SUMS")
-    verify_links(SITE)
     lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(SITE).as_posix()}\n"
              for path in files]
     (SITE / "SHA256SUMS").write_bytes("".join(lines).encode())
+    verify_links(SITE)
     print(f"OK. Built {len(files)} files and SHA256SUMS in _site.")
 
 
