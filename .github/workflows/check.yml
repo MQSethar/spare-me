@@ -34,16 +34,29 @@ jobs:
           gh skill install . spare-me --from-local --dir "$RUNNER_TEMP/skills"
           test -s "$RUNNER_TEMP/skills/spare-me/SKILL.md"
           gh skill publish --dry-run
-      - name: Check the published skill at its exact tag
-        if: github.event_name == 'release'
+      - name: Verify the live release assets and pinned skill
+        if: github.event_name == 'release' || (github.ref == 'refs/heads/main' && github.event_name == 'push')
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event.release.tag_name || 'v1.0.1' }}
         run: |
-          test "$TAG" = "v$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/downloads"
+          (cd "$RUNNER_TEMP/downloads" && sha256sum -c SHA256SUMS)
           gh skill install "$GITHUB_REPOSITORY" spare-me --pin "$TAG" --dir "$RUNNER_TEMP/tagged"
-          cmp skills/spare-me/SKILL.md "$RUNNER_TEMP/tagged/spare-me/SKILL.md"
-          cmp skills/spare-me/assets/icon.svg "$RUNNER_TEMP/tagged/spare-me/assets/icon.svg"
+          unzip -q "$RUNNER_TEMP/downloads/spare-me.zip" -d "$RUNNER_TEMP/expected"
+          for file in agents/openai.yaml assets/icon.svg; do
+            cmp "$RUNNER_TEMP/expected/spare-me/$file" "$RUNNER_TEMP/tagged/spare-me/$file"
+          done
+          # gh adds tracking fields and reserializes YAML on install.
+          ruby -ryaml - "$RUNNER_TEMP/expected/spare-me/SKILL.md" "$RUNNER_TEMP/tagged/spare-me/SKILL.md" <<'RUBY'
+          (meta, body), (installed, actual) = ARGV.map do |file|
+            parts = File.read(file).split(/^---\s*$/, 3)
+            [YAML.safe_load(parts.fetch(1)), parts.fetch(2).strip]
+          end
+          abort "Installed skill fields changed" unless installed.slice(*meta.keys) == meta
+          abort "Installed instructions changed" unless body == actual && !body.empty?
+          puts "OK. GitHub CLI installed the published instructions, fields and assets."
+          RUBY
       - name: Check discovery in the Gemini CLI public registry
         if: github.event_name == 'push'
         run: |
@@ -137,41 +150,3 @@ jobs:
           done < SHA256SUMS
           sha256sum -c SHA256SUMS
           for zip in *.zip; do unzip -t "$zip"; done
-
-  release:
-    # Only a deliberate release commit on this project's main may publish.
-    if: github.repository == 'MQSethar/spare-me' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Release Spare Me 1.0.1'
-    needs: [verify, deploy]
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Match the deployed downloads and release manifest
-        env:
-          EXPECTED: ${{ needs.verify.outputs.manifest }}
-        run: |
-          test "$(jq -r .version plugin.json)" = 1.0.1
-          mkdir bundle
-          cd bundle
-          for file in SHA256SUMS spare-me.zip spare-me-claude.zip spare-me-openai.zip chatgpt.txt; do
-            curl -fsSL --retry 3 --max-time 25 "https://mqsethar.github.io/spare-me/$file?rev=$GITHUB_SHA" -o "$file"
-          done
-          echo "$EXPECTED  SHA256SUMS" | sha256sum -c -
-          sha256sum -c --ignore-missing SHA256SUMS
-          cp ../prompts/system.txt .
-          gzip -dc ../evals/1.0.1.jsonl.gz > model-replies.jsonl
-          sha256sum *.zip *.txt *.jsonl > SHA256SUMS
-          sed -n '/^## 1.0.1 /,/^## 1.0.0 /p' ../CHANGELOG.md | sed '1d;$d' > notes.md
-      - name: Publish the verified commit and check its pinned installation
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create v1.0.1 --target "$GITHUB_SHA" --title "Spare Me 1.0.1" --notes-file bundle/notes.md bundle/*.zip bundle/*.txt bundle/*.jsonl bundle/SHA256SUMS
-          gh release download v1.0.1 --dir "$RUNNER_TEMP/downloads"
-          (cd "$RUNNER_TEMP/downloads" && sha256sum -c "$GITHUB_WORKSPACE/bundle/SHA256SUMS")
-          gh skill install "$GITHUB_REPOSITORY" spare-me --pin v1.0.1 --dir "$RUNNER_TEMP/tagged"
-          cmp skills/spare-me/SKILL.md "$RUNNER_TEMP/tagged/spare-me/SKILL.md"
