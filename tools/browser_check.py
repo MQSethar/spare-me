@@ -1,6 +1,7 @@
 """Exercise the local comparison in headless Chrome without third-party packages."""
 
 import html
+import json
 import os
 from pathlib import Path
 import shutil
@@ -32,7 +33,7 @@ try {
   }
   click("#lab .close");
   click("#get");
-  expect($("#promptDialog").open && $("#paste").value.length > 1000, "prompt");
+  expect($("#promptDialog").open && $("#paste").value === EXPECTED_CORE, "prompt");
   expect($("#download").href.startsWith("data:application/zip;base64,UEsD"), "zip");
   click("#promptDialog .close");
   click("#method");
@@ -77,7 +78,7 @@ LANDING = """
 (async()=>{
 try {
   const check = (ok, message) => {if(!ok) throw Error(message)};
-  check(el("prompt").value.startsWith("Answer the actual request.") && el("prompt").value.length <= 1500,"prompt");
+  check(el("prompt").value === EXPECTED_CORE && el("prompt").value.length <= 1500,"prompt");
   check(el("command").textContent.includes("skills add MQSethar/spare-me"),"source");
   for(const btn of modes){
     btn.click();
@@ -152,7 +153,8 @@ def main():
     browser = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
     if not browser:
         raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
-    exercise(browser, "index.html", LANDING, "setup pages")
+    core = json.dumps((ROOT / "chatgpt.txt").read_text(encoding="utf-8").strip())
+    exercise(browser, "index.html", LANDING.replace("EXPECTED_CORE", core), "setup pages")
     page = (ROOT / "_site/index.html").read_text(encoding="utf-8")
     if page.count("<blockquote>") != 3 or not all(t in page for t in ('href="chatgpt.txt"', 'href="spare-me.zip"', '<code id="command"')):
         raise SystemExit("Static setup or example fallback missing")
@@ -182,7 +184,7 @@ def main():
           document.body.textContent="BROWSER_PASS "+window.innerWidth;
         } catch(error){document.body.textContent="BROWSER_FAIL "+error}
         </script>""", filename)
-    exercise(browser, "try.html", TEST, "all eight comparisons and PNG export")
+    exercise(browser, "try.html", TEST.replace("EXPECTED_CORE", core), "all eight comparisons and PNG export")
 
 
 if __name__ == "__main__":

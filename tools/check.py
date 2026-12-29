@@ -64,6 +64,8 @@ force-for-plugin: true
 """
     refresh(ROOT / "chatgpt.txt", prompt + "\n", sync)
     refresh(ROOT / "prompts/project.md", prompt + "\n", sync)
+    refresh(ROOT / "rules/AGENTS.md", prompt + "\n", sync)
+    refresh(ROOT / "rules/spare-me.mdc", "---\nalwaysApply: true\n---\n" + prompt + "\n", sync)
     refresh(ROOT / "prompts/system.txt", full, sync)
     refresh(ROOT / "output-styles/spare-me.md", style + prompt + "\n", sync)
     return prompt

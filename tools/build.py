@@ -18,7 +18,11 @@ CLAUDE = (".claude-plugin/plugin.json",)
 def validate():
     check_copies()
     manifest = json.loads(read(ROOT / "plugin.json"))
-    require(manifest["name"] == "spare-me" and manifest["version"] == "1.0.0", "Plugin id or version missing")
+    require(manifest["name"] == "spare-me" and manifest["version"] == "1.1.0", "Plugin id or version missing")
+    cli = json.loads(read(ROOT / "package.json"))
+    require(cli["version"] == manifest["version"] and cli["bin"] == {"spare-me":"install.mjs"}
+            and not any(k in cli for k in ("scripts", "dependencies", "optionalDependencies")),
+            "Check CLI version, entry point and dependency-free installation")
     require(manifest["author"]["name"] == "Qasim Sethar", "Check author")
     require(manifest["license"] == "MIT" and
             manifest["repository"] == "https://github.com/MQSethar/spare-me" and
@@ -51,13 +55,15 @@ def validate():
         for field in ("name", "version", "description"):
             require(data[field] == manifest[field], f"{path} {field} drifted")
         if path == "gemini-extension.json":
-            require(set(data) == {"name", "version", "description"}, "Unexpected Gemini capability")
+            require(set(data) == {"name", "version", "description", "contextFileName"}
+                    and data["contextFileName"] == "rules/AGENTS.md", "Unexpected Gemini capability")
         else:
             require(data["displayName"] == interface["displayName"] == "Spare Me",
                     f"Display name mismatch in {path}")
             common = {"name","description","version","author","displayName","logo"}
             if path.startswith(".cursor"):
-                require(set(data) == common | {"skills","license","repository","homepage"}
+                require(set(data) == common | {"skills","rules","license","repository","homepage"}
+                        and data["rules"] == "./rules/spare-me.mdc"
                         and data["skills"] == "./skills/" and
                         all(data[k] == manifest[k] for k in ("license","homepage","repository")),
                         "Check Cursor sources, attribution and capability fields")

@@ -48,6 +48,10 @@ If your app accepts an individual skill, use [the skill ZIP](https://mqsethar.gi
 
 ## Coding
 
+### Always-on setup
+
+Save the [short instructions](https://mqsethar.github.io/spare-me/chatgpt.txt) in your assistant's defaults to apply them in new sessions.
+
 ### One installer for many tools
 
 Use this inside your project with Node.js and npm. It runs the third-party [Skills CLI](https://github.com/vercel-labs/skills). Review the selected agents and locations. A project install can be shared with collaborators if committed.

@@ -1,5 +1,6 @@
 {
   "name": "spare-me",
-  "version": "1.0.0",
-  "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done."
+  "version": "1.1.0",
+  "description": "Direct answers in your format. Keep the details and see warnings before you act.",
+  "contextFileName": "rules/AGENTS.md"
 }

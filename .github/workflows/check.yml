@@ -43,7 +43,7 @@ jobs:
         run: |
           test "$TAG" = "v$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
           gh skill install "$GITHUB_REPOSITORY" spare-me --pin "$TAG" --dir "$RUNNER_TEMP/tagged"
-          grep -q 'Answer the actual request.' "$RUNNER_TEMP/tagged/spare-me/SKILL.md"
+          cmp skills/spare-me/SKILL.md "$RUNNER_TEMP/tagged/spare-me/SKILL.md"
           cmp skills/spare-me/assets/icon.svg "$RUNNER_TEMP/tagged/spare-me/assets/icon.svg"
       - name: Check discovery in the Gemini CLI public registry
         if: github.event_name == 'push'
@@ -96,6 +96,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: python3 tools/build.py
+      - run: bash tools/defaults_check.sh
       - name: Exercise the Skills CLI, Claude Code and Codex in temporary profiles
         run: bash tools/install_check.sh
       - name: Test public GitHub shorthand

@@ -41,9 +41,24 @@ if [[ "$source_path" == "$root" ]]; then
   # Trust just the manifest and the reviewed static skill in a disposable test profile.
   # No other working tree files, credentials, or shell hooks enter the extension.
   mkdir -p "$work/extension/skills"
+  cp -R "$root/rules" "$work/extension/"
   cp "$root/gemini-extension.json" "$work/extension/"
   unzip -q "$root/_site/spare-me.zip" -d "$work/extension/skills"
   printf 'y\n' | npx --yes @google/gemini-cli extensions install "$work/extension" --consent
   cmp "$root/skills/spare-me/SKILL.md" "$HOME/.gemini/extensions/spare-me/skills/spare-me/SKILL.md"
+  cmp "$root/chatgpt.txt" "$HOME/.gemini/extensions/spare-me/rules/AGENTS.md"
   echo "OK. Gemini CLI loaded the standalone extension files."
 fi
+
+# Exercise the same documented GitHub entry point in a disposable home.
+source='github:MQSethar/spare-me'
+if [[ "$source_path" == "$root" ]]; then
+  npm pack "$root" --ignore-scripts --silent
+  npx --yes --package="file:$PWD/$(ls spare-me-*.tgz)" spare-me codex
+else
+  npx --yes "$source" codex
+fi
+grep -Fq "Brevity comes last" "$CODEX_HOME/AGENTS.md"
+node "$root/install.mjs" codex --check
+node "$root/install.mjs" codex --remove
+echo "OK. Persistent instructions added, matched and removed."

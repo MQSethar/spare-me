@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [bench/spare-me-1.1.0]
-    paths: [skills/spare-me/SKILL.md, tools/measure.py, .github/workflows/measure.yml]
+    paths: [skills/spare-me/SKILL.md, tools/measure.py, evals/contracts.json]
 permissions:
   contents: read
 jobs:
@@ -13,6 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        arm: [prompt, system, full-system]
+        name: [qwen, smollm]
         include:
           - {model: 'qwen2.5:1.5b', name: qwen}
           - {model: 'smollm2:1.7b', name: smollm}
@@ -32,16 +34,16 @@ jobs:
             sleep 5
           done
           exit 1
-      - name: Run 30 questions in four conditions, with no tools
+      - name: Run all 30 questions without tools
         env:
           MODEL: ${{ matrix.model }}
         run: |
-          python3 tools/measure.py "$MODEL" > replies.jsonl 2> model.json || { cat model.json; exit 1; }
+          python3 tools/measure.py "$MODEL" "${{ matrix.arm }}" > replies.jsonl 2> model.json || { cat model.json; exit 1; }
           cat model.json
-          python3 tools/contracts.py --score replies.jsonl --runs 1
+          test "$(wc -l < replies.jsonl)" = 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ${{ matrix.name }}
+          name: ${{ matrix.name }}-${{ matrix.arm }}
           path: |
             model.json
             replies.jsonl
