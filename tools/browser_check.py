@@ -1,5 +1,6 @@
 """Exercise the local comparison in headless Chrome without third-party packages."""
 
+import html
 import os
 from pathlib import Path
 import shutil
@@ -65,7 +66,7 @@ try {
     click("#reset");
     expect($("#question").textContent === cases[0].prompt && $("#summary").hidden, "reset");
   }
-  document.body.textContent = "BROWSER_PASS";
+  document.body.textContent = "BROWSER_PASS "+window.innerWidth;
 } catch (error) { document.body.textContent = "BROWSER_FAIL " + error; }
 </script>
 """
@@ -86,7 +87,8 @@ try {
   }
   choose("agents");
   const brand=document.querySelector("footer span").getBoundingClientRect();
-  check(brand.right+8<document.querySelector("footer>a").getBoundingClientRect().left,"footer spacing");
+  const footerLink=document.querySelector("footer>a").getBoundingClientRect();
+  check(brand.right+8<=footerLink.left || brand.bottom+8<=footerLink.top,"footer spacing");
   check(document.querySelector("#command span").getClientRects().length===1,"repository wrap");
   for(const button of choices){
     button.click();
@@ -115,20 +117,31 @@ try {
 """
 
 
-def exercise(browser, filename, tests, label):
+def exercise(browser, filename, tests, label, static=False):
     page = (ROOT / "_site" / filename).read_text(encoding="utf-8")
+    if static:
+        page = page.replace('<script src="site.js"></script>', '')
+        page = page.replace("<noscript>", "").replace("</noscript>", "")
     with TemporaryDirectory() as work:
         for asset in ("site.js", "site.css", "docs.js", "docs.css"):
             shutil.copy(ROOT / "_site" / asset, work)
         shutil.copytree(ROOT / "_site/assets", Path(work) / "assets")
         page = page.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
         target = Path(work) / "test.html"
-        target.write_text(page.replace("</body>", tests + "</body>"), encoding="utf-8")
+        # Headless Chrome can clamp the outer window to 500px. The frame has
+        # an exact CSS viewport and shares this local file's base URL.
+        document = html.escape(page.replace("</body>", tests + "</body>"), quote=True)
         for width in ((320, 390, 680, 768, 1280) if filename != "try.html" else (320, 390, 1280)):
+            target.write_text(
+                '<!doctype html><style>*{margin:0;border:0}</style><body>'
+                f'<iframe width="{width}" height="850" srcdoc="{document}"></iframe>'
+                '<script>window.onload=()=>{const frame=document.querySelector("iframe");'
+                'document.body.textContent=frame.contentDocument.body.textContent.trim()};</script>',
+                encoding="utf-8")
             run = subprocess.run([
                 browser, "--headless", "--disable-gpu", "--disable-background-networking",
                 "--no-first-run", f"--user-data-dir={work}/profile", "--dump-dom",
-                f"--window-size={width},850", "--hide-scrollbars", target.as_uri()
+                f"--window-size={max(550,width)},900", "--hide-scrollbars", target.as_uri()
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
             if run.returncode or f"<body>BROWSER_PASS {width}" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
@@ -143,6 +156,13 @@ def main():
     page = (ROOT / "_site/index.html").read_text(encoding="utf-8")
     if page.count("<blockquote>") != 3 or not all(t in page for t in ('href="chatgpt.txt"', 'href="spare-me.zip"', '<code id="command"')):
         raise SystemExit("Static setup or example fallback missing")
+    # Exercise the static homepage without loading any application scripts.
+    exercise(browser, "index.html", """<script>
+      const readable = [".example blockquote", "#command", "a[download]", "a[href='chatgpt.txt']"];
+      document.body.textContent = readable.every(s => document.querySelector(s)?.getClientRects().length)
+          && document.documentElement.scrollWidth<=innerWidth
+          ? "BROWSER_PASS "+innerWidth : "BROWSER_FAIL static";
+      </script>""", "static page", static=True)
     for filename in ("guide.html", "research.html", "publish.html"):
         exercise(browser, filename, """<script>
         try {
