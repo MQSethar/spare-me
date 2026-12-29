@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spare-me",
   "version": "1.0.0",
-  "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+  "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
   "author": {
     "name": "Qasim Sethar",
     "url": "https://github.com/MQSethar"

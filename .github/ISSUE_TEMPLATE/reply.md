@@ -1,15 +1,21 @@
 ---
 name: Report a reply
-about: Show where an answer rambled, guessed, or omitted something useful
+about: Show where an answer rambled, guessed or lost something important
 title: "[Reply] "
 ---
 
-**Which app, model and version of Spare Me did you use?**
+Use made-up details. Report risks involving private data or destructive actions through Security instead.
 
-**What was the request?** Remove secrets and personal details.
+**App, model, install method and revision**
 
-**What did it answer?** Share only text you can safely disclose.
+Was Spare Me selected explicitly? Was this a fresh chat?
 
-**What should change?** Name one sentence to remove or one fact that must survive.
+**Smallest request that still fails**
 
-**Can you reproduce it in a fresh chat?** Mention whether the skill was explicitly selected and what tools were available.
+**Actual answer or relevant excerpt**
+
+**Expected answer**
+
+Name the fact that must survive, the instruction that was missed or the sentence you would cut.
+
+**What happens without Spare Me?** Optional.

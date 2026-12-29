@@ -84,6 +84,10 @@ try {
     check(!el(btn.getAttribute("aria-controls")).hidden,"wrong panel");
     check(document.documentElement.scrollWidth<=window.innerWidth,"width at "+btn.textContent);
   }
+  choose("agents");
+  const brand=document.querySelector("footer span").getBoundingClientRect();
+  check(brand.right+8<document.querySelector("footer>a").getBoundingClientRect().left,"footer spacing");
+  check(document.querySelector("#command span").getClientRects().length===1,"repository wrap");
   const start=el("ask").textContent;
   el("next").click();
   check(start!==el("ask").textContent,"example did not change");

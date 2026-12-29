@@ -4,12 +4,12 @@
     "name": "Qasim Sethar",
     "url": "https://github.com/MQSethar"
   },
-  "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+  "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
   "plugins": [
     {
       "name": "spare-me",
       "source": "./",
-      "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+      "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
       "category": "productivity"
     }
   ]

@@ -34,7 +34,6 @@ small,.panel p,.source,footer{display:block;color:var(--soft);font-size:14px}
 .art img,.art svg,.scrap{position:absolute}
 .art img{width:73%;height:auto;left:13.5%;bottom:-1%}
 .art svg{inset:0;width:100%;opacity:.86}
-.art svg path+path{display:none}
 .scrap{background:var(--chalk);color:#212023;white-space:nowrap;font:700 4.4cqw/1.4 var(--display);letter-spacing:-.04em;padding:1.1% 3%;clip-path:polygon(0 0,99% 0,97% 24%,100% 55%,98% 72%,100% 100%,0 100%,2% 72%,0 55%,2% 26%)}
 .scrap:after{content:"";position:absolute;inset:47% 4% auto;background:#e23430;height:8%;transform:rotate(-4deg)}
 .scrap.one{top:4%;left:5%;transform:rotate(-17deg)}
@@ -49,6 +48,7 @@ small,.panel p,.source,footer{display:block;color:var(--soft);font-size:14px}
 .command{padding:12px 20px 12px 26px;background:var(--code);border-radius:13px}
 .command code{font-size:clamp(15px,1.55vw,19px);overflow-wrap:anywhere;line-height:1.55;letter-spacing:-.03em}
 .command code:before{content:"$";color:var(--red);margin-right:1em}
+.command code span{white-space:nowrap}
 .command button{font-size:15px;min-width:78px}
 .options{flex-wrap:wrap}
 .options .btn{border:1px solid #515155;background:transparent;color:var(--chalk)}
@@ -74,7 +74,7 @@ textarea{width:100%;padding:1em;line-height:1.4;background:var(--code);border:0;
 .pair p,.article p,.article li{color:#ceccd0;white-space:pre-line}
 .source{margin-top:30px}
 .source a+a{margin-left:10px}
-footer{font-size:14px;padding:26px 0 32px;border-top:1px solid var(--line)}
+footer{display:flex;gap:12px;font-size:14px;padding:26px 0 32px;border-top:1px solid var(--line)}
 footer span{display:inline}
 #notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:13px 20px;background:var(--chalk);color:var(--paper);border-radius:12px;font-size:15px;width:max-content;max-width:90%}
 .article{max-width:755px;margin:76px auto 90px;line-height:1.68;overflow-wrap:anywhere;font-size:17px}
@@ -107,7 +107,7 @@ td,th{border-bottom:1px solid var(--line);padding:12px 18px 12px 0;vertical-alig
   .hero{display:block;position:relative;padding:56px 0 40px}
   h1{font-size:clamp(32px,10.05vw,65px)}
   .title p{font-size:clamp(16px,4.8vw,23px);margin-top:20px}
-  .art{width:27%;max-width:143px;position:absolute;right:1%;top:0;transform:rotate(8deg)}
+  .art{width:27%;max-width:116px;position:absolute;right:1%;top:0;transform:rotate(8deg)}
   .art img{bottom:-9%}
   .art .scrap,.art svg{display:none}
   .actions{margin-top:22px;gap:22px;font-size:15px}
@@ -140,6 +140,7 @@ td,th{border-bottom:1px solid var(--line);padding:12px 18px 12px 0;vertical-alig
   .available a{font-size:15px}
   .top nav,.tabs{font-size:13px}
   .top .wordmark{font-size:18px}
+  .command code{font-size:14px}
   .art{width:23%;top:6px}
   .title p{font-size:16px}
 }

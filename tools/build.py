@@ -20,6 +20,11 @@ def validate():
     manifest = json.loads(read(ROOT / "plugin.json"))
     require(manifest["name"] == "spare-me" and manifest["version"] == "1.0.0", "Plugin id or version missing")
     require(manifest["author"]["name"] == "Qasim Sethar", "Check author")
+    require(manifest["license"] == "MIT" and
+            manifest["repository"] == "https://github.com/MQSethar/spare-me" and
+            manifest["homepage"] == "https://mqsethar.github.io/spare-me/" and
+            set(manifest["extensions"]) == {"com.openai"}, "Check project identity and license")
+    require(manifest["description"] in read(ROOT / "index.html"), "Update the site description")
     interface = manifest["extensions"]["com.openai"]["interface"]
     require(interface["developerName"] == manifest["author"]["name"] and
             interface == json.loads(read(ROOT / OPENAI[1]))["interface"], "OpenAI metadata drift")
@@ -47,7 +52,19 @@ def validate():
             require(data[field] == manifest[field], f"{path} {field} drifted")
         if path == "gemini-extension.json":
             require(set(data) == {"name", "version", "description"}, "Unexpected Gemini capability")
-        if "logo" in data:
+        else:
+            require(data["displayName"] == interface["displayName"] == "Spare Me",
+                    f"Display name mismatch in {path}")
+            common = {"name","description","version","author","displayName","logo"}
+            if path.startswith(".cursor"):
+                require(set(data) == common | {"skills","license","repository","homepage"}
+                        and data["skills"] == "./skills/" and
+                        all(data[k] == manifest[k] for k in ("license","homepage","repository")),
+                        "Check Cursor sources, attribution and capability fields")
+            else:
+                require(set(data) == common | {"$schema","suggestedPrompts"} and
+                        data["suggestedPrompts"] == starters, "Check Antigravity components")
+
             require(data["author"] == manifest["author"] and data["logo"] == "assets/icon.svg",
                     f"Wrong identity in {path}")
     for name in ("skills/spare-me/assets/icon.svg", ".claude-plugin/icon.svg"):
@@ -59,10 +76,19 @@ def validate():
         require(set(spec) <= {"$schema", "name", "version", "description", "author",
                               "repository", "homepage", "license", "interface", "skills", "extensions"},
                 f"Unexpected capability in {filename}")
+    require(json.loads(read(ROOT / OPENAI[1]))["skills"] == "./skills/",
+            "The Codex source must be the packaged skill directory")
     for folder, source in ((".agents/plugins", {"source": "local", "path": "./"}),
                            (".claude-plugin", "./")):
         market = json.loads(read(ROOT / folder / "marketplace.json"))
         entry, = market["plugins"]
+        if folder == ".claude-plugin":
+            require(market["owner"] == manifest["author"] and
+                    entry["description"] == market["description"] == manifest["description"],
+                    "Claude marketplace details differ from the plugin")
+        else:
+            require(market["interface"]["displayName"] == interface["displayName"]
+                    and entry["policy"]["installation"] == "AVAILABLE", "Check Codex marketplace")
         require(market["name"] == entry["name"] == manifest["name"] and entry["source"] == source,
                 f"Check marketplace in {folder}")
 

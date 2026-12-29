@@ -20,6 +20,15 @@ Use one test request across channels. Ask for the current directory in Bash, com
 
 The project includes its own Claude Code and Codex marketplaces. The [native commands](https://mqsethar.github.io/spare-me/guide.html#coding) work from GitHub without waiting for a vendor listing. The [Skills CLI](https://github.com/vercel-labs/skills) handles the same skill for many other agents.
 
+### GitHub Skills
+
+GitHub uses the ordinary release for this repository. The [GitHub CLI publisher](https://cli.github.com/manual/gh_skill_publish) validates the skill, checks the agent-skills topic and creates a release. There is no additional store form.
+
+1. Open [Releases](https://github.com/MQSethar/spare-me/releases) first. If v1.0.0 is already there, stop. Never move the tag to ship a later change.
+2. From a clean checkout of the approved revision, use a current authenticated GitHub CLI. Run `gh skill publish --dry-run`. The command reads the skill front matter and reports repository warnings. The dry run makes no release.
+3. Only for the initial approved release, run `gh skill publish --tag v1.0.0` or create that same tag and release in GitHub's web interface. Use one route. Confirm the exact commit and the public release before sharing.
+4. In a temporary directory test `gh skill install MQSethar/spare-me spare-me --pin v1.0.0`. Review the selected target and check `gh skill list`. For new work on main, use the universal installer until another tag is approved.
+
 ### Gemini CLI
 
 1. Keep `gemini-extension.json` in the public repository root with the skill under `skills/`.
@@ -48,7 +57,7 @@ The project includes its own Claude Code and Codex marketplaces. The [native com
 
 ### Cursor and Grok Build
 
-1. Open the [publisher page](https://cursor.com/marketplace/publish) under the intended publisher account. Follow any publisher onboarding steps.
+1. Open the [publisher page](https://cursor.com/marketplace/publish) and check for the existing application before starting a new one.
 2. Supply the public repository as a single plugin. The project contains a portable manifest and `.cursor-plugin/plugin.json`. Check the skill path, icon and attribution.
 3. Preview, submit and track the review. Confirm which clients the resulting listing covers before claiming availability. [Plugin reference](https://cursor.com/docs/plugins/building)
 
@@ -66,13 +75,15 @@ The Skills CLI or a project skill works today. For community discovery, first ch
 
 ### ClawHub for OpenClaw
 
-Use this for an OpenClaw audience once the prompt is stable. Follow the [official publishing guide](https://docs.openclaw.ai/clawhub/publishing). In a clean checkout with the ClawHub CLI installed, sign in using `clawhub login`. Review the requested GitHub access to profile, email addresses and organization membership before authorizing. Verify the publisher identity and check the intended slug. Choose the right owner before publishing. Replace `OWNER` with the confirmed handle.
+The [existing entry](https://clawhub.ai/mqsethar/skills/spare-me) is a skill. It shows 0.1.0 and MIT-0. The repository uses MIT. Review [ClawHub’s licensing and publication process](https://docs.openclaw.ai/clawhub/publishing) before updating. Check the owner, open the existing entry and choose a new version only when ready to replace the uploaded snapshot. Use the folder `skills/spare-me`. Check the listing and install in a fresh workspace. A second plugin entry is unnecessary.
 
-```sh
-clawhub skill publish ./skills/spare-me --slug spare-me --name "Spare Me" --owner OWNER --version 1.0.0
-```
+### Grok community directories
 
-Verify the public listing by owner and slug. Do not republish an existing version or silently increment the project version.
+Open the [community app form](https://grok-bot.directory/submit?kind=app) and sign in. Choose App. Paste the public GitHub URL. Confirm Spare Me and one detected skill, then submit once. Track the existing submission. The form covers Grok Bot Directory and Grok Build Directory. The official Grok Marketplace has a separate review.
+
+### Agensi
+
+Wait until the prompt is stable. If people request this channel, use [Creator Mode](https://www.agensi.io/learn/how-to-sell-skills-on-agensi), choose a free listing, upload the skill in the requested layout and review its permissions. Keep one listing and link back to the canonical source.
 
 ### ChatGPT Store and Gemini Gems
 

@@ -1,11 +1,51 @@
-# Help improve Spare Me
+# Help make one answer better
 
-A bad answer is more useful than a new slogan. [Open an issue](https://github.com/MQSethar/spare-me/issues/new/choose) with a small, reproducible example. Remove private context, secrets and personal information first. Synthetic examples are welcome.
+Bring a short example where the assistant missed the point. You can help without writing code or running an expensive model.
 
-For changes, name the fact or decision a reader would lose. Try the same request with and without the change, keeping model, tools and settings fixed. Include at least one case where being too brief would hurt. Keep failed runs.
+## Five minutes
 
-Edit [SKILL.md](skills/spare-me/SKILL.md). The opening paragraphs also serve as the short prompt. Run `python3 tools/check.py --sync` to refresh the copies, then commit your changes and run `python3 tools/check.py` to verify the committed archive. Build the site and ZIPs with `python3 tools/build.py`. Then run `python3 tools/browser_check.py` with Chrome installed to exercise the site and blind comparison. These checks use Python 3.10+ and Git, with Chrome for the UI test. To run the installation tests, review `tools/install_check.sh` first. It downloads and runs the Skills, Claude Code, Gemini and Codex CLIs via npm in disposable profiles. Run `bash tools/install_check.sh` from a clean checkout after building.
+1. [Compare two replies](https://mqsethar.github.io/spare-me/try.html) before revealing the labels. Check the facts and requested format first.
+2. Pick one thing the better answer kept, or one thing both missed. A tie is useful.
+3. [Share the result](https://github.com/MQSethar/spare-me/issues/new?template=trial.md). Use fictional details and include failures. Never paste private chat history.
 
-The [pilot](evals/README.md) is a historical record. Keep it intact when updating the prompt. Add new trials as separate records with their own methodology. Keep runtime scripts and dependencies out of the installed folder.
+For a first pull request, try correcting a menu path in [the setup guide](HOW-TO-USE.md), supplying a counterexample to an existing rule or adding a small reproducible test. No issue is needed for a typo. Discuss a new platform, dependency or default behavior first.
 
-For behavior changes, use the [regression checklist](docs/failure-modes.md#regression-checklist). Keep installer code and test fixtures out of the published ZIPs. Keep the version at 1.0.0 until Qasim Sethar explicitly authorizes a change. Track revisions by Git commit. Replace `immediate.md` at the end of each sprint with just the completed work and remaining owner actions.
+## Choose the right file
+
+| Change | Edit | Check |
+| --- | --- | --- |
+| How an answer reads | [Canonical skill](skills/spare-me/SKILL.md) | Give a failing prompt and a case where the new instruction should stay quiet. |
+| Install or uninstall steps | [Setup guide](HOW-TO-USE.md) | Use a fresh profile and name the app version. |
+| Examples and scoring | [Evaluation guide](evals/README.md) | Keep old replies intact. Include controls, ties and omissions. |
+| Website | `index.html`, `site.css`, `site.js` or [guide renderer](tools/pages.py) | Test keyboard use, narrow screens and a blocked clipboard. |
+| Listings | [Distribution log](DISTRIBUTION.md) | Link to the owner’s public entry. Keep private correspondence out. |
+
+## Run the checks
+
+Use Git and Python 3.10 or later in a checkout. No API key is needed. Work on a branch in your own fork. Review every changed file before committing.
+
+The paragraphs before the first secondary heading in the skill also serve as the short prompt. Keep them within 1,500 characters. After editing the skill, examples or logo, regenerate the embedded copies.
+
+```sh
+python3 tools/check.py --sync
+git diff --stat
+git diff --check
+```
+
+Review and commit your changes. The archive check reads the committed skill. Then run the following from the project root. Chrome or Chromium is needed for the last command. GitHub Actions runs it if you don't have Chrome locally.
+
+```sh
+python3 tools/check.py
+python3 tools/build.py
+python3 tools/browser_check.py
+```
+
+Open `_site/index.html` to review the built site. Keep `_site` out of Git. For a comparison that others can repeat, follow the [independent test protocol](evals/README.md#independent-replication).
+
+The optional `bash tools/install_check.sh` downloads and executes third-party clients through npm. Review the script and use a disposable environment. CI runs those clients separately from the deployment job.
+
+## Send a pull request
+
+Keep one purpose per change. Explain what a reader gains, include the test you ran and name anything you couldn't verify. Use the [pull request checklist](.github/PULL_REQUEST_TEMPLATE.md). Follow the [code of conduct](CODE_OF_CONDUCT.md). Use [private reporting](SECURITY.md) for security concerns.
+
+Maintainers keep package version 1.0.0 until Qasim Sethar explicitly approves a new version. Track changes by commit. At the end of a sprint replace `immediate.md` with just the work completed and remaining owner actions.

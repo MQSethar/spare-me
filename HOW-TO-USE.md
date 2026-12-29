@@ -54,6 +54,41 @@ Choose Codex, Claude Code, OpenCode, Cursor, Gemini CLI, Copilot or Antigravity.
 
 Restart the agent. Select Spare Me from its skills list. In Codex try `$spare-me`. In Claude Code use `/spare-me` for a standalone skill. Prefer a plugin manager? Choose a native route below instead.
 
+### GitHub CLI
+
+With a recent GitHub CLI that supports [skills](https://cli.github.com/manual/gh_skill_install), run this in your project. Review the destination before installing.
+
+```sh
+gh skill install MQSethar/spare-me spare-me
+```
+
+Run `gh skill list` to check the entry. Use `gh skill update` when you want a newer copy. Publishing is for maintainers only.
+
+### Cursor
+
+Run `npx skills add MQSethar/spare-me --skill spare-me -a cursor` in the project, then reopen it in Cursor. Select Spare Me in a new agent chat.
+
+### OpenCode
+
+Run `npx skills add MQSethar/spare-me --skill spare-me -a opencode` from the project. Restart OpenCode and ask it to load the spare-me skill.
+
+### GitHub Copilot
+
+Run `npx skills add MQSethar/spare-me --skill spare-me -a github-copilot` in the repository. Review the destination before committing it for teammates. Start a new agent session and ask for Spare Me.
+
+### OpenClaw
+
+[ClawHub](https://clawhub.ai/mqsethar/skills/spare-me) carries a separately published skill. Verify the owner before installing. The registry copy may differ from GitHub.
+
+```sh
+openclaw skills install @mqsethar/spare-me
+openclaw skills info spare-me
+```
+
+### Grok Build
+
+Use the [standalone skill](https://mqsethar.github.io/spare-me/spare-me.zip). Extract the inner folder to `.grok/skills/spare-me/` in your project, start a new session and ask Grok Build to use Spare Me. In ordinary Grok chat, paste the short prompt instead.
+
 ### Codex plugin
 
 These commands register the project’s marketplace in your profile, install the plugin and show the available entries.

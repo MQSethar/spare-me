@@ -3,7 +3,7 @@
   "name": "spare-me",
   "displayName": "Spare Me",
   "version": "1.0.0",
-  "description": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+  "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
   "logo": "assets/icon.svg",
   "suggestedPrompts": [
     "Show me the quickest way to set this up on my device.",

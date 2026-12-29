@@ -1,5 +1,7 @@
 # Spare Me
 
+The missing instruction manual for AI. Spare me the lecture. Just get it done.
+
 Ask for one command and get one command. Ask for a lesson and get the detail you need.
 
 Select Spare Me in the skill menu. Try “Look through the whole manual and give me just the steps for my laptop.” Check important claims against the source.

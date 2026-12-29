@@ -150,7 +150,7 @@ def embed(path, start, end, replacement, sync):
 
 
 def check_links():
-    for folder in (ROOT, ROOT / "docs", ROOT / "evals", SKILL):
+    for folder in (ROOT, ROOT / "docs", ROOT / "evals", SKILL, ROOT / ".github", ROOT / ".github/ISSUE_TEMPLATE"):
         for path in folder.glob("*.md"):
             for link in re.findall(r"\]\(([^ )]+)\)", read(path)):
                 if link.startswith("https://"):

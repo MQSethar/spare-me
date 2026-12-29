@@ -78,3 +78,12 @@ The other three requests checked that a successful delivery stayed straightforwa
 4. Report failures and ties with the wins. Keep one category for detail-heavy work. Add new cases before tuning on these examples.
 
 For reproducible file checks and counts run `python3 tools/check.py` from the repository root. This command audits recorded data and package contents. It never runs model-generated code or calls a model.
+
+## Independent replication
+
+We have no independent answer-quality results yet. The [ClawHub report](https://clawhub.ai/mqsethar/skills/spare-me/security-audit) is a security scan of a separate package.
+
+1. Choose a new task and write a pass rule before testing. Keep the prompt private until the run is over. Include a required fact or example, a format limit and a meaningful exception.
+2. Hold model, version, device, settings and tools constant. Use fresh sessions with memory off. Leave the control untouched. Load only the revision being tested in the other condition. Record activation or mark it unknown.
+3. Run at least three pairs in random order if possible. Have another reader see the answers without labels. Decide first whether each obeys the constraints, then which is more useful. Allow ties and two failures. Do not use word count as a quality score.
+4. [Report every pair](https://github.com/MQSethar/spare-me/issues/new?template=trial.md), including losses. Remove sensitive material. State any relationship with this project. Results are attributed to the tester after review.

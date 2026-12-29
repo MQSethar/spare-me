@@ -106,6 +106,10 @@ def verify_links(site):
         parser = References()
         parser.feed(read(path))
         pages[path.name] = parser
+    for doc in ("README.md", "SUPPORT.md", "CONTRIBUTING.md", "CHANGELOG.md", "DISTRIBUTION.md"):
+        refs = References()
+        refs.links = re.findall(r'https://mqsethar[.]github[.]io/spare-me/[^)\s"<>]*', read(ROOT / doc))
+        pages[doc] = refs
     for name, page in pages.items():
         for link in page.links:
             raw = link.removeprefix(BASE)
@@ -118,4 +122,4 @@ def verify_links(site):
             require((site / target).is_file(), f'Broken link in {name}: {link}')
             if url.fragment:
                 require(target in pages and url.fragment in pages[target].ids, f'Bad fragment {link}')
-    print(f'OK. Checked links in {len(pages)} pages.')
+    print('OK. Checked site links in guides, repository docs and HTML pages.')
