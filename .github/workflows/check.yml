@@ -1,5 +1,9 @@
 name: Check Spare Me
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore: ['immediate.md']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

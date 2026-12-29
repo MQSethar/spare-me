@@ -130,6 +130,7 @@ def audit_requests():
             require(answers[6].strip() == "pwd" and answers[10].lower() == "unknown", "Exact answer case")
             require(counts[1] <= 75 and 120 <= counts[9] <= 160, "Recorded word count changed")
     return [dict(prompt=r["question"], check=r["check"], baseline=r["previous"],
+                 context=source["context"] if r["id"] in (1, 3) else "",
                  focus=r["final"], brief=r["final_short"]) for r in rows]
 
 

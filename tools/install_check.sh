@@ -32,3 +32,10 @@ npx --yes @openai/codex plugin marketplace add "$source_path"
 npx --yes @openai/codex plugin add spare-me@spare-me --json
 cmp "$root/skills/spare-me/SKILL.md" "$(find "$CODEX_HOME/plugins/cache" -path '*/skills/spare-me/SKILL.md' -print -quit)"
 echo "OK. Installed both marketplace plugins from $source_path."
+
+if [[ "$source_path" == "$root" ]]; then
+  # Use only the reviewed local checkout. No model call, login or global profile.
+  npx --yes @google/gemini-cli extensions install "$root" --consent
+  cmp "$root/skills/spare-me/SKILL.md" "$HOME/.gemini/extensions/spare-me/skills/spare-me/SKILL.md"
+  echo "OK. Gemini CLI loaded the standalone extension files."
+fi

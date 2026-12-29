@@ -59,7 +59,7 @@ The project includes its own Claude Code and Codex marketplaces. The [native com
 
 ### GitHub Copilot
 
-The Skills CLI or a project skill works today. For community discovery, first check the current [Awesome Copilot contribution policy](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md). If a general writing skill fits and there is no equivalent, fork the repository, add just the skill folder, run their checks and open one focused pull request. That is a maintained collection with its own review. Publishing a duplicate copy means maintaining it separately.
+The Skills CLI or a project skill works today. For community discovery, first check the current [Awesome Copilot contribution policy](https://github.com/github/awesome-copilot#contributing). If a general writing skill fits and there is no equivalent, fork the repository, add just the skill folder, run their checks and open one focused pull request. That is a maintained collection with its own review. Publishing a duplicate copy means maintaining it separately.
 
 ## Other options
 
