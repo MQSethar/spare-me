@@ -94,7 +94,7 @@ try {
   el("next").click();el("next").click();
   check(start===el("ask").textContent,"rotation");
   check(document.querySelectorAll("a.btn[download]").length===3,"missing downloads");
-  check(document.querySelectorAll(".available a").length===3,"verified destinations");
+  check(new Set([...document.querySelectorAll(".available a")].map(a=>a.host)).size===6,"verified destinations");
   const trigger = id => document.querySelector('[data-copy="'+id+'"]').onclick();
   let copied="";
   Object.defineProperty(navigator, "clipboard", {value:{writeText:async value=>{copied=value}}});

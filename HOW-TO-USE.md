@@ -62,7 +62,7 @@ With a recent GitHub CLI that supports [skills](https://cli.github.com/manual/gh
 gh skill install MQSethar/spare-me spare-me
 ```
 
-Run `gh skill list` to check the entry. Use `gh skill update` when you want a newer copy. Publishing is for maintainers only.
+For [version 1.0.0](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0), append `--pin v1.0.0` to the install command. Run `gh skill list` to check the entry. Use `gh skill update` when you want a newer copy. Publishing is for maintainers only.
 
 ### Cursor
 
@@ -85,9 +85,13 @@ openclaw skills install @mqsethar/spare-me
 openclaw skills info spare-me
 ```
 
+### Grok Bot
+
+Open [Spare Me in the community directory](https://grok-bot.directory/apps/spare-me). Check that it lists Qasim Sethar and one skill. Choose Add to Grok Bot, review the proposed request and confirm in Grok Bot. The listing is a community app.
+
 ### Grok Build
 
-Use the [standalone skill](https://mqsethar.github.io/spare-me/spare-me.zip). Extract the inner folder to `.grok/skills/spare-me/` in your project, start a new session and ask Grok Build to use Spare Me. In ordinary Grok chat, paste the short prompt instead.
+Open the [Grok Build community listing](https://grok-build.directory/plugins/spare-me) to check the skill and source. For a manual install, use the [standalone skill](https://mqsethar.github.io/spare-me/spare-me.zip). Extract the inner folder to `.grok/skills/spare-me/` in your project, start a new session and ask Grok Build to use Spare Me. In ordinary Grok chat, paste the short prompt instead.
 
 ### Codex plugin
 

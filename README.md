@@ -40,9 +40,9 @@ Open a new conversation and select Spare Me if your app uses a skill picker. [Up
 
 ## Available on
 
-[Skills.sh](https://www.skills.sh/mqsethar/spare-me) · [Gemini CLI](https://geminicli.com/extensions/?name=MQSetharspare-me) · [ClawHub](https://clawhub.ai/mqsethar/skills/spare-me)
+[GitHub Skills](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) · [Skills.sh](https://www.skills.sh/mqsethar/spare-me) · [Gemini CLI](https://geminicli.com/extensions/?name=MQSetharspare-me) · [ClawHub](https://clawhub.ai/mqsethar/skills/spare-me) · [Grok Bot](https://grok-bot.directory/apps/spare-me) · [Grok Build](https://grok-build.directory/plugins/spare-me)
 
-ClawHub carries a separately versioned skill. See [distribution status](DISTRIBUTION.md) for reviews and package differences.
+The Grok listings are community releases. ClawHub carries a separately versioned skill. See [distribution status](DISTRIBUTION.md) for reviews and package differences.
 
 ## What changes?
 
