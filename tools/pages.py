@@ -63,6 +63,14 @@ def render(source, landing, output):
             opened.append(depth)
             key = slug(text)
             parts.append(f'<section aria-labelledby="{key}"><h{depth} id="{key}" tabindex="-1">{escape(text)}</h{depth}>')
+            if output == "guide.html" and key in ("try-it-once", "api-and-project-defaults"):
+                full = key == "api-and-project-defaults"
+                field = "full" if full else "short"
+                label = "full instructions" if full else "chat prompt"
+                path = "prompts/system.txt" if full else "chatgpt.txt"
+                data = escape(read(ROOT / path).strip(), quote=False)
+                parts.append(f'<div class="quick-copy"><button class="secondary" data-copy="{field}">Copy {label}</button>'
+                             f'<details><summary>Read {label}</summary><textarea id="{field}" aria-label="{label}" readonly>{data}</textarea></details></div>')
         elif block.startswith('```'):
             require(lines[-1] == '```', 'Unclosed code block')
             code = escape('\n'.join(lines[1:-1]))

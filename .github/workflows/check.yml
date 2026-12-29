@@ -61,14 +61,16 @@ jobs:
           except (ValueError, KeyError, OSError, TypeError) as error:
               print(f"::notice::Gallery lookup unavailable ({type(error).__name__})")
           PY
-      - name: Capture the built landing page for visual review
+      - name: Capture every page for mobile and desktop review
         if: github.ref != 'refs/heads/main'
         run: |
           mkdir preview
-          for width in 390 1340; do
-            google-chrome --headless --disable-gpu --hide-scrollbars --no-first-run \
-              --user-data-dir="$RUNNER_TEMP/preview-$width" --window-size="$width,1800" \
-              --virtual-time-budget=1800 --screenshot="$PWD/preview/$width.png" "file://$PWD/_site/index.html"
+          for page in index guide publish research try; do
+            for width in 390 1340; do
+              google-chrome --headless --disable-gpu --hide-scrollbars --no-first-run \
+                --user-data-dir="$RUNNER_TEMP/preview-$page-$width" --window-size="$width,1400" \
+                --virtual-time-budget=1800 --screenshot="$PWD/preview/$page-$width.png" "file://$PWD/_site/$page.html"
+            done
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref != 'refs/heads/main'

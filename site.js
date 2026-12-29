@@ -46,6 +46,8 @@ for (const button of document.querySelectorAll("[data-copy]")) {
         choose("chat");
         el("plain").open = true;
       }
+      const details = field.closest("details");
+      if (details) details.open = true;
       field.scrollIntoView({block:"center"});
       if (field.select) {field.focus(); field.select();}
       else {

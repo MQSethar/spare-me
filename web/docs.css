@@ -61,3 +61,7 @@ td{border-top:1px solid var(--line)}
   .article li{padding-left:3px}
   .article li+li{margin-top:18px}
 }
+
+.quick-copy{margin-top:22px}
+.quick-copy summary{font-size:15px;color:#cdcdcf;cursor:pointer;margin-top:16px}
+.quick-copy textarea{width:100%;margin-top:12px;background:var(--raised);height:250px;padding:16px;border:1px solid #333;border-radius:10px;font:16px/1.6 var(--sans);resize:vertical}
