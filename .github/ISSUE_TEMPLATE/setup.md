@@ -1,19 +1,15 @@
 ---
-name: Setup or website problem
-about: Report an install failure, stale copy, accessibility issue or broken link
+name: Help with setup
+about: A step was confusing, a button didn’t work or you couldn’t find a setting
 title: "[Setup] "
 ---
 
-**App or browser, version and device**
+This report will be public. Remove personal information from screenshots, links and error messages.
 
-**Which guide link, command or package did you use?**
+**Which app were you using? Was it on a phone or computer?**
 
-**Steps to reproduce**
+**Where did you get stuck?** The last button or menu you saw is helpful.
 
-1.
+**What did you expect? What happened instead?**
 
-**What happened? What did you expect?**
-
-Remove credentials, local usernames and private paths from logs or screenshots.
-
-**Fresh install or update?** If you know it, include the tag or commit.
+**Optional** Which page, command or version did you try? Was this your first setup or an update?

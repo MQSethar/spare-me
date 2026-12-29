@@ -39,10 +39,13 @@ try {
   click("#method");
   expect($("#about").open, "method");
   click("#about .close");
-  for (const mode of ["focus", "brief", "archive_full", "archive_compact", "skill", "compact", "revised_skill", "revised_compact"]) {
+  expect($("#mode").value==="release" && cases.length===4, "current example set first");
+  let shared;
+  Object.defineProperty(navigator,"clipboard",{value:{writeText:value=>{shared=value}}});
+  for (const mode of ["release","focus", "brief", "archive_full", "archive_compact", "skill", "compact", "revised_skill", "revised_compact"]) {
     $("#mode").value = mode;
     $("#mode").dispatchEvent(new Event("change"));
-    const size = (mode.startsWith("archive_") || ["focus","brief"].includes(mode)) ? 12 : mode.startsWith("revised_") ? 6 : 16;
+    const size = mode==="release" ? 4 : (mode.startsWith("archive_") || ["focus","brief"].includes(mode)) ? 12 : mode.startsWith("revised_") ? 6 : 16;
     expect(cases.length === size, "case count");
     for (let i = 0; i < size; i++) {
       expect($("#question").textContent === cases[i].prompt, "request " + i);
@@ -58,6 +61,8 @@ try {
     const scores = [...document.querySelectorAll("#scores b")].map(b => Number(b.textContent));
     expect(scores.length === 4 && scores[2] === Math.floor(size/4) && scores[3] === Math.floor(size/4), "scores");
     expect(scores.reduce((a,b) => a+b, 0) === size && !$("#summary").hidden, "total");
+    click("#share");
+    expect(shared==="https://mqsethar.github.io/spare-me/try.html"+(mode==="release"?"":"#"+mode),"share only public URL");
     const saveClick = HTMLAnchorElement.prototype.click;
     let exported = "";
     HTMLAnchorElement.prototype.click = function(){exported = this.href;};
@@ -82,6 +87,7 @@ try {
   check(el("command").textContent.includes("skills add MQSethar/spare-me"),"source");
   check(modes[0].getAttribute("aria-controls")==="chat" && !el("chat").hidden,"chat first");
   check(document.querySelector("[data-device][aria-pressed=true]").dataset.device === (innerWidth<=720?"phone":"computer"),"device default");
+  check(JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).name==="Spare Me","SEO identity");
   for (const name of ["chatgpt","gemini","claude","grok","other"]){
     picker.value=name;
     picker.dispatchEvent(new Event("change"));
@@ -205,6 +211,10 @@ def main():
         exercise(browser, filename, """<script>
         try {
           if(document.documentElement.scrollWidth>window.innerWidth || !document.querySelector("h1")) throw Error("width");
+          if(document.querySelector("#chat")){
+            if(!document.querySelector("#short") || !document.querySelector("[data-copy=short]") ||
+              !document.querySelector("#save-for-future-chats")) throw Error("guide copy or old link");
+          }
           if(items.length!==document.querySelectorAll("article h2,article h3").length || heads.includes(null)) throw Error("contents");
           if(narrow.matches){
             menu.click();
@@ -220,7 +230,7 @@ def main():
           document.body.textContent="BROWSER_PASS "+window.innerWidth;
         } catch(error){document.body.textContent="BROWSER_FAIL "+error}
         </script>""", filename)
-    exercise(browser, "try.html", TEST.replace("EXPECTED_CORE", core), "all eight comparisons and PNG export")
+    exercise(browser, "try.html", TEST.replace("EXPECTED_CORE", core), "all nine comparisons and PNG export")
 
 
 if __name__ == "__main__":

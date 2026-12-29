@@ -1,16 +1,24 @@
 # Publishing Spare Me
 
-Most people should start with the [installer](https://mqsethar.github.io/spare-me/). A project update on GitHub rebuilds the site, the prompt and the downloads together. No separate web deployment is needed.
+Share the [homepage](https://mqsethar.github.io/spare-me/) with someone who wants a quick start. To show the difference first, share the [four-question comparison](https://mqsethar.github.io/spare-me/try.html). Visitors can pick an answer before seeing which side used Spare Me.
+
+## Share the right link
+
+- Send friends straight to [ChatGPT](https://mqsethar.github.io/spare-me/#chatgpt), [Claude](https://mqsethar.github.io/spare-me/#claude), [Gemini](https://mqsethar.github.io/spare-me/#gemini) or [Grok](https://mqsethar.github.io/spare-me/#grok). Each link shows where to paste the note.
+- For a team using coding assistants, share [the setup choices](https://mqsethar.github.io/spare-me/guide.html#coding).
+- For someone testing the claims, share [results and failures](https://mqsethar.github.io/spare-me/research.html). The four examples are handpicked. Use the full records when reporting scores.
+
+GitHub Actions rebuilds the site and downloads together. A saved note or imported ZIP stays as it was until the user updates it.
 
 ## Publish once
 
-The source is [MQSethar/spare-me](https://github.com/MQSethar/spare-me). Use the root of that public repository for plugins. Use `skills/spare-me` for registries that ask for a skill folder. Use Qasim Sethar as the developer, Spare Me as the display name and `1.0.1` as the package version. Leave the version fixed until the maintainer requests a change.
+The source is [MQSethar/spare-me](https://github.com/MQSethar/spare-me). Use the root of that public repository for plugins. Use `skills/spare-me` for registries that ask for a skill folder. Use Qasim Sethar as the developer, Spare Me as the display name and `1.0.1` as the package version. Check the release before updating a directory.
 
 - Website · [Spare Me](https://mqsethar.github.io/spare-me/)
 - Artwork · [Square PNG](https://mqsethar.github.io/spare-me/assets/icon.png) or [SVG](https://mqsethar.github.io/spare-me/assets/icon.svg)
 - Help · [Setup and removal](https://mqsethar.github.io/spare-me/guide.html) and [privacy](https://mqsethar.github.io/spare-me/guide.html#privacy)
 - Subtitle · Direct answers in your format
-- Short description · Get a direct answer in the format you asked for. Spare Me keeps the details that matter and flags risks before you act.
+- Short description · A note you save in your AI app so you can stop asking for shorter replies. It asks for the answer first and keeps the details you need.
 
 Use one test request across channels. Ask for the current directory in Bash, command only. Check for just `pwd`. Then ask for a beginner lesson and verify that a requested example survives. A directory entry and a working installation are separate checks.
 
@@ -104,7 +112,7 @@ OpenCode, Grok chat, local models and editors can use the [existing skill or ins
 
 ## Updates
 
-1. Edit the canonical skill. Refresh generated copies, commit and check the results on a branch. The [checks](https://github.com/MQSethar/spare-me/actions) include package, browser and real installer tests.
+1. For a website or guide change, keep the existing downloads intact. For a change to the instructions, edit the canonical skill and refresh the generated copies. Test on a branch. The [checks](https://github.com/MQSethar/spare-me/actions) include package, browser and real installer tests.
 2. Merge a passing revision to main. GitHub Actions publishes Pages and verifies the downloadable files against the build. Direct URLs stay the same.
 3. Reopen a clean client and compare the installed instructions with the source. Cached plugins and ZIP imports can stay on an earlier revision. Reinstall if necessary. Keep the Git commit as the precise revision identifier.
 4. For reviewed listings, update the existing entry only when a change is ready for review. If a registry requires a new version, wait for explicit version approval. Never create a second listing just to refresh it.

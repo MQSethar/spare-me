@@ -1,21 +1,17 @@
 ---
-name: Report a reply
-about: Show where an answer rambled, guessed or lost something important
+name: Show us a bad answer
+about: Tell us what the AI got wrong, left out or repeated
 title: "[Reply] "
 ---
 
-Use made-up details. Report risks involving private data or destructive actions through Security instead.
+This report will be public. Replace names, private links and personal details with made-up ones. Use private security reporting for sensitive incidents.
 
-**App, model, install method and revision**
+**Which app did you use?**
 
-Was Spare Me selected explicitly? Was this a fresh chat?
+**What did you ask?**
 
-**Smallest request that still fails**
+**What did it say?** The part that went wrong is enough.
 
-**Actual answer or relevant excerpt**
+**What should the answer have said instead?**
 
-**Expected answer**
-
-Name the fact that must survive, the instruction that was missed or the sentence you would cut.
-
-**What happens without Spare Me?** Optional.
+**Optional** Did you use saved instructions, a single chat, a skill or a plugin? What happened without Spare Me?

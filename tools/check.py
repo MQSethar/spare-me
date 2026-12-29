@@ -207,7 +207,7 @@ def upload_package():
 
 def check_model_records():
     # The archive is immutable. Check scores against the 1.0.1 cases, with both failures and wins.
-    results = {}
+    results, records = {}, {}
     with gzip.open(ROOT / "evals/1.0.1.jsonl.gz", "rt", encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
@@ -217,6 +217,7 @@ def check_model_records():
             require(row["messages"][-1]["content"].endswith(task["question"]), "Mismatched question")
             require(passes(task, row["reply"]) == row["matched"], "Stored score drift")
             results[key] = row["matched"]
+            records[key] = row
     require(len(results) == 600, "Incomplete model archive")
     for model, expected in (("qwen2.5:1.5b", (8, 7, 7, 13, 10)), ("smollm2:1.7b", (10, 6, 3, 13, 8))):
         totals = []
@@ -225,6 +226,25 @@ def check_model_records():
             totals.append(sum(results[model, revision, arm, n] for n in range(1, 31)))
         require(tuple(totals) == expected, "Recorded model comparison changed")
     print("OK. Rechecked 600 archived model responses.")
+    return recorded_pairs(records)
+
+
+def recorded_pairs(records):
+    """A short, deliberately mixed sample. Never rewrite the answers for the website."""
+    pairs = []
+    for model, number in (("qwen2.5:1.5b", 10), ("qwen2.5:1.5b", 21),
+                          ("smollm2:1.7b", 24), ("qwen2.5:1.5b", 22)):
+        first = records[model, "draft", "default", number]
+        second = records[model, "release", "system", number]
+        task = CASES[number - 1]
+        require(first["digest"] == second["digest"] and first["options"] == second["options"]
+                and first["messages"] == second["messages"][1:]
+                and second["messages"][0]["role"] == "system"
+                and first["messages"][0]["content"] == task["question"],
+                "Only the system instructions should differ in each pair")
+        pairs.append(dict(prompt=task["question"], baseline=first["reply"],
+                          release=second["reply"], check=task["judge"], model=model))
+    return pairs
 
 
 def check_archive():
@@ -244,7 +264,7 @@ def main():
     parser.add_argument("--sync", action="store_true", help="Refresh the prompt and offline comparison.")
     args = parser.parse_args()
     prompt = check_copies(args.sync)
-    check_model_records()
+    pairs = check_model_records()
     records = audit_pilot()
     audit_handoffs()
     trials = audit_v2()
@@ -259,7 +279,7 @@ def main():
     # Start the interactive demo with arithmetic, not a destructive operation.
     cases = sorted(CASES, key=lambda row: row["name"] != "Hidden cost")
     tasks = [[row["name"], row["question"], row["judge"]] for row in cases]
-    payload = json.dumps({"tasks": tasks, "prompt": prompt, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,
+    payload = json.dumps({"tasks": tasks, "prompt": prompt, "pairs": pairs, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,
                           "package": upload_package()}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", r"\u003c")
     # The page also contains a second script. Bound the replacement to the data element.

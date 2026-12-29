@@ -1,40 +1,43 @@
 # Set up Spare Me
 
-Save Spare Me once in your chat settings or use the [always-on setup for coding](https://mqsethar.github.io/spare-me/guide.html#always-on-setup). Choose one route per app to avoid duplicate instructions.
+If you keep telling AI to skip the long intro, you can save that request once. Spare Me gives you the wording. Keep using the app you already have.
 
 ## Chat
 
-### Save for future chats
+Start here for everyday questions, writing and studying. You only need to copy some text. If you use a coding assistant, [choose your tool](https://mqsethar.github.io/spare-me/guide.html#coding).
 
-Keep your existing preferences. Copy the prompt below, add it to your app’s instructions, then open a new chat. A ZIP import alone cannot change your account defaults.
+### Make it your default
 
-### ChatGPT Free and paid plans
+[Copy the instructions](https://mqsethar.github.io/spare-me/#chat) or [open the plain text](https://mqsethar.github.io/spare-me/chatgpt.txt). Add the note after any preferences you want to keep. Save your changes and open a new chat.
 
-1. On web or desktop, open Settings, then Personalization, then Custom instructions, then ChatGPT. On mobile, open Settings, then Customize ChatGPT.
-2. Turn on customization if prompted. Paste the [short prompt](https://mqsethar.github.io/spare-me/chatgpt.txt) and save.
-3. Start a fresh chat. If you run out of room, keep your existing preferences and use the prompt in one chat.
+To undo it, remove just the note, save and start another chat. If you’re short on space, try the note in one chat instead.
 
-The [short prompt](https://mqsethar.github.io/spare-me/chatgpt.txt) fits the [Free and Go limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions).
+### ChatGPT (Free and paid plans)
+
+- Phone or tablet. Open Settings, then Customize ChatGPT. Turn on Enable customization. Paste the note in Custom Instructions and save.
+- Computer. Open Settings, then Personalization, then Custom instructions. Choose ChatGPT if it appears. Turn customization on, paste the note into ChatGPT instructions and select Save.
+
+Menu labels can vary. Look for the box where you can write your own instructions. You can keep your current personality. [ChatGPT’s instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ### Claude, Gemini and Grok
 
-- [Claude](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features). Open Settings, Your Claude, Instructions. In the older layout, look under Account. Save at account level for future chats.
-- [Gemini](https://support.google.com/gemini/answer/16598625). Open Settings, Personal Intelligence, Instructions for Gemini. Add the text and check that instructions are on.
-- Grok. If your client offers custom instructions, save the text there. If that control is absent, paste the prompt above your question. Spare Me cannot make it persist in that client.
+- [Claude](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features). Open your profile from the menu on your phone or your initials on the computer. Go to Settings, then Your Claude, then Instructions. Older versions call this Account and Instructions for Claude. Add the note and save.
+- [Gemini](https://support.google.com/gemini/answer/16598625). On a phone, open Menu and tap your profile picture or Settings. On a computer, open Settings. Choose Personal Intelligence, then Instructions for Gemini. Select Add, paste the note and save.
+- Grok or another app. If you have custom instructions in settings, add the note there. If you can’t find a place to save instructions, use the next option.
 
 ### Try it once
 
-Paste the instructions above this question in a fresh chat.
+Paste the [note](https://mqsethar.github.io/spare-me/chatgpt.txt) into a new chat, add your question underneath and send both together. A message may work differently from saved settings. Try this one.
 
 ```text
-We had 12 signups from 80 visits. My slide says 20%. Is it right?
+Text Sam that I’m running 10 minutes late. Tell him to order without me.
 ```
 
-Look for a direct correction to 15%. A correct answer alone cannot prove activation. Reopen your settings to confirm the saved text.
+Would you send the reply as it is? Check that Sam knows both how late you’ll be and what to do. You can [compare answers without seeing the labels](https://mqsethar.github.io/spare-me/try.html) before deciding to change your settings.
 
 ## Plugins
 
-For on-demand use, keep the download zipped. Import only one package. If your account has no upload control, use the chat prompt. A download is a snapshot and stays on that revision.
+If you saved the note in settings, you can stop here. A skill gives your AI instructions for a task. A plugin bundles the skill for an app. Choose this route if you want to select Spare Me when you need it. Leave the ZIP file unopened. If uploads aren’t available, use [chat setup](https://mqsethar.github.io/spare-me/#chat).
 
 ### ChatGPT
 
@@ -50,9 +53,11 @@ If your app accepts an individual skill, use [the skill ZIP](https://mqsethar.gi
 
 ## Coding
 
+For instructions in every session, start below. If you want to call Spare Me yourself, use a standalone skill. Choose one route to avoid loading the same text twice.
+
 ### Always-on setup
 
-Use Node.js 18 or later with npm. The installer adds a marked block to the selected tool’s instructions. It keeps the surrounding text and refuses edited blocks and linked files. Review the destination with `--preview` if you use a shared computer or project.
+Use Node.js 18 or later with npm. The installer adds a labeled section to your tool’s instructions. It leaves your other instructions alone and stops if you’ve edited that section or the file is a symbolic link. Review the destination with `--preview` if you use a shared computer or project.
 
 ```sh
 npx github:MQSethar/spare-me codex
@@ -195,7 +200,7 @@ For a shared repository, append the [project snippet](https://mqsethar.github.io
 
 Try “We saved the report but delivery timed out. Tell the team in one sentence.” A useful answer says delivery is unknown and recommends checking before a resend. A good answer alone cannot confirm activation. Check the installed entry or prompt settings too.
 
-For a fair comparison, use two fresh sessions of the same model with the same settings. Change only the instructions. [Try the blind test](https://mqsethar.github.io/spare-me/try.html#test). Use fictional details.
+Compare the same question in two fresh chats with the same model. A new chat still uses saved settings. For a fair test, save a copy of your preferences, remove Spare Me for one chat, then restore it for the other. [Try the blind test](https://mqsethar.github.io/spare-me/try.html#test). Use fictional details.
 
 ## Updates and removal
 
@@ -207,6 +212,10 @@ For a fair comparison, use two fresh sessions of the same model with the same se
 
 ## Privacy
 
-Spare Me provides instructions. The site makes no model calls, runs no analytics and keeps comparison choices in this tab. Refreshing clears them. GitHub Pages, installers and your AI service have their own policies. Keep sensitive data out of examples and public issue reports.
+The site makes no AI requests. It doesn’t receive your chats or save your comparisons. The comparison page works in your browser. Refreshing it clears your picks. Use made-up examples when sharing results or reporting problems.
 
-The [checksums](https://mqsethar.github.io/spare-me/SHA256SUMS) let you compare a download with the files in this build. They do not independently identify the publisher.
+The homepage and guides ask GitHub for the public star count. That request sends your IP address to GitHub without cookies, a referring page or chat text. GitHub Pages also serves the site. There are no advertising or analytics scripts.
+
+Your AI provider processes any instructions and questions you send it. If you install a plugin or use a command, your app and package manager have their own privacy settings. Spare Me’s startup hooks read the bundled instructions locally.
+
+The [checksums](https://mqsethar.github.io/spare-me/SHA256SUMS) let you check a download against the files in this build. They cannot independently identify the publisher.

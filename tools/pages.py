@@ -2,6 +2,7 @@
 
 from html import escape
 from html.parser import HTMLParser
+import json
 import re
 from urllib.parse import urlsplit
 
@@ -10,6 +11,12 @@ from check import ROOT, read, require
 BASE = 'https://mqsethar.github.io/spare-me/'
 PAGES = {'guide.html': 'HOW-TO-USE.md', 'research.html': 'docs/answers.md',
          'publish.html': 'docs/publish.md'}
+
+SUMMARIES = {
+    "guide.html": "Copy Spare Me into your chat settings on a phone or computer. Find your app, check your setup or remove the instructions.",
+    "research.html": "Read the results of 30 questions on two small AI models. See the failures and download the 600 recorded replies.",
+    "publish.html": "Find the right setup link for each app, share a comparison or check how to publish an updated Spare Me package.",
+}
 
 
 def inline(text):
@@ -45,7 +52,15 @@ def render(source, landing, output):
         nav.append(f'<a class="level{len(n)}" href="#{slug(label)}">{escape(label)}</a>')
     nav.append('</nav>')
     page_title = title if "Spare Me" in title else title + " · Spare Me"
+    summary = escape(SUMMARIES[output])
     parts = [start, f'<title>{page_title}</title>',
+             f'<meta name="description" content="{summary}">',
+             f'<meta property="og:title" content="{page_title}">',
+             f'<meta property="og:description" content="{summary}">',
+             f'<meta property="og:url" content="{BASE}{output}">',
+             f'<meta property="og:image" content="{BASE}assets/icon.png">',
+             '<meta property="og:type" content="article">',
+             '<meta name="twitter:card" content="summary">',
              '<link rel="stylesheet" href="docs.css">',
              f'<link rel="canonical" href="{BASE}{output}"></head><body>', header,
              '<main class="docs" id="content"><aside class="rail">',
@@ -63,11 +78,13 @@ def render(source, landing, output):
                 parts.append('</section>')
             opened.append(depth)
             key = slug(text)
+            if output == "guide.html" and key == "make-it-your-default":
+                parts.append('<span id="save-for-future-chats" class="old-link"></span>')
             parts.append(f'<section aria-labelledby="{key}"><h{depth} id="{key}" tabindex="-1">{escape(text)}</h{depth}>')
-            if output == "guide.html" and key in ("save-for-future-chats", "api-and-project-defaults"):
+            if output == "guide.html" and key in ("make-it-your-default", "api-and-project-defaults"):
                 full = key == "api-and-project-defaults"
                 field = "full" if full else "short"
-                label = "full instructions" if full else "chat prompt"
+                label = "full instructions" if full else "instructions"
                 path = "prompts/system.txt" if full else "chatgpt.txt"
                 data = escape(read(ROOT / path).strip(), quote=False)
                 parts.append(f'<div class="quick-copy"><button class="secondary" data-copy="{field}">Copy {label}</button>'
@@ -119,6 +136,11 @@ class References(HTMLParser):
 
 def build_guides(site):
     landing = read(ROOT / 'index.html')
+    entries = "".join(f"<url><loc>{BASE}{path}</loc></url>\n" for path in ("", "try.html", *PAGES))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + entries + '</urlset>\n')
+    (site / "sitemap.xml").write_bytes(xml.encode())
     for output, doc in PAGES.items():
         page = render(read(ROOT / doc), landing, output)
         (site / output).write_bytes(page.encode())
@@ -128,7 +150,18 @@ def verify_links(site):
     pages = {}
     for path in site.glob('*.html'):
         parser = References()
-        parser.feed(read(path))
+        source = read(path)
+        parser.feed(source)
+        target = BASE + ("" if path.name == "index.html" else path.name)
+        require(source.count("<h1") == 1 and f'<link rel="canonical" href="{target}">' in source
+                and f'<meta property="og:url" content="{target}">' in source
+                and '<meta name="description" content="' in source and '<meta property="og:image"' in source,
+                f"Missing public page metadata in {path}")
+        if path.name == "index.html":
+            data = json.loads(source.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+            spec = json.loads(read(ROOT / 'plugin.json'))
+            require(data["url"] == spec["homepage"] and data["codeRepository"] == spec["repository"]
+                    and data["author"]["name"] == spec["author"]["name"], "Incorrect public project details")
         pages[path.name] = parser
     for doc in ("README.md", "SUPPORT.md", "CONTRIBUTING.md", "CHANGELOG.md", "ACCESSIBILITY.md"):
         refs = References()

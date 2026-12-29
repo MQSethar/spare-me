@@ -5,8 +5,8 @@ Spare Me aims to make installation, instructions and comparisons usable with a k
 ## Ways to use Spare Me
 
 - For a plain text version, open the [short prompt](https://mqsethar.github.io/spare-me/chatgpt.txt) or [full instructions](https://mqsethar.github.io/spare-me/prompts/system.txt). You can select and copy them without using the website controls.
-- On the [installer](https://mqsethar.github.io/spare-me/), use Tab and Shift+Tab to move between controls, and Enter or Space to select an installation method. If clipboard access fails, the page selects the text so you can copy it manually.
-- The [comparison](https://mqsethar.github.io/spare-me/try.html) uses labeled choices. After a vote, move to Next. Escape closes an open dialog. The written results remain on screen when you export a score image.
+- On the [setup page](https://mqsethar.github.io/spare-me/), use Tab and Shift+Tab to move between controls, and Enter or Space to select an installation method. If clipboard access fails, the page selects the text so you can copy it manually.
+- The [comparison](https://mqsethar.github.io/spare-me/try.html) uses labeled choices. The four opening pairs are recorded replies. After a vote, choose Next question. Escape closes an open dialog. The written results remain on screen when you export a score image.
 - For a noninteractive alternative, use the [setup guide](HOW-TO-USE.md) or [recorded results](evals/README.md).
 
 ## Test coverage and limits

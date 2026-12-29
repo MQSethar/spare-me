@@ -5,8 +5,10 @@ Bring a short example where the assistant missed the point. You can help without
 ## Five minutes
 
 1. [Compare two replies](https://mqsethar.github.io/spare-me/try.html) before revealing the labels. Check the facts and requested format first.
-2. Pick one thing the better answer kept, or one thing both missed. A tie is useful.
+2. Pick one thing the better answer kept, or one thing both missed. A tie is useful. If one reply dropped an exception, tell us who would act differently because of it.
 3. [Share the result](https://github.com/MQSethar/spare-me/issues/new?template=trial.md). Use fictional details and include failures. Never paste private chat history.
+
+If someone can’t find a setting, [tell us where they got stuck](https://github.com/MQSethar/spare-me/issues/new?template=setup.md). A phone model, app name and the last menu label you saw are enough to start.
 
 For a first pull request, try correcting a menu path in [the setup guide](HOW-TO-USE.md), supplying a counterexample to an existing rule or adding a small reproducible test. No issue is needed for a typo. Discuss a new platform, dependency or default behavior first.
 

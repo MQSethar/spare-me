@@ -30,7 +30,7 @@ def validate():
             manifest["homepage"] == "https://mqsethar.github.io/spare-me/" and
             set(manifest["extensions"]) == {"com.openai"}, "Check project identity and license")
     homepage = read(ROOT / "index.html")
-    require('<meta name="description" content="Spare Me ' in homepage and
+    require('<meta name="description" content="' in homepage and
             f'<link rel="canonical" href="{manifest["homepage"]}">' in homepage,
             "Specify a search description and use the plugin homepage as canonical")
     require(manifest["extensions"]["com.openai"]["hooks"] ==
@@ -146,7 +146,7 @@ def main():
     validate()
     require(not SITE.is_symlink(), "Unexpected output directory")
     SITE.mkdir(exist_ok=True)
-    allowed = {"index.html", "try.html", "chatgpt.txt", "prompts", "prompts/system.txt",
+    allowed = {"index.html", "sitemap.xml", "try.html", "chatgpt.txt", "prompts", "prompts/system.txt",
                "prompts/project.md", "LICENSE", "spare-me.zip", "spare-me-openai.zip",
                "spare-me-claude.zip", "SHA256SUMS"}
     assets = {"assets/space-grotesk.woff", "assets/space-grotesk-license.txt", "assets/icon.png", "assets/icon.svg", "assets/crab.webp", "site.css", "site.js"}

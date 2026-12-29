@@ -88,12 +88,14 @@ function directions(device = document.querySelector("[data-device][aria-pressed=
   }
   const finish = document.createElement("p");
   finish.textContent = info?.[device]
-    ? "Paste after any instructions you want to keep, then save."
+    ? "Paste below anything you want to keep. Save, then open a new chat."
     : "If available, add the note after your existing preferences and save. Otherwise, paste it into each new chat.";
   box.append(finish);
   if (info?.hint) {
     const hint = document.createElement("small");
-    hint.textContent = info.hint;
+    hint.textContent = picker.value === "chatgpt" && device === "phone"
+      ? "Turn customization on. You can leave Personality as it is."
+      : info.hint;
     box.append(hint);
   }
 }
@@ -135,7 +137,10 @@ for (const button of document.querySelectorAll("[data-copy]")) {
       if (field.id === "prompt") el("copy-note").querySelector("span").textContent = "Copied";
       el("notice").textContent = field.id === "prompt" ? "Copied. Choose your app to see where to paste." : "Copied";
     } catch {
-      if (field === el("prompt")) choose("chat");
+      if (field === el("prompt")) {
+        choose("chat");
+        el("copy-note").querySelector("span").textContent = "Copy instructions";
+      }
       const details = field.closest("details");
       if (details) details.open = true;
       field.scrollIntoView({block:"center"});

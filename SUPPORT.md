@@ -11,6 +11,14 @@
 | Report a barrier | [Accessibility and plain text alternatives](ACCESSIBILITY.md) |
 | Report misconduct | [Code of conduct](CODE_OF_CONDUCT.md#enforcement) |
 
-Before opening a public issue, remove identifying details and secrets. Try one copy in a fresh conversation. A plugin can be installed but inactive. Check the skill picker, current instructions and the first line of the prompt. An imported ZIP stays on the revision you imported.
+## I copied it. Where does it go?
+
+Choose [ChatGPT](https://mqsethar.github.io/spare-me/#chatgpt), [Claude](https://mqsethar.github.io/spare-me/#claude), [Gemini](https://mqsethar.github.io/spare-me/#gemini) or [Grok](https://mqsethar.github.io/spare-me/#grok). Pick Phone or Computer. If your app has no place to save instructions, paste the note above a question and send them together.
+
+## I still get long answers
+
+Reopen your settings and check that the note was saved once and customization is on. For a plugin, check that you selected Spare Me in this chat. Older ZIP imports need a [manual update](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal).
+
+If you report an issue, use fictional examples. Remove private names, links and account details.
 
 The maintainer cannot see your conversations, restore an account or grant vendor marketplace access. Contact your AI provider for billing and account restrictions.

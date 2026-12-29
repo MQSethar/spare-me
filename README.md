@@ -1,39 +1,58 @@
 <p align="center">
-  <a href="https://mqsethar.github.io/spare-me/"><img src="assets/icon.svg" width="92" height="92" alt="Spare Me"></a>
+  <a href="https://mqsethar.github.io/spare-me/"><img src="assets/icon.svg" width="86" height="86" alt="Spare Me"></a>
 </p>
 
-<h1 align="center">Spare Me</h1>
-<p align="center"><strong>Spare me the lecture. Just get it done.</strong></p>
+# Spare Me
 
-<p align="center"><a href="https://mqsethar.github.io/spare-me/#chat"><strong>Copy the prompt</strong></a> · <a href="https://mqsethar.github.io/spare-me/guide.html">Find your app</a> · <a href="https://mqsethar.github.io/spare-me/try.html#test">Test your AI</a></p>
+Ever ask AI to write a text and get a paragraph about how to write one?
 
-Spare Me gives your AI a few rules for answering you. A quick question gets a direct answer. A lesson keeps the examples. If a command could erase your work, the warning comes first.
+**Spare Me is a short note you save in your AI app.** It asks your assistant to give you the answer first, skip the extra commentary and keep the details you need. You can still ask for a full explanation.
 
-## Set it up once
+[**Copy the instructions**](https://mqsethar.github.io/spare-me/#chat) · [Compare two replies](https://mqsethar.github.io/spare-me/try.html) · [Set up a coding assistant](https://mqsethar.github.io/spare-me/guide.html#coding)
 
-**ChatGPT, Claude, Gemini and Grok**<br>
-[Copy the short prompt](https://mqsethar.github.io/spare-me/#chat) and add it to [your app’s instructions](https://mqsethar.github.io/spare-me/guide.html#chat). Open a new chat. If your app has no saved instructions, paste it above your question.
+## Try it in a chat
 
-**Coding assistants**<br>
-With Node.js 18+ installed, run this for Codex. It adds a marked block to your personal instructions. Start a new session.
+Pick your app for phone and computer instructions.
+
+[ChatGPT](https://mqsethar.github.io/spare-me/#chatgpt) · [Claude](https://mqsethar.github.io/spare-me/#claude) · [Gemini](https://mqsethar.github.io/spare-me/#gemini) · [Grok](https://mqsethar.github.io/spare-me/#grok) · [Other apps](https://mqsethar.github.io/spare-me/guide.html#chat)
+
+1. Copy the instructions. For one chat, paste them above your question. To use them by default, add them to your app’s settings alongside your existing preferences.
+2. Send this question and see if the answer is ready to use.
+
+> Text Sam that I’m running 10 minutes late. Tell him to order without me.
+
+A useful reply might look like this.
+
+> Hey Sam, I’m running 10 minutes late. Go ahead and order without me!
+
+If you like the way your AI already answers, try the [blind comparison](https://mqsethar.github.io/spare-me/try.html) before changing anything. You can pick either reply, both or neither.
+
+## Other ways to use it
+
+Choose one method per app.
+
+| I want to… | Start here |
+| --- | --- |
+| Turn Spare Me on for specific tasks | [ChatGPT plugin](https://mqsethar.github.io/spare-me/guide.html#chatgpt) · [Claude plugin](https://mqsethar.github.io/spare-me/guide.html#claude) · [Standalone skill](https://mqsethar.github.io/spare-me/guide.html#skill-uploader) |
+| Use it in my editor or terminal | [Codex](https://mqsethar.github.io/spare-me/guide.html#codex-plugin) · [Claude Code](https://mqsethar.github.io/spare-me/guide.html#claude-code-plugin) · [Cursor](https://mqsethar.github.io/spare-me/guide.html#cursor) · [Gemini CLI](https://mqsethar.github.io/spare-me/guide.html#gemini-cli-extension) · [All tools](https://mqsethar.github.io/spare-me/guide.html#coding) |
+| Add it to an app I’m building | [System and project instructions](https://mqsethar.github.io/spare-me/guide.html#api-and-project-defaults) |
+
+### Quick setup for coding
+
+With Node.js 18+ installed, this adds a removable section to your personal Codex instructions. Add `--preview` to see where it will go first.
 
 ```sh
 npx github:MQSethar/spare-me codex
 ```
 
-Replace `codex` with `claude`, `opencode`, `gemini` or `antigravity`. For `cursor` and `copilot`, run it from the project root. Add `--preview` to see the destination first, `--check` to verify or `--remove` to undo it.
+Replace `codex` with `claude`, `opencode`, `gemini` or `antigravity`. For `cursor` or `copilot`, run it from your project folder. Start a new session. Add `--check` to verify the entry or `--remove` to undo it.
 
-Already using a plugin manager? [Claude Code](https://mqsethar.github.io/spare-me/guide.html#claude-code-plugin) applies the style while enabled. [Codex](https://mqsethar.github.io/spare-me/guide.html#codex-plugin) needs one-time hook approval. Choose one setup per tool.
+Prefer a skill your assistant can call when needed? Run `npx skills add MQSethar/spare-me --skill spare-me -g` instead.
 
-**Standalone skill**<br>
-Run `npx skills add MQSethar/spare-me --skill spare-me -g` to make it available across projects, or [download a ZIP](https://mqsethar.github.io/spare-me/#plugins). Your app decides when to load a standalone skill.
+## Did it help?
 
-## Try it
+AI can still get things wrong. In our [small-model tests](https://mqsethar.github.io/spare-me/research.html), the same instructions helped in the system field and hurt when pasted before the question. A single chat can behave differently from saved settings. Check important facts either way.
 
-> My invoice upload timed out. Should I upload it again?
+If a reply missed a deadline, made up a fact or just kept talking, [show us the example](https://github.com/MQSethar/spare-me/issues/new?template=reply.md). Please use made-up names and details.
 
-A useful answer would be “Check the invoice list for that number first. If it’s missing and no upload is pending, retry once.”
-
-Spare Me can’t see your invoices or guarantee the answer.
-
-[Update or remove it](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal) · [How we test](https://mqsethar.github.io/spare-me/research.html) · [Get help](https://github.com/MQSethar/spare-me/issues/new/choose)
+[Update or remove Spare Me](https://mqsethar.github.io/spare-me/guide.html#updates-and-removal) · [Get help](https://github.com/MQSethar/spare-me/issues/new/choose) · [Privacy](https://mqsethar.github.io/spare-me/guide.html#privacy)
