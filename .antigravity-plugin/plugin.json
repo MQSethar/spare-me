@@ -6,9 +6,9 @@
   "description": "The missing instruction manual for AI. Spare me the lecture. Just get it done.",
   "logo": "assets/icon.svg",
   "suggestedPrompts": [
-    "Show me the quickest way to set this up on my device.",
-    "Check my plan. What could change the decision?",
-    "Rewrite this in my voice. Keep the deadline and exceptions."
+    "Be blunt. We got 12 signups from 80 visits. My slide says 20%. Is it right?",
+    "My receipt upload timed out. Should I upload it again?",
+    "Shorten this for my team. The build passed, but we cannot launch until the store approves it."
   ],
   "author": {
     "name": "Qasim Sethar",

@@ -38,24 +38,38 @@ def render(source, landing, output):
     require(title.startswith('# '), 'Guide title missing')
     title = escape(title[2:])
     start = landing.split('<meta name="description"')[0]
-    header = landing.split('<body>')[1].split('<main>')[0]
-    footer = landing.split('<footer')[1].split('</footer>')[0]
+    header = landing.split('<body>')[1].split('<main id="content">')[0]
+    footer = landing.split('<footer>')[1].split('</footer>')[0]
+    nav = ['<nav class="toc" aria-label="On this page" id="contents">']
+    for n, label in re.findall(r"^(#{2,3}) (.+)$", source, re.M):
+        nav.append(f'<a class="level{len(n)}" href="#{slug(label)}">{escape(label)}</a>')
+    nav.append('</nav>')
     parts = [start, f'<title>{title} · Spare Me</title>',
+             '<link rel="stylesheet" href="docs.css">',
              f'<link rel="canonical" href="{BASE}{output}"></head><body>', header,
-             '<main><article class="article">',
-             f'<h1>{title}</h1>']
-    toc = [f'<a href="#{slug(t)}">{escape(t)}</a>' for t in re.findall('^## (.+)$', source, re.M)]
+             '<main class="docs" id="content"><aside class="rail">',
+             '<button class="menu" aria-expanded="false" aria-controls="contents"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>On this page</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>',
+             '<div class="caption">On this page</div>', *nav,
+             f'</aside><article class="article"><h1>{title}</h1>']
+    opened = []
     for i, block in enumerate(source.strip().split('\n\n')):
         lines = block.splitlines()
         if block.startswith('##'):
             n, text = block.split(' ', 1)
+            depth = len(n)
+            while opened and opened[-1] >= depth:
+                opened.pop()
+                parts.append('</section>')
+            opened.append(depth)
             key = slug(text)
-            parts.append(f'<h{len(n)} id="{key}">{escape(text)}</h{len(n)}>')
+            parts.append(f'<section aria-labelledby="{key}"><h{depth} id="{key}" tabindex="-1">{escape(text)}</h{depth}>')
         elif block.startswith('```'):
             require(lines[-1] == '```', 'Unclosed code block')
-            parts.append('<pre><code>' + escape('\n'.join(lines[1:-1])) + '</code></pre>')
+            code = escape('\n'.join(lines[1:-1]))
+            parts.append(f'<div class="snippet"><pre><code id="snippet-{i}">{code}</code></pre>'
+                         f'<button data-copy="snippet-{i}" aria-label="Copy snippet"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg></button></div>')
         elif block.startswith('|'):
-            parts.append('<div class="scroll"><table>')
+            parts.append('<div class="scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>')
             for number, line in enumerate(lines):
                 if number == 1:
                     continue
@@ -71,9 +85,10 @@ def render(source, landing, output):
             parts.append(f'</{tag}>')
         else:
             parts.append('<p>' + inline(block) + '</p>')
-        if i == 0:
-            parts.append('<nav class="toc" aria-label="Contents">' + ''.join(toc) + '</nav>')
-    parts.append('</article></main><footer' + footer + '</footer></body></html>')
+    parts.extend('</section>' for _ in opened)
+    parts += ['</article></main>', '<footer>'+footer+'</footer>',
+              '<div role="status" aria-live="polite" id="notice"></div>',
+              '<script src="site.js"></script><script src="docs.js"></script></body></html>']
     return '\n'.join(parts) + '\n'
 
 

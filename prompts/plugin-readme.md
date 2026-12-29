@@ -1,13 +1,9 @@
 # Spare Me
 
-The missing instruction manual for AI. Spare me the lecture. Just get it done.
+Select Spare Me from your app’s skills menu. Try “Be blunt. We had 12 signups from 80 visits. My slide says 20%. Is it right?” The correct rate is 15%.
 
-Ask for one command and get one command. Ask for a lesson and get the detail you need.
+In Claude Code, use `/spare-me:spare-me` for one task or select Spare Me under Output style in `/config` for the session. Run `/spare-me:cut` to tighten the last reply.
 
-Select Spare Me in the skill menu. Try “Look through the whole manual and give me just the steps for my laptop.” Check important claims against the source.
-
-This plugin adds instructions. It has no network connection, account, hooks or tools of its own.
-
-In Claude Code you can install with `/plugin install spare-me --marketplace MQSethar/spare-me`.
+Spare Me adds instructions only. It has no tools, hooks or account access. Check important answers before you act.
 
 [Setup and help](https://mqsethar.github.io/spare-me/guide.html) · Qasim Sethar · Version 1 · MIT

@@ -13,7 +13,7 @@ function expect(ok, message) { if (!ok) throw new Error(message); }
 try {
   const click = s => document.querySelector(s).click();
   click("#test");
-  expect($("#lab").open && tasks.length === 5, "trial dialog");
+  expect($("#lab").open && tasks.length === 30, "trial dialog");
   for (let i=0; i<tasks.length; i++) {
     expect(trialText(0).startsWith("Be concise."+String.fromCharCode(10,10)) && trialText(1).startsWith(instructions), "conditions");
     expect(trialText(0).endsWith(tasks[i][1]) && trialText(1).endsWith(tasks[i][1]), "same question");
@@ -88,11 +88,11 @@ try {
   const brand=document.querySelector("footer span").getBoundingClientRect();
   check(brand.right+8<document.querySelector("footer>a").getBoundingClientRect().left,"footer spacing");
   check(document.querySelector("#command span").getClientRects().length===1,"repository wrap");
-  const start=el("ask").textContent;
-  el("next").click();
-  check(start!==el("ask").textContent,"example did not change");
-  el("next").click();el("next").click();
-  check(start===el("ask").textContent,"rotation");
+  for(const button of choices){
+    button.click();
+    check(!el(button.getAttribute("aria-controls")).hidden, "example selection");
+    check(document.querySelectorAll(".example section:not([hidden])").length===1, "example count");
+  }
   check(document.querySelectorAll("a.btn[download]").length===3,"missing downloads");
   check(new Set([...document.querySelectorAll(".available a")].map(a=>a.host)).size===6,"verified destinations");
   const trigger = id => document.querySelector('[data-copy="'+id+'"]').onclick();
@@ -118,17 +118,17 @@ try {
 def exercise(browser, filename, tests, label):
     page = (ROOT / "_site" / filename).read_text(encoding="utf-8")
     with TemporaryDirectory() as work:
-        for asset in ("site.js", "site.css"):
+        for asset in ("site.js", "site.css", "docs.js", "docs.css"):
             shutil.copy(ROOT / "_site" / asset, work)
         shutil.copytree(ROOT / "_site/assets", Path(work) / "assets")
         page = page.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
         target = Path(work) / "test.html"
         target.write_text(page.replace("</body>", tests + "</body>"), encoding="utf-8")
-        for width in ((320, 390, 680, 768, 1280) if filename == "index.html" else (390, 1280)):
+        for width in ((320, 390, 680, 768, 1280) if filename != "try.html" else (320, 390, 1280)):
             run = subprocess.run([
                 browser, "--headless", "--disable-gpu", "--disable-background-networking",
                 "--no-first-run", f"--user-data-dir={work}/profile", "--dump-dom",
-                f"--window-size={width},850", target.as_uri()
+                f"--window-size={width},850", "--no-first-run", target.as_uri()
             ], capture_output=True, timeout=40, text=True, encoding="utf-8")
             if run.returncode or "<body>BROWSER_PASS" not in run.stdout:
                 raise SystemExit(f"{width}px failed. {run.stdout[-300:]} {run.stderr[-500:]}")
@@ -141,9 +141,22 @@ def main():
         raise SystemExit("Set CHROME to the path of a working Chrome or Chromium executable.")
     exercise(browser, "index.html", LANDING, "setup pages")
     for filename in ("guide.html", "research.html", "publish.html"):
-        exercise(browser, filename, """<script>document.body.textContent =
-          document.documentElement.scrollWidth<=window.innerWidth && document.querySelector("h1")
-          ? "BROWSER_PASS" : "BROWSER_FAIL layout"</script>""", filename)
+        exercise(browser, filename, """<script>
+        try {
+          if(document.documentElement.scrollWidth>window.innerWidth || !document.querySelector("h1")) throw Error("width");
+          if(items.length!==document.querySelectorAll("article h2,article h3").length || heads.includes(null)) throw Error("contents");
+          if(narrow.matches){
+            menu.click();
+            if(!toc.offsetHeight) throw Error("menu");
+            items[1].click();
+            if(toc.offsetHeight) throw Error("close");
+          }else if(getComputedStyle(menu.parentNode).position!=="sticky") throw Error("sidebar");
+          heads[1].scrollIntoView();
+          track();
+          if(!document.querySelector(".toc [aria-current]")) throw Error("current heading");
+          document.body.textContent="BROWSER_PASS";
+        } catch(error){document.body.textContent="BROWSER_FAIL "+error}
+        </script>""", filename)
     exercise(browser, "try.html", TEST, "all eight comparisons and PNG export")
 
 

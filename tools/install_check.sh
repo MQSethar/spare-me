@@ -28,6 +28,10 @@ npx --yes @anthropic-ai/claude-code plugin validate "$work/upload"
 npx --yes @anthropic-ai/claude-code plugin marketplace add "$source_path"
 npx --yes @anthropic-ai/claude-code plugin install spare-me@spare-me
 cmp "$root/skills/spare-me/SKILL.md" "$(find "$CLAUDE_CONFIG_DIR/plugins/cache" -path '*/skills/spare-me/SKILL.md' -print -quit)"
+for resource in output-styles/spare-me.md commands/cut.md; do
+  cmp "$root/$resource" "$work/upload/$resource"
+  cmp "$root/$resource" "$(find "$CLAUDE_CONFIG_DIR/plugins/cache" -path "*/$resource" -print -quit)"
+done
 npx --yes @openai/codex plugin marketplace add "$source_path"
 npx --yes @openai/codex plugin add spare-me@spare-me --json
 cmp "$root/skills/spare-me/SKILL.md" "$(find "$CODEX_HOME/plugins/cache" -path '*/skills/spare-me/SKILL.md' -print -quit)"

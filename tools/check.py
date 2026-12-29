@@ -11,6 +11,8 @@ import subprocess
 import sys
 import zipfile
 
+from contracts import CASES, validate
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/spare-me"
 PILOT = ROOT / "evals/pilot.json"
@@ -43,9 +45,26 @@ def check_skill():
             "Use a short, plain, one-line description.")
     require("TODO" not in body and len(body.splitlines()) < 150, "Review skill length or TODOs.")
     require("$" + name in read(SKILL / "agents/openai.yaml"), "Check default prompt.")
-    prompt, boundary, _ = body.partition("\n## ")
+    validate(read(SKILL / "SKILL.md"))
+    prompt, boundary, _ = body.partition("\n## When it matters\n")
     require(boundary and 0 < len(prompt.strip()) + 1 <= 1500, "Check prompt length or section break.")
     return prompt.strip()
+
+
+def check_copies(sync=False):
+    prompt = check_skill()
+    full = read(SKILL / "SKILL.md").split("# Spare Me\n\n", 1)[1]
+    style = """---
+name: Spare Me
+description: Direct answers with important warnings before actions
+keep-coding-instructions: true
+---
+
+"""
+    refresh(ROOT / "chatgpt.txt", prompt + "\n", sync)
+    refresh(ROOT / "prompts/system.txt", full, sync)
+    refresh(ROOT / "output-styles/spare-me.md", style + full, sync)
+    return prompt
 
 
 def audit_pilot():
@@ -197,19 +216,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sync", action="store_true", help="Refresh the prompt and offline comparison.")
     args = parser.parse_args()
-    prompt = check_skill()
+    prompt = check_copies(args.sync)
     records = audit_pilot()
     audit_handoffs()
     trials = audit_v2()
-    refresh(ROOT / "chatgpt.txt", prompt + "\n", args.sync)
-    full = read(SKILL / "SKILL.md").split("# Spare Me\n\n", 1)[1]
-    refresh(ROOT / "prompts/system.txt", full, args.sync)
     embed(ROOT / "index.html", 'rows="8" readonly>', '</textarea><small id="size">', html.escape(prompt, quote=False), args.sync)
-    by_id = {r["id"]: r for r in records}
-    examples = [[by_id[k][s] for s in ("prompt", "baseline", "skill")]
-                for k in ("talk", "stale", "delivery")]
-    embed(ROOT / "index.html", '<script id="examples" type="application/json">',
-          '</script>\n<script src=', json.dumps(examples, ensure_ascii=False).replace("<", r"\u003c"), args.sync)
     logo = read(ROOT / "assets/icon.svg").strip()
     embed(ROOT / "try.html", '<a class="brand" href="https://mqsethar.github.io/spare-me/">',
           'Spare Me</a>', logo.replace('width="128" height="128"', 'width="42" height="42" aria-hidden="true"'), args.sync)
@@ -217,7 +228,8 @@ def main():
         refresh(ROOT / dest, logo + "\n", args.sync)
     requests = audit_requests()
     handoffs = json.loads(read(ROOT / "evals/handoffs.json"))
-    payload = json.dumps({"prompt": prompt, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,
+    tasks = [[row["name"], row["question"], row["judge"]] for row in CASES]
+    payload = json.dumps({"tasks": tasks, "prompt": prompt, "requests": requests, "trials": trials, "cases": records, "handoffs": handoffs,
                           "package": upload_package()}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", r"\u003c")
     # The page also contains a second script. Bound the replacement to the data element.
@@ -228,7 +240,7 @@ def main():
         print("Copies refreshed. Check the archive after committing the skill.")
     else:
         check_archive()
-        print(f"OK. {len(prompt)} prompt characters, 210 recorded replies, local links, embedded copies and archive.")
+        print(f"OK. {len(prompt)} prompt characters, {len(CASES)} paired controls, 210 historical replies, local links, embedded copies and archive.")
 
 
 if __name__ == "__main__":

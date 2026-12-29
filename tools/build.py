@@ -6,7 +6,7 @@ import json
 import zipfile
 
 from pages import PAGES, build_guides, verify_links
-from check import ROOT, check_skill, read, require, upload_package
+from check import ROOT, check_copies, read, require, upload_package
 
 SITE = ROOT / "_site"
 SKILL_FILES = ("skills/spare-me/SKILL.md", "skills/spare-me/agents/openai.yaml",
@@ -16,7 +16,7 @@ CLAUDE = (".claude-plugin/plugin.json",)
 
 
 def validate():
-    check_skill()
+    check_copies()
     manifest = json.loads(read(ROOT / "plugin.json"))
     require(manifest["name"] == "spare-me" and manifest["version"] == "1.0.0", "Plugin id or version missing")
     require(manifest["author"]["name"] == "Qasim Sethar", "Check author")
@@ -96,7 +96,8 @@ def validate():
 def plugin(manifests):
     files = {path: path for path in (*manifests, *SKILL_FILES, "LICENSE")}
     if manifests == CLAUDE:
-        files[".claude-plugin/icon.svg"] = ".claude-plugin/icon.svg"
+        for file in (".claude-plugin/icon.svg", "output-styles/spare-me.md", "commands/cut.md"):
+            files[file] = file
     if manifests == OPENAI:
         files["assets/icon.png"] = "assets/icon.png"
     files["README.md"] = "prompts/plugin-readme.md"
@@ -121,8 +122,8 @@ def main():
     allowed = {"index.html", "try.html", "chatgpt.txt", "prompts", "prompts/system.txt",
                "prompts/project.md", "LICENSE", "spare-me.zip", "spare-me-openai.zip",
                "spare-me-claude.zip", "SHA256SUMS"}
-    assets = {"assets/space-grotesk.woff", "assets/space-grotesk-license.txt", "assets/icon.png", "assets/icon.svg", "site.css", "site.js"}
-    copies = {"requests.json": "evals/requests.json", "prompts/project.txt": "prompts/project.md"}
+    assets = {"assets/space-grotesk.woff", "assets/space-grotesk-license.txt", "assets/icon.png", "assets/icon.svg", "assets/crab.webp", "site.css", "site.js"}
+    copies = {"docs.css":"web/docs.css", "docs.js":"web/docs.js", "requests.json": "evals/requests.json", "prompts/project.txt": "prompts/project.md"}
     allowed.update({"assets", *assets, *PAGES, *copies})
     for path in SITE.rglob("*"):
         require(not path.is_symlink() and path.relative_to(SITE).as_posix() in allowed,
