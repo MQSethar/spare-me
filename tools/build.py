@@ -23,6 +23,24 @@ def validate():
     interface = manifest["extensions"]["com.openai"]["interface"]
     require(interface["developerName"] == manifest["author"]["name"] and
             interface == json.loads(read(ROOT / OPENAI[1]))["interface"], "OpenAI metadata drift")
+    # Public directory limits are stricter than ZIP import limits.
+    for key, limit in {"displayName": 30, "shortDescription": 30,
+                       "longDescription": 4000, "developerName": 80}.items():
+        value = interface[key]
+        require(isinstance(value, str) and value.strip() and len(value) <= limit,
+                f"OpenAI {key} must contain 1 to {limit} characters")
+    starters = interface["defaultPrompt"]
+    require(1 <= len(starters) <= 3 and len(set(starters)) == len(starters)
+            and all(s.strip() and len(s) <= 128 and "@" not in s for s in starters),
+            "Check OpenAI conversation starters")
+    require(interface["capabilities"] == [] and interface["category"] == "Productivity",
+            "Check the listing category and declared capabilities")
+    require(interface["logo"] == interface["composerIcon"] == "./assets/icon.png",
+            "The OpenAI icons must match the packaged logo")
+    png = (ROOT / "assets/icon.png").read_bytes()
+    width, height = (int.from_bytes(png[idx:idx+4], "big") for idx in (16, 20))
+    require(png.startswith(b"\x89PNG\r\n\x1a\n") and len(png) <= 5 * 1024 * 1024
+            and 48 <= width == height <= 4096, "Check the icon format, size and dimensions")
     for path in (".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json"):
         data = json.loads(read(ROOT / path))
         for field in ("name", "version", "description"):

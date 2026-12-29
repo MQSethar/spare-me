@@ -12,8 +12,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Spare Me",
-    "shortDescription": "Get a direct answer in the format you asked for",
-    "longDescription": "Get the answer you asked for. Spare Me keeps the useful details, questions shaky claims and puts warnings before risky steps.",
+    "shortDescription": "Direct answers in your format",
+    "longDescription": "Spare Me helps you get an answer you can use. Ask for a message, a command or a decision and it aims to give you just that. Ask for a lesson and it keeps the examples and detail. It prompts your assistant to question shaky claims, flag important risks before you act and say what it couldn't verify. It adds no tools or permissions. Results depend on your model and the information it can access.",
     "developerName": "Qasim Sethar",
     "category": "Productivity",
     "websiteURL": "https://mqsethar.github.io/spare-me/",
@@ -23,6 +23,9 @@
       "Rewrite this in my voice. Keep the deadline and exceptions."
     ],
     "logo": "./assets/icon.png",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./assets/icon.png",
+    "capabilities": [],
+    "supportURL": "https://github.com/MQSethar/spare-me/issues",
+    "privacyPolicyURL": "https://mqsethar.github.io/spare-me/guide.html#privacy"
   }
 }

@@ -9,6 +9,7 @@ The source is [MQSethar/spare-me](https://github.com/MQSethar/spare-me). Use the
 - Website — [Spare Me](https://mqsethar.github.io/spare-me/)
 - Artwork — [Square PNG](https://mqsethar.github.io/spare-me/assets/icon.png) or [SVG](https://mqsethar.github.io/spare-me/assets/icon.svg)
 - Help — [Setup and removal](https://mqsethar.github.io/spare-me/guide.html) and [privacy](https://mqsethar.github.io/spare-me/guide.html#privacy)
+- Subtitle — Direct answers in your format
 - Short description — Get a direct answer in the format you asked for. Spare Me keeps the details that matter and flags risks before you act.
 
 Use one test request across channels. Ask for the current directory in Bash, command only. Check for just `pwd`. Then ask for a beginner lesson and verify that a requested example survives. A directory entry and a working installation are separate checks.
@@ -41,8 +42,8 @@ The project includes its own Claude Code and Codex marketplaces. The [native com
 ### ChatGPT and Codex
 
 1. Check [eligibility](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) first. OpenAI limits directory submissions of skills-only plugins to selected publishers. Personal ZIP imports and public listing have different requirements.
-2. In [OpenAI Platform](https://platform.openai.com/plugins) choose the verified organization and project with publishing rights. Select Upload new or existing plugin.
-3. Upload the [OpenAI ZIP](https://mqsethar.github.io/spare-me/spare-me-openai.zip). Check Metadata & Skills, artwork and the public developer name. Resolve validation findings. If eligible, submit the draft for review and publish after approval. Keep this listing for later revisions.
+2. In [OpenAI Platform](https://platform.openai.com/plugins) choose the organization and project that will own the plugin. Select Upload new or existing plugin. Choose a verified developer identity. The directory uses the name on that identity, so check that it reads Qasim Sethar before going further.
+3. Upload the [OpenAI ZIP](https://mqsethar.github.io/spare-me/spare-me-openai.zip). Check Metadata & Skills, artwork and the public developer name. Keep the subtitle within 30 characters. Resolve validation findings. If eligible, submit the draft for review and publish after approval. Keep this listing for later revisions.
 4. If your account cannot submit, keep using the direct install. Adding a server simply to qualify would change what users are trusting. [Official submission steps](https://developers.openai.com/plugins/deploy/submission)
 
 ### Cursor and Grok Build
