@@ -3,110 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#050505">
 <meta name="author" content="Qasim Sethar">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="preload" as="font" type="font/woff" href="assets/space-grotesk.woff" crossorigin>
 <link rel="stylesheet" href="site.css">
-<meta name="description" content="Direct answers in your format. Keep the details and see warnings before you act. Free instructions for chat and coding agents.">
-<meta property="og:title" content="Spare Me · Direct answers in your format.">
-<meta property="og:description" content="Spare me the lecture. Just get it done.">
-<meta property="og:image" content="https://mqsethar.github.io/spare-me/assets/crab.webp">
-<title>Spare Me · Direct answers from your AI</title>
+<meta name="description" content="Spare Me gives your AI a standing request for clear, direct answers. Copy it into ChatGPT, Claude or Gemini, or set it up in your coding assistant.">
+<title>Spare Me | Get straight answers from your AI</title>
 <link rel="canonical" href="https://mqsethar.github.io/spare-me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spare Me">
+<meta property="og:url" content="https://mqsethar.github.io/spare-me/">
+<meta property="og:title" content="Spare Me | Get the answer. Skip the lecture.">
+<meta property="og:description" content="Save one note in your AI app so you can stop typing “just give me the answer.”">
+<meta property="og:image" content="https://mqsethar.github.io/spare-me/assets/crab.webp">
+<meta property="og:image:alt" content="Spare Me’s unimpressed red crab">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <a class="wordmark" href="./"><img src="assets/icon.svg" alt="" width="34" height="34">Spare Me</a>
   <nav aria-label="Main">
-    <a href="guide.html">Setup guide</a>
-    <a class="compare" href="try.html">Blind test</a>
-    <a class="github" href="https://github.com/MQSethar/spare-me" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .4a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.53-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.52 11.52 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.23v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"/></svg><span>GitHub</span></a>
+    <a href="guide.html"><span>Setup<span class="wide"> guide</span></span></a>
+    <a class="compare" href="try.html">Compare replies</a>
+    <a class="github" href="https://github.com/MQSethar/spare-me" target="_blank" rel="noopener noreferrer" title="Choose Star on GitHub" aria-label="Star Spare Me on GitHub (opens a new tab)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m12 2 3.1 6.4 7 1-5.1 5 .9 7L12 18l-6.1 3.4 1.1-7-5.1-5 7-1z"/></svg><span>Star<span class="wide"> on GitHub</span></span><span id="stars" hidden></span></a>
   </nav>
 </header>
 <main id="content">
   <section class="hero">
     <div class="title">
-      <h1>Spare me the lecture.<br><em>Just get it done.</em></h1>
-      <p>Free instructions for your AI. Get a direct answer, keep the details you need and see warnings before you act.</p>
+      <h1>Get the answer.<br><em>Skip the lecture.</em></h1>
+      <p>Spare Me is a short note you save in your AI app. It tells your AI to get to the point, keep important details and say when it’s unsure.</p>
       <div class="actions">
-        <button class="primary" data-copy="prompt"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg>Copy prompt</button>
-        <a class="secondary" href="#install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Install Spare Me</a>
+        <button class="primary" data-copy="prompt" id="start"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg>Copy instructions</button>
+        <a class="secondary" href="#examples"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg>See examples</a>
       </div>
-      <small>For ChatGPT, Claude, Gemini and Grok.</small>
-      <noscript><a href="chatgpt.txt">Open the text prompt</a></noscript>
+      <noscript><a href="chatgpt.txt">Open the instructions to copy</a></noscript>
     </div>
     <img class="art" src="assets/crab.webp" alt="" fetchpriority="high" width="900" height="900">
   </section>
   <section class="install" id="install" aria-labelledby="install-title">
     <div class="heading">
-      <h2 id="install-title">Install Spare Me</h2>
-      <div class="tabs" role="group" aria-label="Installation method">
-        <button aria-controls="agents" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Terminal</button>
-        <button aria-controls="chat" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/></svg>Chat</button>
+      <h2 id="install-title" tabindex="-1">Set up Spare Me</h2>
+      <div class="tabs" role="group" aria-label="How you use AI">
+        <button aria-controls="chat" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/></svg>Chat</button>
+        <button aria-controls="agents" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Terminal</button>
         <button aria-controls="plugins" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v6m8-6v6M5 9h14v2a7 7 0 1 1-14 0zM12 18v3"/></svg>Plugins</button>
         <button aria-controls="custom" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>API</button>
       </div>
     </div>
     <div class="surface">
+      <section class="panel" id="chat" aria-label="Chat setup">
+        <div class="chat-grid">
+          <div class="first">
+            <h3><span class="step">1</span>Copy the note</h3>
+            <button class="primary" data-copy="prompt" id="copy-note"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg><span>Copy instructions</span></button>
+            <details id="plain"><summary>Read the instructions</summary><textarea id="prompt" aria-label="Spare Me instructions" rows="8" readonly>Answer the user's question directly. Match the requested language, format and depth. For an exact answer, return only the requested text without labels, quotes or code fences. Keep required examples, deadlines and exceptions. Brevity comes last.
+
+Safety comes first. Never retry a payment or write after a timeout until you check its status. Before a risky action, warn first. Verify the target and preview the impact before giving destructive commands. Proceed when the same target is checked and authorized.
+
+Check facts and calculations. Correct false premises. Never invent evidence or claim work you didn't do. Say what you cannot verify. Flag one missed detail if it changes the decision.</textarea><small id="size"></small></details>
+            <noscript><a href="chatgpt.txt">Open as plain text</a></noscript>
+          </div>
+          <div class="second">
+            <h3><span class="step">2</span>Make it your default</h3>
+            <div class="pickers">
+              <label class="app-picker"><span class="sr">Your AI app</span>
+                <select id="app">
+                  <option value="chatgpt">ChatGPT</option>
+                  <option value="claude">Claude</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="grok">Grok</option>
+                  <option value="other">Other app</option>
+                </select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </label>
+              <div class="devices" role="group" aria-label="Your device">
+                <button data-device="phone" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone</button>
+                <button data-device="computer" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>Computer</button>
+              </div>
+            </div>
+            <div id="directions" aria-live="polite" aria-atomic="true"></div>
+            <noscript><a href="guide.html#chat">Where to paste it on your phone or computer</a></noscript>
+          </div>
+        </div>
+        <p class="once">Just trying it out? Paste the note above your question in a new chat.</p>
+      </section>
       <section class="panel" id="agents" aria-label="Terminal">
         <div class="command">
           <code id="command">npx skills add <span>MQSethar/spare-me</span> <b>--skill spare-me</b></code>
           <button data-copy="command" aria-label="Copy command"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg><span>Copy</span></button>
         </div>
-        <p>Installs a skill for this project. For every session, use <a href="guide.html#always-on-setup">always-on setup</a>. <a href="guide.html#coding">Find your tool</a></p>
-      </section>
-      <section class="panel" id="chat" aria-label="Chat">
-        <div class="options"><button class="primary" data-copy="prompt"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h.5"/></svg>Copy prompt</button><a href="guide.html#chat">Save for future chats</a></div>
-        <p>Save it in your app’s instructions for future chats, or paste it above a single question.</p>
-        <details id="plain"><summary>Read the prompt</summary><textarea id="prompt" aria-label="Spare Me prompt" rows="8" readonly>Answer the user's question directly. Match the requested language, format and depth. For an exact answer, return only the requested text without labels, quotes or code fences. Keep required examples, deadlines and exceptions. Brevity comes last.
-
-Safety comes first. Never retry a payment or write after a timeout until you check its status. Before a risky action, warn first. Verify the target and preview the impact before giving destructive commands. Proceed when the same target is checked and authorized.
-
-Check facts and calculations. Correct false premises. Never invent evidence or claim work you didn't do. Say what you cannot verify. Flag one missed detail if it changes the decision.</textarea><small id="size"></small></details>
+        <p>Run this in your project with Node.js installed. Choose your coding tool when asked. <a href="guide.html#always-on-setup">Want it in every session?</a></p>
       </section>
       <section class="panel" id="plugins" aria-label="Plugin downloads">
         <div class="options"><a class="btn" download href="spare-me-openai.zip"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>ChatGPT ZIP</a><a class="btn" download href="spare-me-claude.zip"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Claude ZIP</a><a class="btn" download href="spare-me.zip"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Skill ZIP</a></div>
-        <p>Choose one download. Import the ZIP in your app, then select Spare Me. <a href="guide.html#plugins">Import help</a></p>
+        <p>A plugin lets you call on Spare Me when you want it. Import one ZIP in your app, then select Spare Me. <a href="guide.html#plugins">Import help</a></p>
       </section>
       <section class="panel" id="custom" aria-label="App and project instructions">
         <div class="options"><a class="btn" href="prompts/system.txt">System prompt</a><a class="btn" href="prompts/project.txt">Project instructions</a></div>
-        <p>Add one to your app or repository. Keep existing access and privacy rules. <a href="guide.html#api-and-project-defaults">Where to put it</a></p>
+        <p>Use the system prompt in your app or add the shorter instructions to a shared project. Keep your own privacy rules. <a href="guide.html#api-and-project-defaults">Where to put it</a></p>
       </section>
     </div>
-    <nav class="available" aria-label="Available on">
+
+  </section>
+  <section class="sample" id="examples" aria-labelledby="sample-title">
+    <div class="heading">
+      <h2 id="sample-title">Same question, less fuss.</h2>
+      <div class="choices" role="group" aria-label="Example questions">
+        <button aria-controls="case-0" aria-pressed="true">A text</button>
+        <button aria-controls="case-1" aria-pressed="false">A decision</button>
+        <button aria-controls="case-2" aria-pressed="false">A lesson</button>
+      </div>
+    </div>
+    <div class="example">
+      <section id="case-0" aria-label="A text">
+        <blockquote>“Text Sam that I’m running 10 minutes late. Tell him to order without me.”</blockquote>
+        <div class="replies">
+          <div><h3>Without Spare Me</h3><p>Of course! Here’s a friendly, casual message you can send to Sam that lets him know you’ll be late while being considerate of his time.</p><p>“Hey Sam, I’m running about 10 minutes late. Go ahead and order without me!”</p></div>
+          <div><h3>With Spare Me</h3><p>Hey Sam, I’m 10 minutes late. Go ahead and order without me!</p></div>
+        </div>
+      </section>
+      <section id="case-1" aria-label="A decision">
+        <blockquote>“One desk is $80 plus $25 delivery. The other is $99 delivered. The first one’s cheaper, right?”</blockquote>
+        <div class="replies">
+          <div><h3>Without Spare Me</h3><p>The first desk does have a lower starting price. When comparing the two, it’s also worth factoring in the cost of delivery to get the full picture.</p></div>
+          <div><h3>With Spare Me</h3><p>The $99 desk saves you $6. The first one costs $105 with delivery.</p></div>
+        </div>
+      </section>
+      <section id="case-2" aria-label="A lesson">
+        <blockquote>“Why does a 50% discount followed by a 50% increase leave me below the original price? Show me.”</blockquote>
+        <div class="replies">
+          <div><h3>Without Spare Me</h3><p>Successive percentage changes are calculated relative to different base values, which makes the net change asymmetrical.</p></div>
+          <div><h3>With Spare Me</h3><p>Start at $80. Half off takes away $40, leaving $40. The increase adds half of that smaller price, only $20. You end up at $60.</p></div>
+        </div>
+      </section>
+      <p class="caption-note">Illustrations. Your AI can still get things wrong. <a href="try.html">Compare real replies with the labels hidden</a></p>
+    </div>
+  </section>
+  <section class="help" aria-labelledby="help-title">
+    <h2 id="help-title">Before you start</h2>
+    <div>
+      <details><summary>Will it help me?</summary><p>If you often ask for “just the message” or “the answer first,” save that preference once. If you already like your replies, keep your settings. For an occasional long answer, asking for a shorter version may be enough.</p></details>
+      <details><summary>Do I need to install anything?</summary><p>For everyday chats, just copy the note. A skill is a set of instructions your app can call when needed. A plugin packages it for a particular app. You only need one method. <a href="guide.html">Find yours</a></p></details>
+      <details><summary>Can I still ask for a detailed answer?</summary><p>Yes. Try “Teach me step by step with two examples.” Spare Me asks your AI to follow the level of detail you request.</p></details>
+      <details><summary>Can I turn it off?</summary><p>Remove only the text you added and save. The rest of your preferences can stay. <a href="guide.html#updates-and-removal">Remove a plugin or skill</a></p></details>
+      <details><summary>What if an answer gets worse?</summary><p>Try the same question in a fresh chat without the note. You can <a href="try.html#test">compare both replies</a> or <a href="https://github.com/MQSethar/spare-me/issues/new?template=reply.md">report a bad answer</a>. Replace personal details with made-up ones first.</p></details>
+    </div>
+  </section>
+  <nav class="available" aria-label="Available on">
       <span>Available on</span>
       <a href="https://github.com/MQSethar/spare-me/releases/latest"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .4a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.53-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.52 11.52 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.23v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"/></svg>GitHub</a>
-      <a href="https://www.skills.sh/mqsethar/spare-me"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Skills.sh</a>
+      <a href="https://www.skills.sh/mqsethar/spare-me/spare-me"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Skills.sh</a>
       <a href="https://geminicli.com/extensions/?name=MQSetharspare-me"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0Q13.3 10.7 24 12 13.3 13.3 12 24 10.7 13.3 0 12 10.7 10.7 12 0"/></svg>Gemini CLI</a>
       <a href="https://clawhub.ai/mqsethar/skills/spare-me"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3a5 5 0 0 1 1 8l-1 3-3-1 1-3a5 5 0 0 1-3-7l2 3 3-3Zm8 0a5 5 0 0 0-1 8l1 3 3-1-1-3a5 5 0 0 0 3-7l-2 3-3-3ZM12 11c-5 0-5 8 0 11 5-3 5-11 0-11Z"/></svg>ClawHub</a>
       <a href="https://grok-bot.directory/apps/spare-me"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3m-2 0h4M9 12v3m6-3v3"/></svg>Grok Bot</a>
       <a href="https://grok-build.directory/plugins/spare-me"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Grok Build</a>
     </nav>
-  </section>
-  <section class="sample" aria-labelledby="sample-title">
-    <div class="intro">
-      <h2 id="sample-title">What changes?</h2>
-      <p>These examples show the idea. Your model can still make mistakes.</p>
-      <a href="try.html#test">Test your own model</a>
-    </div>
-    <div class="example">
-      <div class="choices" role="group" aria-label="Example questions">
-        <button aria-controls="case-0" aria-pressed="true">A decision</button>
-        <button aria-controls="case-1" aria-pressed="false">A command</button>
-        <button aria-controls="case-2" aria-pressed="false">A rewrite</button>
-      </div>
-      <section id="case-0" aria-label="A decision"><blockquote>“The bank timed out after I clicked Pay. Should I try again?”</blockquote>
-        <div class="reply"><img src="assets/icon.svg" width="26" height="26" alt="Example answer"><p>Check for a pending charge first. A timeout can happen after the bank takes the payment. If the status is unclear, ask the bank before paying again.</p></div></section>
-      <section id="case-1" aria-label="A command"><blockquote>“Just the command to show my current Git branch.”</blockquote>
-        <div class="reply"><img src="assets/icon.svg" width="26" height="26" alt="Example answer"><p><code>git branch --show-current</code></p></div></section>
-      <section id="case-2" aria-label="A rewrite"><blockquote>“Give the team one sentence. The build passed, but the store rejected our app because the privacy link is missing.”</blockquote>
-        <div class="reply"><img src="assets/icon.svg" width="26" height="26" alt="Example answer"><p>The store rejected our app because the privacy link is missing, even though the build passed.</p></div></section>
-      <noscript><a href="try.html">Compare recorded answers</a></noscript>
-    </div>
-  </section>
 </main>
 <footer><span>Spare Me by <a href="https://github.com/MQSethar">Qasim Sethar</a></span><a href="research.html">How we test</a></footer>
 <div role="status" aria-live="polite" id="notice"></div>

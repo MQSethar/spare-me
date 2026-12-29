@@ -29,7 +29,10 @@ def validate():
             manifest["repository"] == "https://github.com/MQSethar/spare-me" and
             manifest["homepage"] == "https://mqsethar.github.io/spare-me/" and
             set(manifest["extensions"]) == {"com.openai"}, "Check project identity and license")
-    require(manifest["description"] in read(ROOT / "index.html"), "Update the site description")
+    homepage = read(ROOT / "index.html")
+    require('<meta name="description" content="Spare Me ' in homepage and
+            f'<link rel="canonical" href="{manifest["homepage"]}">' in homepage,
+            "Specify a search description and use the plugin homepage as canonical")
     require(manifest["extensions"]["com.openai"]["hooks"] ==
             json.loads(read(ROOT / OPENAI[1]))["hooks"] == "./startup/codex.json", "Check Codex startup")
     hooks = json.loads(read(ROOT / "startup/codex.json"))

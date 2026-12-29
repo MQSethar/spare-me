@@ -80,6 +80,36 @@ try {
   const check = (ok, message) => {if(!ok) throw Error(message)};
   check(el("prompt").value === EXPECTED_CORE && el("prompt").value.length <= 1500,"prompt");
   check(el("command").textContent.includes("skills add MQSethar/spare-me"),"source");
+  check(modes[0].getAttribute("aria-controls")==="chat" && !el("chat").hidden,"chat first");
+  check(document.querySelector("[data-device][aria-pressed=true]").dataset.device === (innerWidth<=720?"phone":"computer"),"device default");
+  for (const name of ["chatgpt","gemini","claude","grok","other"]){
+    picker.value=name;
+    picker.dispatchEvent(new Event("change"));
+    for(const btn of deviceButtons){
+      btn.click();
+      const path=el("directions").textContent;
+      const expected=name==="chatgpt"?(btn.dataset.device==="phone"?"Customize ChatGPT":"Personalization")
+            :name==="gemini"?"Personal Intelligence":name==="claude"?"Your Claude":"custom instructions";
+      check(path.includes(expected) && path.toLowerCase().includes("paste"),"missing setup "+name);
+      check(document.documentElement.scrollWidth<=innerWidth,"setup width "+name);
+    }
+  }
+  const star=el("stars");
+  check(star.hidden && star.parentElement.href==="https://github.com/MQSethar/spare-me","GitHub destination");
+  await showStars(async()=>({ok:false}));
+  await showStars(async()=>({ok:true,json:async()=>({stargazers_count:"unavailable"})}));
+  check(star.hidden,"no invented count");
+  for (const n of [0,1,123456]){
+    let safe=false;
+    await showStars(async (url,options)=>{
+      safe=url==="https://api.github.com/repos/MQSethar/spare-me" && options.credentials==="omit" && options.referrerPolicy==="no-referrer";
+      return {ok:true,json:async()=>({stargazers_count:n})};
+    });
+    check(safe && !star.hidden && star.textContent===n.toLocaleString("en-US"),"public star count");
+    check(document.documentElement.scrollWidth<=innerWidth,"star button width");
+  }
+  await showStars(async()=>{throw Error("offline")});
+  check(star.textContent==="123,456","offline retention");
   for(const btn of modes){
     btn.click();
     check(document.querySelectorAll(".panel:not([hidden])").length===1,"selected panel count");
@@ -106,6 +136,12 @@ try {
     await trigger(id);
     check(copied===(el(id).value||el(id).textContent),"copy value");
   }
+  check(!el("chat").hidden && el("copy-note").textContent.trim()==="Copied","copy leads to setup");
+  for(const box of document.querySelectorAll(".help details")){
+    box.open=true;
+    check(document.documentElement.scrollWidth<=innerWidth,"faq width");
+  }
+  choose("agents");
   navigator.clipboard.writeText=async()=>{throw Error("permission denied")};
   await trigger("command");
   check(window.getSelection().toString()===el("command").textContent,"command selection");
