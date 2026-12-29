@@ -36,7 +36,7 @@ function run([tool, mode = "install", ...extra]) {
     abort("Choose " + [...targets.keys()].join(", ") + ". Optional: --preview, --check or --remove.");
   const [base, ...rest] = targets.get(tool);
   if (!path.isAbsolute(base)) abort("Use an absolute configuration directory.");
-  let dir = path.dirname(path.join(base, ...rest));
+  const dir = path.dirname(path.join(base, ...rest));
   for (let p = dir; p !== path.dirname(p); p = path.dirname(p))
     if (info(p)?.isSymbolicLink()) abort("Review linked folder manually: " + p);
   let file = path.join(base, ...rest);
@@ -71,7 +71,10 @@ function run([tool, mode = "install", ...extra]) {
   if (mode === "--remove") {
     if (!block) return console.log("Already absent: " + file);
     if (kind === "created" && old === prefix + block[0] + "\n") next = null;
-    else next = old.slice(0, start).replace(/\n\n$/, "") + old.slice(end).replace(/^\n/, "");
+    else {
+      const before = old.slice(0, start);
+      next = (kind === "joined" ? before.replace(/\n\n$/, "") : before) + old.slice(end).replace(/^\n/, "");
+    }
   }
   if (next === old) return console.log("Current: " + file);
   fs.mkdirSync(dir, {recursive: true, mode: 0o700});

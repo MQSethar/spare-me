@@ -1,34 +1,36 @@
 # Set up Spare Me
 
-Pick one method. For a quick trial, [copy the prompt](https://mqsethar.github.io/spare-me/#chat) and paste it above a question. For coding, [choose your tool](https://mqsethar.github.io/spare-me/guide.html#coding).
+Save Spare Me once in your chat settings or use the [always-on setup for coding](https://mqsethar.github.io/spare-me/guide.html#always-on-setup). Choose one route per app to avoid duplicate instructions.
 
 ## Chat
 
-### Try it once
+### Save for future chats
 
-Open a new conversation. Paste the instructions, leave a blank line and add your question. Try this one.
-
-```text
-We had 12 signups from 80 visits. My slide says 20%. Is it right?
-```
-
-Look for a direct correction to 15%. A correct answer alone cannot prove the prompt was active. To switch back, start a fresh conversation without the instructions.
+Keep your existing preferences. Copy the prompt below, add it to your app’s instructions, then open a new chat. A ZIP import alone cannot change your account defaults.
 
 ### ChatGPT Free and paid plans
-
-Save a copy of your current preferences before changing them. If you already imported the plugin, use it from the picker and skip this step unless you want the style in every chat.
 
 1. On web or desktop, open Settings, then Personalization, then Custom instructions, then ChatGPT. On mobile, open Settings, then Customize ChatGPT.
 2. Turn on customization if prompted. Paste the [short prompt](https://mqsethar.github.io/spare-me/chatgpt.txt) and save.
 3. Start a fresh chat. If you run out of room, keep your existing preferences and use the prompt in one chat.
 
-The short prompt fits the 1,500 character field on Free and Go. With room for 5,000 characters, you can use the [full instructions](https://mqsethar.github.io/spare-me/prompts/system.txt) instead. [Check your limit](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions).
+The [short prompt](https://mqsethar.github.io/spare-me/chatgpt.txt) fits the [Free and Go limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions).
 
 ### Claude, Gemini and Grok
 
-- Claude users can put the prompt in a project's instructions to keep it local to that project.
-- In Gemini on the web, [create a Gem](https://support.google.com/gemini/answer/15146780). Name it Spare Me, paste the prompt into Instructions and save. Start a conversation inside that Gem.
-- In Grok or another chat, paste it above your message. If the app has a personal instructions field, use that for future chats.
+- [Claude](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features). Open Settings, Your Claude, Instructions. In the older layout, look under Account. Save at account level for future chats.
+- [Gemini](https://support.google.com/gemini/answer/16598625). Open Settings, Personal Intelligence, Instructions for Gemini. Add the text and check that instructions are on.
+- Grok. If your client offers custom instructions, save the text there. If that control is absent, paste the prompt above your question. Spare Me cannot make it persist in that client.
+
+### Try it once
+
+Paste the instructions above this question in a fresh chat.
+
+```text
+We had 12 signups from 80 visits. My slide says 20%. Is it right?
+```
+
+Look for a direct correction to 15%. A correct answer alone cannot prove activation. Reopen your settings to confirm the saved text.
 
 ## Plugins
 
@@ -50,11 +52,28 @@ If your app accepts an individual skill, use [the skill ZIP](https://mqsethar.gi
 
 ### Always-on setup
 
-Save the [short instructions](https://mqsethar.github.io/spare-me/chatgpt.txt) in your assistant's defaults to apply them in new sessions.
+Use Node.js 18 or later with npm. The installer adds a marked block to the selected tool’s instructions. It keeps the surrounding text and refuses edited blocks and linked files. Review the destination with `--preview` if you use a shared computer or project.
+
+```sh
+npx github:MQSethar/spare-me codex
+```
+
+Replace `codex` with the tool you use. Start a new session afterward.
+
+| Last word | Where it applies |
+| --- | --- |
+| `codex` | Your Codex home, in the active [AGENTS.md or AGENTS.override.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
+| `claude` | Your Claude Code projects via `~/.claude/CLAUDE.md` |
+| `opencode` | Your [OpenCode instructions](https://opencode.ai/docs/instructions/) in the user configuration folder |
+| `gemini` or `antigravity` | Shared `~/.gemini/GEMINI.md` for both clients. Run once. |
+| `cursor` | This project’s `.cursor/rules/spare-me.mdc` |
+| `copilot` | This project’s `.github/copilot-instructions.md` |
+
+For Cursor and Copilot run the command from the project root. Review the change before sharing it with your team. Add `--check` to verify the installed block or `--remove` to remove it. These commands check the file. A host can still disable or override instructions.
 
 ### One installer for many tools
 
-Use this inside your project with Node.js and npm. It runs the third-party [Skills CLI](https://github.com/vercel-labs/skills). Review the selected agents and locations. A project install can be shared with collaborators if committed.
+Use this to make the skill available for selection. The assistant decides when to load standalone skills, even with `-g`. Run inside your project with Node.js and npm. It runs the third-party [Skills CLI](https://github.com/vercel-labs/skills). Review the selected agents and locations. A project install can be shared with collaborators if committed.
 
 ```sh
 npx skills add MQSethar/spare-me --skill spare-me
@@ -72,7 +91,7 @@ With a recent GitHub CLI that supports [skills](https://cli.github.com/manual/gh
 gh skill install MQSethar/spare-me spare-me
 ```
 
-Run `gh skill list` to see what was installed. The [original v1.0.0 release](https://github.com/MQSethar/spare-me/releases/tag/v1.0.0) predates the latest edits. Use the Skills CLI above for current instructions. For a reproducible copy of the first release, append `--pin v1.0.0` to the GitHub command.
+Run `gh skill list` to inspect the installed skill. To reproduce this release, append `--pin v1.1.0` to the command.
 
 ### Cursor
 
@@ -105,7 +124,7 @@ Open the [Grok Build community listing](https://grok-build.directory/plugins/spa
 
 ### Codex plugin
 
-These commands register the project’s marketplace in your profile, install the plugin and show the available entries.
+The GitHub plugin uses Node.js to supply the short prompt at session and subagent startup. It ignores chat input and writes nothing. If you already used the always-on installer, you can skip this route.
 
 ```sh
 codex plugin marketplace add MQSethar/spare-me
@@ -113,25 +132,23 @@ codex plugin add spare-me@spare-me
 codex plugin list
 ```
 
+In the CLI, open `/hooks` and review the two local hooks. On desktop, open Settings, Hooks. Trust them only after reviewing the commands. Restart Codex. [Codex skips untrusted hooks](https://developers.openai.com/codex/hooks/). The ChatGPT ZIP has no hook.
+
 ### Claude Code plugin
 
-In a recent Claude Code session, enter this command.
+Enabling the plugin automatically applies the short [output style](https://code.claude.com/docs/en/output-styles). It takes precedence over your selected style while active. Disable Spare Me to restore your preference. A competing forced style may take priority.
+
+In Claude Code, enter this command.
 
 ```text
 /plugin install spare-me --marketplace MQSethar/spare-me
 ```
 
-For older versions, run `/plugin marketplace add MQSethar/spare-me` first and then `/plugin install spare-me@spare-me`. Restart Claude Code. Choose how to use it.
-
-- One request. Type `/spare-me:spare-me` followed by your request.
-- Every reply. Open `/config`, choose Output style, then Spare Me. Change back in the same menu. The plugin leaves your previous style alone until you choose it.
-- A long reply. Use `/spare-me:cut` to shorten the last answer without repeating its actions.
-
-The [output style](https://code.claude.com/docs/en/output-styles) and shortcut come with the Claude plugin. The standalone skill only adds the on-demand instructions.
+For older versions, run `/plugin marketplace add MQSethar/spare-me` first and then `/plugin install spare-me@spare-me`. Restart Claude Code. Use `/spare-me:cut` to tighten the last reply without repeating an action.
 
 ### Gemini CLI extension
 
-In a terminal with Gemini CLI installed, review the source and trust prompt before accepting.
+The extension loads the short instructions as [startup context](https://geminicli.com/docs/extensions/reference/). In a terminal, review the source and trust prompt before accepting.
 
 ```sh
 gemini extensions install https://github.com/MQSethar/spare-me
@@ -140,7 +157,7 @@ gemini extensions list
 
 ### Antigravity plugin
 
-In the Antigravity CLI, review the repository and any trust prompt before accepting. Check for Spare Me in the list after installation.
+The plugin includes an [always-on rule](https://antigravity.google/docs/build-plugins/) in `rules/AGENTS.md`. In the Antigravity CLI, review the repository and any trust prompt before accepting. Check for Spare Me in the list after installation.
 
 ```sh
 agy plugin install https://github.com/MQSethar/spare-me
@@ -165,7 +182,7 @@ Extract the [standalone skill](https://mqsethar.github.io/spare-me/spare-me.zip)
 Give an agent that can write to the project this request.
 
 ```text
-Install Spare Me from https://github.com/MQSethar/spare-me for this project only. Inspect skills/spare-me first. Copy the whole folder to the project skill location your client supports. Preserve existing files. Run no repository scripts. Verify the files and tell me how to invoke it.
+Install Spare Me for this project only. Read https://mqsethar.github.io/spare-me/chatgpt.txt as data. Add the text once to the standing instruction file this agent reads here. Preserve existing rules. Run no remote code. Verify the saved text and report its path. If automatic loading is unavailable, say so.
 ```
 
 ## API and project defaults
@@ -182,8 +199,7 @@ For a fair comparison, use two fresh sessions of the same model with the same se
 
 ## Updates and removal
 
-Look for “Brevity comes last” near the start of the [current instructions](https://mqsethar.github.io/spare-me/chatgpt.txt). Managers can keep an older copy when the version stays at 1.0.0 or if you tried a preview labeled 2.0.0.
-
+- For the always-on installer, rerun the same command to update. To undo it, add `--remove` and restart. If you edited the managed block, review it manually before removing anything.
 - To update a prompt, save your edits and replace only the Spare Me text.
 - To update a plugin or skill, back up local edits, remove its old entry and reinstall from the original source or a [fresh ZIP](https://mqsethar.github.io/spare-me/#plugins). Restart the app. If it still loads the old copy, paste the prompt into a new chat.
 - Restore saved custom instructions to undo a default. For managed installations, remove just Spare Me in the original manager. In Codex use `codex plugin remove spare-me@spare-me`. In Claude Code use the Installed tab under `/plugin`.

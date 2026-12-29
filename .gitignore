@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 
 /_site/
+
+/immediate.md
+/DISTRIBUTION.md

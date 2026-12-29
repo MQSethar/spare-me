@@ -18,7 +18,7 @@ For a first pull request, try correcting a menu path in [the setup guide](HOW-TO
 | Install or uninstall steps | [Setup guide](HOW-TO-USE.md) | Use a fresh profile and name the app version. |
 | Examples and scoring | [Evaluation guide](evals/README.md) | Keep old replies intact. Include controls, ties and omissions. |
 | Website | `index.html`, `site.css`, `site.js` or [guide renderer](tools/pages.py) | Test keyboard use, narrow screens and a blocked clipboard. |
-| Listings | [Distribution log](DISTRIBUTION.md) | Link to the owner’s public entry. Keep private correspondence out. |
+| Listings | [Publishing guide](docs/publish.md) | Link to the owner’s public entry. Keep private correspondence out. |
 
 ## Run the checks
 
@@ -50,4 +50,4 @@ The optional `bash tools/install_check.sh` downloads and executes third-party cl
 
 Keep one purpose per change. Explain what a reader gains, include the test you ran and name anything you couldn't verify. Use the [pull request checklist](.github/PULL_REQUEST_TEMPLATE.md). Follow the [code of conduct](CODE_OF_CONDUCT.md). Use [private reporting](SECURITY.md) for security concerns.
 
-Maintainers keep package version 1.0.0 until Qasim Sethar explicitly approves a new version. Track changes by commit. At the end of a sprint replace `immediate.md` with just the work completed and remaining owner actions.
+Keep package versions aligned. Check the tagged installation and verify each download before announcing a release.

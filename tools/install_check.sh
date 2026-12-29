@@ -62,6 +62,9 @@ source='github:MQSethar/spare-me'
 if [[ "$source_path" == "$root" ]]; then
   pack=$(npm pack "$root" --ignore-scripts --silent)
   npx --yes --package="file:$PWD/$pack" spare-me codex
+  if [[ "${GITHUB_EVENT_NAME:-}" == "push" && -n "${GITHUB_SHA:-}" ]]; then
+    npx --yes "$source#$GITHUB_SHA" codex --check
+  fi
 else
   npx --yes "$source" codex
 fi

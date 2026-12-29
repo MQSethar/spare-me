@@ -1,7 +1,6 @@
 name: Check Spare Me
 on:
   push:
-    paths-ignore: ['immediate.md', 'DISTRIBUTION.md']
   release:
     types: [published]
   pull_request:
